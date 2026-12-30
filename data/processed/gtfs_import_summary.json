@@ -1,0 +1,9 @@
+{
+  "agencies": 3,
+  "routes": 1876,
+  "stops": 4513,
+  "trips": 54110,
+  "stop_times": 119331,
+  "shapes": 162571,
+  "rejected_coords": 0
+}

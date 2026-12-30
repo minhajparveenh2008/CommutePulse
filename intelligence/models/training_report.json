@@ -1,0 +1,145 @@
+{
+  "generated_at": "2026-12-20T17:23:19.111174+05:30",
+  "version": "v2.2.0",
+  "model_a_demand": {
+    "model_task": "model_a_demand",
+    "status": "DATA INSUFFICIENT",
+    "reason": "BLOCKED / DATA INSUFFICIENT for Model A (Stop-Level Passenger Demand): Public Chennai sources provide 94 aggregate/profile records (CMRL 44 monthly totals, MTC 54 annual totals, CMRL 24 hourly normalized profile shares), which are NOT timestamped stop-level or vehicle-level passenger counts. Aggregate passenger counts are never artificially disaggregated. CommutePulse uses Model B (Estimated Crowd-Pressure Index) + Model C (Trained Delay/Speed) instead.",
+    "valid_stop_level_labels": 0,
+    "aggregate_records_available": 94
+  },
+  "model_c1_delay": {
+    "model_task": "model_c1_delay",
+    "status": "READY FOR DEMONSTRATION",
+    "selected_algorithm": "SeasonalNaive",
+    "records": 15458,
+    "artifact_path": "C:\\Users\\Raagini Ramakrishnan\\neorv32-setups\\commutepulse\\intelligence\\models\\model_c1_delay_v2.2.0.joblib",
+    "validation_metrics": {
+      "LightGBM": {
+        "mae": 333.355,
+        "rmse": 454.325,
+        "r2": 0.4083,
+        "mape_safe": 150.63,
+        "sample_count": 2319
+      },
+      "XGBoost": {
+        "mae": 338.019,
+        "rmse": 460.371,
+        "r2": 0.3925,
+        "mape_safe": 151.23,
+        "sample_count": 2319
+      },
+      "HistoricalMean": {
+        "mae": 433.495,
+        "rmse": 590.662,
+        "r2": -0.0,
+        "mape_safe": 101.63,
+        "sample_count": 2319
+      },
+      "SeasonalNaive": {
+        "mae": 331.817,
+        "rmse": 463.712,
+        "r2": 0.3836,
+        "mape_safe": 156.85,
+        "sample_count": 2319
+      }
+    },
+    "test_metrics": {
+      "LightGBM": {
+        "mae": 426.19,
+        "rmse": 579.236,
+        "r2": 0.228,
+        "mape_safe": 169.52,
+        "sample_count": 2319
+      },
+      "XGBoost": {
+        "mae": 425.925,
+        "rmse": 578.992,
+        "r2": 0.2287,
+        "mape_safe": 168.67,
+        "sample_count": 2319
+      },
+      "HistoricalMean": {
+        "mae": 478.499,
+        "rmse": 667.253,
+        "r2": -0.0244,
+        "mape_safe": 102.2,
+        "sample_count": 2319
+      },
+      "SeasonalNaive": {
+        "mae": 415.166,
+        "rmse": 571.685,
+        "r2": 0.248,
+        "mape_safe": 167.38,
+        "sample_count": 2319
+      }
+    }
+  },
+  "model_c2_speed": {
+    "model_task": "model_c2_speed",
+    "status": "READY FOR DEMONSTRATION",
+    "selected_algorithm": "XGBoost",
+    "records": 500,
+    "artifact_path": "C:\\Users\\Raagini Ramakrishnan\\neorv32-setups\\commutepulse\\intelligence\\models\\model_c2_speed_v2.2.0.joblib",
+    "validation_metrics": {
+      "LightGBM": {
+        "mae": 2.781,
+        "rmse": 3.74,
+        "r2": 0.6595,
+        "mape_safe": 13.07,
+        "sample_count": 75
+      },
+      "XGBoost": {
+        "mae": 2.744,
+        "rmse": 4.074,
+        "r2": 0.5961,
+        "mape_safe": 12.61,
+        "sample_count": 75
+      },
+      "HistoricalMean": {
+        "mae": 4.838,
+        "rmse": 6.412,
+        "r2": -0.0006,
+        "mape_safe": 22.99,
+        "sample_count": 75
+      },
+      "TypicalSpeedBaseline": {
+        "mae": 4.948,
+        "rmse": 6.092,
+        "r2": 0.097,
+        "mape_safe": 21.46,
+        "sample_count": 75
+      }
+    },
+    "test_metrics": {
+      "LightGBM": {
+        "mae": 4.117,
+        "rmse": 5.437,
+        "r2": 0.3898,
+        "mape_safe": 23.89,
+        "sample_count": 75
+      },
+      "XGBoost": {
+        "mae": 4.161,
+        "rmse": 5.903,
+        "r2": 0.2807,
+        "mape_safe": 23.12,
+        "sample_count": 75
+      },
+      "HistoricalMean": {
+        "mae": 5.478,
+        "rmse": 7.195,
+        "r2": -0.0686,
+        "mape_safe": 32.62,
+        "sample_count": 75
+      },
+      "TypicalSpeedBaseline": {
+        "mae": 4.952,
+        "rmse": 7.156,
+        "r2": -0.057,
+        "mape_safe": 25.0,
+        "sample_count": 75
+      }
+    }
+  }
+}

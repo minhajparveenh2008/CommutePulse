@@ -1,0 +1,28 @@
+{
+  "source": "simulated",
+  "trained_at": "2026-12-20T17:58:43.454195+05:30",
+  "feature_cols": [
+    "hour",
+    "day_of_week",
+    "holiday_flag",
+    "rain_mm",
+    "temp_c",
+    "event_flag",
+    "delay_min",
+    "stop_hash",
+    "route_hash",
+    "mode_enc",
+    "lam_lag_15",
+    "lam_lag_30",
+    "lam_lag_60"
+  ],
+  "train_period": "2026-11-25 00:00:00+05:30 -> 2026-12-10 17:45:00+05:30",
+  "test_period": "2026-12-10 18:00:00+05:30 -> 2026-12-15 23:45:00+05:30",
+  "metrics": {
+    "mae_p50_pax_per_min": 1.569,
+    "level_accuracy_pct": 98.71,
+    "interval_coverage_10_90_pct": 75.25,
+    "train_rows": 12096,
+    "test_rows": 4032
+  }
+}

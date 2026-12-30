@@ -1,0 +1,122 @@
+@import "tailwindcss";
+@import "@fontsource-variable/dm-sans";
+
+/* CommutePulse design tokens, sampled from the team's Figma design. */
+@theme {
+  --font-sans: 'DM Sans Variable', 'Segoe UI', system-ui, sans-serif;
+
+  /* Surfaces */
+  --color-canvas: #eeeee7;
+  --color-card: #faf9f5;
+  --color-well: #efefe5;
+  --color-tile: #ecebdc;
+  --color-sage: #e5e8d5;
+  --color-mint: #dce9c5;
+  --color-line: #dcddd0;
+
+  /* Dark surfaces: sidebar, top bar, decision card */
+  --color-night: #141619;
+  --color-night-soft: #22261f;
+  --color-night-green: #293321;
+  --color-night-line: #3d4133;
+
+  /* Brand */
+  --color-sun: #facc15;
+  --color-sun-deep: #eab308;
+  --color-moss: #4d6b2a;
+
+  /* Text */
+  --color-ink: #141619;
+  --color-ink-soft: #43453d;
+  --color-ink-muted: #5f6057;
+
+  /* Crowd levels: fill colour + a darker ink that stays readable on cream */
+  --color-low: #65a30d;
+  --color-low-ink: #4d6b2a;
+  --color-moderate: #f59e0b;
+  --color-moderate-ink: #8a4b00;
+  --color-high: #ea580c;
+  --color-high-ink: #9a3412;
+  --color-packed: #dc2626;
+  --color-packed-ink: #b91c1c;
+
+  --radius-xl: 10px;
+  --radius-2xl: 12px;
+  --radius-3xl: 18px;
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+  }
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-moss);
+    outline-offset: 2px;
+  }
+}
+
+/* Phones and tablets: Safari zooms the page when a field under 16px is tapped. */
+@media (pointer: coarse) {
+  input:not([type='checkbox']):not([type='range']),
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}
+/* iOS gives date and time fields a fixed width that can stick out of their box. */
+input[type='date'],
+input[type='time'] {
+  min-width: 0;
+  max-width: 100%;
+}
+
+@keyframes cp-slide {
+  from { transform: translateX(-100%); }
+}
+@keyframes cp-fade {
+  from { opacity: 0; }
+}
+.cp-slide { animation: cp-slide 0.22s ease-out; }
+.cp-fade { animation: cp-fade 0.22s ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  .cp-slide, .cp-fade { animation: none; }
+}
+
+@layer components {
+  /* Small text button with a finger-sized touch area around it */
+  .cp-tap {
+    @apply relative after:absolute after:-inset-x-2 after:-inset-y-3 after:content-[''];
+  }
+  .cp-eyebrow {
+    @apply text-[12px] font-bold uppercase tracking-[0.12em] text-moss;
+  }
+  .cp-card {
+    @apply rounded-3xl border border-line bg-card p-5 sm:p-6;
+  }
+}
+
+.maplibregl-popup-content {
+  border-radius: 14px;
+  background: var(--color-card);
+  color: var(--color-ink);
+  font: inherit;
+  font-size: 13px;
+  padding: 10px 14px;
+}
+
+/* Forecast slider with the moss thumb used in the design */
+input[type='range'].cp-slider {
+  accent-color: var(--color-moss);
+}
+
+/* Edge draws its own "show password" eye beside ours. */
+input::-ms-reveal {
+  display: none;
+}

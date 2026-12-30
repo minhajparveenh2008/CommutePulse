@@ -1,0 +1,1 @@
+{"city":"chennai","fleet":"MTC buses","median_kmph_now":21.0,"now_window_min":60,"median_kmph_by_hour":[30.6,35.2,35.6,34.5,31.2,26.2,24.5,22.8,20.2,19.3,19.2,19.1,18.7,19.0,20.1,19.8,18.6,17.0,15.1,15.7,17.7,19.7,22.0,26.7],"window_days":7,"slowest_hour":18,"fastest_hour":2,"freshness":{"source_updated":1797766870,"fetched":1797766939,"ok":true}}

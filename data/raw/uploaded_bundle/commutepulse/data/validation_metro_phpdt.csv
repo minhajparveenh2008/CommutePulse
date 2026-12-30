@@ -1,0 +1,7 @@
+line,direction,measured_hour,real_peak_link_load,capacity_per_hour,peak_load_pct
+L1_Blue,up,9,10535,10000,105.4
+L1_Blue,down,19,5812,10000,58.1
+L2_Green,up,9,2790,10000,27.9
+L2_Green,down,9,3054,10000,30.5
+L4_Orange,up,9,911,6000,15.2
+L4_Orange,down,19,911,6000,15.2

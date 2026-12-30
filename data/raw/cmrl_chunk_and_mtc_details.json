@@ -1,0 +1,303 @@
+{
+  "chunk_12_methods": [
+    "getAllTicketCount(",
+    "getById(",
+    "getData(",
+    "getDataWithParams(",
+    "getFilterData(",
+    "getHourlyBasedChart(",
+    "getHourlyData(",
+    "getLastSyncTime(",
+    "getStation(",
+    "getStationChart(",
+    "getStationData(",
+    "getStationLine01(",
+    "getStationLine02(",
+    "getStationLineId(",
+    "getUTCDate(",
+    "getUTCFullYear(",
+    "getUTCHours(",
+    "getUTCMinutes(",
+    "getUTCMonth(",
+    "getstation(",
+    "getstationLookUp("
+  ],
+  "chunk_12_strings": [
+    "/api/station",
+    "/getFilterStationData",
+    "/getStation",
+    "/getStationLine01",
+    "/getStationLine02",
+    "/getstationlineid",
+    "PassengerflowModule",
+    "Passengers",
+    "app-passengerflow",
+    "overflow"
+  ],
+  "chunk_13_methods": [
+    "getDate(",
+    "getOwnPropertyDescriptor(",
+    "getTime(",
+    "getYear(",
+    "getphpdtreport("
+  ],
+  "chunk_13_strings": [
+    "PhpdtdashboardModule",
+    "app-phpdtdashboard",
+    "overflow"
+  ],
+  "phpdt_main_around_api": "\\u0d15\\u0d41\\u0d28\\u0d4d\\u0d28\\u0d47\\u0d30\\u0d02\":\"\\u0d30\\u0d3e\\u0d24\\u0d4d\\u0d30\\u0d3f\"}})}(n(\"wd/R\"))},AytR:function(e,t,n){\"use strict\";n.d(t,\"a\",function(){return r});const r={apiBaseUrl:\"https://commuters-dataapi.chennaimetrorail.org\",tokenEndPoint:\"/api/token\",dataInterval:3e4,production:!0,environment:\"PROD\",showEnvironment:!1}},B55N:function(e,t,n){!function(e){\"use strict\";e.defineLocale(\"ja\",{eras:[{since:\"2019-05-01\",offset:1,name:\"\\u4ee4\\u548c\",narrow:\"\\u32ff\",abbr:\"R\"},{since:\"1989-01-08\",until:\"2019-04-30\",offset:1,name:\"\\u5e73\\u6210\",narrow:\"\\u337b\",abbr:\"H\"},{since:\"1926-12-25\"",
+  "mtc_crowding": {
+    "demand_profile": [
+      1.12,
+      0.0,
+      0.0,
+      0.0,
+      0.27,
+      0.92,
+      1.92,
+      3.46,
+      7.4,
+      11.47,
+      7.86,
+      4.44,
+      4.19,
+      4.57,
+      4.6,
+      4.11,
+      4.8,
+      6.76,
+      10.3,
+      9.65,
+      6.24,
+      3.66,
+      1.78,
+      0.46
+    ],
+    "cmrl_days": 104,
+    "index_by_hour": [
+      1.32,
+      0.0,
+      0.0,
+      0.0,
+      0.24,
+      0.33,
+      0.42,
+      0.63,
+      1.25,
+      1.88,
+      1.29,
+      0.73,
+      0.7,
+      0.81,
+      0.83,
+      0.74,
+      0.86,
+      1.16,
+      1.78,
+      1.95,
+      1.15,
+      0.77,
+      0.6,
+      0.28
+    ]
+  },
+  "mtc_bunching_keys": [
+    "by_hour",
+    "total_pairs",
+    "total_bunched",
+    "top_routes",
+    "hotspots",
+    "recent",
+    "rule"
+  ],
+  "mtc_bunching_sample": "{'by_hour': [[1601, 82, 143], [2233, 90, 162], [2944, 142, 224], [2564, 108, 183], [9138, 427, 731], [39818, 1906, 3129], [91749, 4203, 7284], [135264, 6653, 11453], [150724, 7859, 13537], [172746, 10592, 18234], [176118, 10174, 17511], [187359, 12127, 20802], [167083, 10778, 18637], [122133, 8327, 14134], [117302, 8195, 13702], [134994, 9611, 16361], [132613, 9557, 16246], [140083, 10430, 17638], [132186, 9811, 16897], [132248, 10896, 18326], [111981, 9631, 16145], [76364, 6281, 10338], [33923, 2667, 4287], [8202, 669, 1027]], 'total_pairs': 2281370, 'total_bunched': 151216, 'top_routes': [['7H', '4254', 'J.J. Nagar West B.T. \u2192 Anna Nagar West Depot', 25, 14, 56.0], ['102K', 'M36121', 'Island Ground \u2192 Anna Square B.T.', 77, 40, 51.9], ['70V', '4102', 'K.K. Nagar \u2192 M.G.R. Koyambedu B.T.', ",
+  "mtc_fleet_by_hour": [
+    [
+      428,
+      114,
+      58
+    ],
+    [
+      266,
+      69,
+      31
+    ],
+    [
+      208,
+      60,
+      24
+    ],
+    [
+      187,
+      57,
+      21
+    ],
+    [
+      556,
+      127,
+      53
+    ],
+    [
+      1411,
+      239,
+      100
+    ],
+    [
+      2284,
+      392,
+      178
+    ],
+    [
+      2785,
+      515,
+      242
+    ],
+    [
+      2976,
+      596,
+      288
+    ],
+    [
+      3072,
+      622,
+      301
+    ],
+    [
+      3074,
+      630,
+      304
+    ],
+    [
+      3057,
+      634,
+      304
+    ],
+    [
+      3014,
+      627,
+      297
+    ],
+    [
+      2833,
+      604,
+      278
+    ],
+    [
+      2798,
+      596,
+      267
+    ],
+    [
+      2807,
+      610,
+      277
+    ],
+    [
+      2813,
+      631,
+      293
+    ],
+    [
+      2932,
+      660,
+      312
+    ],
+    [
+      2910,
+      662,
+      317
+    ],
+    [
+      2492,
+      571,
+      278
+    ],
+    [
+      2721,
+      617,
+      308
+    ],
+    [
+      2391,
+      540,
+      274
+    ],
+    [
+      1504,
+      365,
+      188
+    ],
+    [
+      831,
+      223,
+      115
+    ]
+  ],
+  "rt_trip_updates_count": 1801,
+  "rt_trip_update_sample": [
+    {
+      "id": "tu-K5178",
+      "tripUpdate": {
+        "trip": {
+          "tripId": "10-ZE-DOWN-166811",
+          "startDate": "20261220",
+          "scheduleRelationship": "SCHEDULED",
+          "routeId": "102"
+        },
+        "stopTimeUpdate": [
+          {
+            "stopSequence": 39,
+            "arrival": {
+              "delay": -1483,
+              "time": "1797766697"
+            },
+            "stopId": "S03195",
+            "scheduleRelationship": "SCHEDULED"
+          },
+          {
+            "stopSequence": 41,
+            "arrival": {
+              "delay": -1335,
+              "time": "1797766965"
+            },
+            "stopId": "S00038",
+            "scheduleRelationship": "SCHEDULED"
+          },
+          {
+            "stopSequence": 42,
+            "arrival": {
+              "delay": -1274,
+              "time": "1797767086"
+            },
+            "stopId": "S00347",
+            "scheduleRelationship": "SCHEDULED"
+          },
+          {
+            "stopSequence": 45,
+            "arrival": {
+              "delay": -1207,
+              "time": "1797767333"
+            },
+            "stopId": "S00044",
+            "scheduleRelationship": "SCHEDULED"
+          },
+          {
+            "stopSequence": 47,
+            "arrival": {
+              "delay": -1168,
+              "time": "1797767492"
+            },
+            "stopId": "S03117",
+            "scheduleRelationship": "SCHEDULED"
+          }
+        ],
+        "vehicle": {
+          "id": "K5178",
+          "label": "K5178"
+        },
+        "timestamp": "1797766604"
+      }
+    }
+  ]
+}

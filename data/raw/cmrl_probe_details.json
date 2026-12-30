@@ -1,0 +1,577 @@
+{
+  "chunk_12_api_calls": [
+    "/api/station"
+  ],
+  "snippet_getHourlyData": "art(t){return this.passengerFlowService.getHourlyData(!0,t).subscribe(t=>{t&&(this.hourlyBasedChartOptions={series:t.series,chart:{height:450,type:\"line\",stacked:!1,zoom:{enabled:!1}},stroke:{width:[0,3,3,3,3,3,3,3],curve:\"smooth\"},plotOptions:{bar:{columnWidth:\"50%\",colors:{backgroundBarOpacity:0,b",
+  "snippet_getStationData": "art(t){return this.passengerFlowService.getStationData(!0,t).subscribe(t=>{t&&(this.stationChartOptions=[],t.forEach(t=>{this.stationChartOptions.push({line:t.line,series:t.series,labels:t.categories,chart:{height:450,type:\"line\",stacked:!1,zoom:{enabled:!1}},stroke:{width:[0,3,3,3,3,3,3,3,3,3,3,3,3",
+  "chunk_13_api_calls": [],
+  "snippet_getphpdtreport": "this.filterform.startDate},this.service.getphpdtreport(!0).subscribe(t=>{t&&(1==this.type?(this.isallChart=!0,this.phpdtList=[],this.phpdtList=t.saPtoSWDViewModel,this.peakTime=\"\",this.endPeakTime=\"\",this.phpdtList&&this.phpdtList.length>0&&(this.peakTime=a(this.phpdtList&&this.phpdtList.length>0?th",
+  "token_GET": {
+    "status": 404,
+    "body": ""
+  },
+  "token_POST": {
+    "status": 404,
+    "body": ""
+  },
+  "mtc_db_days": [
+    "2026-12-12",
+    "2026-12-13",
+    "2026-12-14",
+    "2026-12-15",
+    "2026-12-16",
+    "2026-12-17",
+    "2026-12-18",
+    "2026-12-19"
+  ],
+  "mtc_db_speeds": {
+    "city_by_hour": [
+      30.4,
+      34.3,
+      33.5,
+      34.2,
+      31.3,
+      26.1,
+      24.4,
+      22.6,
+      20.0,
+      19.1,
+      19.0,
+      18.8,
+      18.4,
+      18.7,
+      19.8,
+      19.4,
+      18.1,
+      17.0,
+      15.1,
+      15.6,
+      17.6,
+      19.5,
+      22.0,
+      26.4
+    ],
+    "hist_4kmh": [
+      213604,
+      483924,
+      579137,
+      752827,
+      811217,
+      720505,
+      557868,
+      399560,
+      273622,
+      184394,
+      121563,
+      81980,
+      61651,
+      39622,
+      20716,
+      24896
+    ],
+    "median": 19.1,
+    "slowest_peak": [
+      [
+        4.3,
+        16,
+        4.3,
+        "Eldams Road Teynampet",
+        "DMS",
+        13.03897,
+        80.24999,
+        13.04703,
+        80.24859,
+        [
+          "41D"
+        ],
+        "f4be25ffb8|25b11bec37"
+      ],
+      [
+        5.0,
+        16,
+        5.5,
+        "Perambur Mangalapuram",
+        "Perambur Railwaystation",
+        13.10723,
+        80.2465,
+        13.10814,
+        80.24472,
+        [
+          "29E"
+        ],
+        "c4920cbb71|1a1c965622"
+      ],
+      [
+        5.1,
+        15,
+        5.4,
+        "Kalaignar Street",
+        "Pozhichalur",
+        12.98928,
+        80.14479,
+        12.9896,
+        80.14389,
+        [
+          "S167"
+        ],
+        "991a44da0d|60a547a063"
+      ],
+      [
+        5.3,
+        49,
+        6.9,
+        "Ayyanar Medu",
+        "Siruvapuri Temple",
+        13.32308,
+        80.11909,
+        13.32091,
+        80.12003,
+        [
+          "547"
+        ],
+        "4972de45be|53aabaad46"
+      ],
+      [
+        5.4,
+        42,
+        15.3,
+        "Kolathur Girija Nagar",
+        "Retteri Junction",
+        13.12819,
+        80.21653,
+        13.12989,
+        80.21432,
+        [
+          "142",
+          "242"
+        ],
+        "1d797ebf8e|10afdd1338"
+      ],
+      [
+        5.8,
+        96,
+        10.5,
+        "Blue Star",
+        "Central Wall Tax Road",
+        13.08502,
+        80.21157,
+        13.08344,
+        80.27621,
+        [
+          "28B"
+        ],
+        "acff59f49a|8412acbff4"
+      ],
+      [
+        6.2,
+        42,
+        6.7,
+        "Adyar Depot",
+        "Perungudi S.R.P. Tools",
+        12.99693,
+        80.25696,
+        12.97804,
+        80.25231,
+        [
+          "102",
+          "102K",
+          "102S"
+        ],
+        "02d446f2e1|3b9a2c850f"
+      ],
+      [
+        6.3,
+        434,
+        7.1,
+        "Perambur R.S.",
+        "Perambur Railwaystation",
+        13.10723,
+        80.2465,
+        13.10814,
+        80.24472,
+        [
+          "104G",
+          "242",
+          "29A",
+          "29B",
+          "29C",
+          "29CCT",
+          "29CET",
+          "29CEXCT"
+        ],
+        "63488e7de2|1a1c965622"
+      ],
+      [
+        6.3,
+        405,
+        10.2,
+        "Tharamani Spastic Socity School",
+        "Tidel Park",
+        12.98634,
+        80.25018,
+        12.98963,
+        80.25073,
+        [
+          "5C",
+          "5CCT"
+        ],
+        "20d8207307|16e4f2cafb"
+      ],
+      [
+        6.5,
+        21,
+        11.1,
+        "Siruvapuri Temple",
+        "Siruvapuri Temple",
+        13.32091,
+        80.12003,
+        13.32067,
+        80.12027,
+        [
+          "547"
+        ],
+        "53aabaad46|c8a88cebd5"
+      ],
+      [
+        6.5,
+        20,
+        10.8,
+        "Ramapuram",
+        "Ramapuram Michal Garden",
+        13.02058,
+        80.18442,
+        13.02491,
+        80.18301,
+        [
+          "18E"
+        ],
+        "fac20ba78e|064530cd5b"
+      ],
+      [
+        6.5,
+        15,
+        6.2,
+        "Kundrathur",
+        "Sikkarayapuram Uzhavar Santhai",
+        12.99801,
+        80.0976,
+        12.99687,
+        80.09168,
+        [
+          "M60"
+        ],
+        "73c507d3e4|2c9d0e8c5d"
+      ],
+      [
+        6.7,
+        25,
+        6.7,
+        "Sterling Road / Metrolog Dept",
+        "K.M.C.",
+        13.06231,
+        80.24327,
+        13.07754,
+        80.24057,
+        [
+          "29CCT",
+          "T29C"
+        ],
+        "58e7b15749|6166c6a598"
+      ],
+      [
+        6.9,
+        1635,
+        10.4,
+        "S.R.P. Tools",
+        "Tidel Park",
+        12.97873,
+        80.25197,
+        12.98963,
+        80.25073,
+        [
+          "102P",
+          "19",
+          "19A",
+          "19AX",
+          "19BET",
+          "19C",
+          "19CT",
+          "21CCT"
+        ],
+        "stn_57f90e67ef|16e4f2cafb"
+      ],
+      [
+        6.9,
+        283,
+        7.2,
+        "Park Station",
+        "M.G.R. Central",
+        13.08182,
+        80.27411,
+        13.08197,
+        80.27696,
+        [
+          "38C"
+        ],
+        "3eccc4e891|6cbf198b3a"
+      ],
+      [
+        6.9,
+        25,
+        6.9,
+        "Thyagaraya Nagar",
+        "T. Nagar Viveks and Company",
+        13.03478,
+        80.22978,
+        13.04726,
+        80.23293,
+        [
+          "72CT"
+        ],
+        "2c0bc5e992|1e1bc0ead6"
+      ],
+      [
+        7.0,
+        70,
+        13.9,
+        "Moogambigai Kolathur",
+        "Kolathur Girija Nagar",
+        13.12597,
+        80.21943,
+        13.12819,
+        80.21653,
+        [
+          "142",
+          "242"
+        ],
+        "eea7df93d1|1d797ebf8e"
+      ],
+      [
+        7.0,
+        34,
+        17.2,
+        "Veterinary Hospital",
+        "MGR Salai Nungambakkam",
+        13.0529,
+        80.23942,
+        13.05338,
+        80.24804,
+        [
+          "17D",
+          "26G",
+          "47"
+        ],
+        "22359bce2c|CHNS02896"
+      ],
+      [
+        7.2,
+        95,
+        8.0,
+        "Valasaravakkam Sri Devi Nagar",
+        "Valasaravakkam Radha Nagar",
+        13.05243,
+        80.17752,
+        13.05283,
+        80.17676,
+        [
+          "S31"
+        ],
+        "2b34a48225|5cd43a9cec"
+      ],
+      [
+        7.3,
+        30,
+        10.9,
+        "Theradi",
+        "Kundrathur B.T.",
+        12.99887,
+        80.09679,
+        12.99712,
+        80.09614,
+        [
+          "89",
+          "J66",
+          "S88A"
+        ],
+        "dc90643f6b|65bc050850"
+      ],
+      [
+        7.3,
+        33,
+        9.1,
+        "Maakaliamman Kovil",
+        "Cowl Bazar Ration Shop",
+        12.99009,
+        80.14998,
+        12.98895,
+        80.15077,
+        [
+          "S40"
+        ],
+        "CHNS05593|stn_33ee82adb0"
+      ],
+      [
+        7.4,
+        35,
+        9.3,
+        "Indira Nagar Junction",
+        "Maakaliamman Kovil",
+        12.99521,
+        80.14855,
+        12.99009,
+        80.14998,
+        [
+          "S40"
+        ],
+        "330b62bee4|CHNS05593"
+      ],
+      [
+        7.5,
+        1893,
+        8.2,
+        "Maduravoyal Market",
+        "Maduravoyal Erikarai",
+        13.06286,
+        80.16655,
+        13.06118,
+        80.16452,
+        [
+          "101",
+          "104C",
+          "104CX",
+          "153",
+          "29E",
+          "53A",
+          "72"
+        ],
+        "4426a0fbed|42ab325574"
+      ],
+      [
+        7.5,
+        42,
+        12.1,
+        "Nandanam S.H.B.",
+        "DMS",
+        13.02887,
+        80.2363,
+        13.04693,
+        80.24829,
+        [
+          "18A",
+          "18P",
+          "221CT",
+          "60A"
+        ],
+        "d7d445940a|c7caf17800"
+      ],
+      [
+        7.6,
+        16,
+        5.5,
+        "ICF",
+        "Kallukkadai",
+        13.09988,
+        80.21446,
+        13.10207,
+        80.2109,
+        [
+          "47",
+          "47A"
+        ],
+        "2f0f910420|2db016316a"
+      ],
+      [
+        7.6,
+        25,
+        7.5,
+        "Thandalam Shri Nagathaman Temple",
+        "Sikkarayapuram Uzhavar Santhai",
+        13.00015,
+        80.09763,
+        12.99687,
+        80.09168,
+        [
+          "88KET"
+        ],
+        "6ee7325a6f|2c9d0e8c5d"
+      ],
+      [
+        7.6,
+        34,
+        8.7,
+        "Nerkundram MR School",
+        "Gandhi Street",
+        13.05735,
+        80.18089,
+        13.05535,
+        80.17799,
+        [
+          "S60"
+        ],
+        "94cfa7ff4d|900622ab41"
+      ],
+      [
+        7.7,
+        209,
+        10.6,
+        "S.R.P. Tools",
+        "Tidel Park",
+        12.97823,
+        80.25198,
+        12.98963,
+        80.25073,
+        [
+          "19",
+          "M19B"
+        ],
+        "57f90e67ef|16e4f2cafb"
+      ],
+      [
+        7.7,
+        514,
+        11.7,
+        "Womens Polytechnic College Tharamani",
+        "Tidel Park",
+        12.99825,
+        80.24894,
+        12.99128,
+        80.25071,
+        [
+          "102P",
+          "19BET",
+          "19C",
+          "221",
+          "5C",
+          "5CCT",
+          "M19B"
+        ],
+        "30e602ca02|a439f2a5dd"
+      ],
+      [
+        7.7,
+        94,
+        9.1,
+        "Thandalam Shri Nagathaman Temple",
+        "Kundrathur B.T.",
+        13.00015,
+        80.09763,
+        12.99712,
+        80.09614,
+        [
+          "188K",
+          "88M",
+          "88R",
+          "89",
+          "M88T"
+        ],
+        "6ee7325a6f|65bc050850"
+      ]
+    ]
+  },
+  "mtc_db_coverage": {
+    "fixes": 12220181,
+    "buses": 4092,
+    "routes": 4845,
+    "speed_samples": 5327086
+  }
+}

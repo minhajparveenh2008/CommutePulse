@@ -1,0 +1,466 @@
+{
+  "version": "v1.1.0",
+  "selected_model": "XGBoost",
+  "promoted": true,
+  "message": "Promoted v1.1.0 (XGBoost, Val MAE=19.516, Test MAE=17.013).",
+  "is_synthetic_demo": true,
+  "overall_validation": {
+    "LightGBM": {
+      "mae": 19.668,
+      "rmse": 35.19,
+      "r2": 0.9468,
+      "mape_safe": 27.85,
+      "sample_count": 24800
+    },
+    "XGBoost": {
+      "mae": 19.516,
+      "rmse": 34.703,
+      "r2": 0.9483,
+      "mape_safe": 28.12,
+      "sample_count": 24800
+    },
+    "HistoricalBaseline": {
+      "mae": 53.596,
+      "rmse": 95.111,
+      "r2": 0.6116,
+      "mape_safe": 64.18,
+      "sample_count": 24800
+    }
+  },
+  "overall_test": {
+    "LightGBM": {
+      "mae": 16.924,
+      "rmse": 29.247,
+      "r2": 0.9673,
+      "mape_safe": 21.87,
+      "sample_count": 24800
+    },
+    "XGBoost": {
+      "mae": 17.013,
+      "rmse": 29.18,
+      "r2": 0.9674,
+      "mape_safe": 22.58,
+      "sample_count": 24800
+    },
+    "HistoricalBaseline": {
+      "mae": 36.479,
+      "rmse": 71.716,
+      "r2": 0.8033,
+      "mape_safe": 39.54,
+      "sample_count": 24800
+    }
+  },
+  "by_horizon": [
+    {
+      "model_name": "LightGBM",
+      "horizon_minutes": 15,
+      "mae": 12.726,
+      "rmse": 20.406,
+      "r2": 0.9841,
+      "mape_safe": 18.01,
+      "sample_count": 6200
+    },
+    {
+      "model_name": "LightGBM",
+      "horizon_minutes": 30,
+      "mae": 15.859,
+      "rmse": 26.088,
+      "r2": 0.974,
+      "mape_safe": 21.63,
+      "sample_count": 6200
+    },
+    {
+      "model_name": "LightGBM",
+      "horizon_minutes": 60,
+      "mae": 18.372,
+      "rmse": 31.898,
+      "r2": 0.9611,
+      "mape_safe": 22.57,
+      "sample_count": 6200
+    },
+    {
+      "model_name": "LightGBM",
+      "horizon_minutes": 120,
+      "mae": 20.74,
+      "rmse": 36.154,
+      "r2": 0.95,
+      "mape_safe": 25.26,
+      "sample_count": 6200
+    },
+    {
+      "model_name": "XGBoost",
+      "horizon_minutes": 15,
+      "mae": 12.559,
+      "rmse": 19.802,
+      "r2": 0.985,
+      "mape_safe": 17.79,
+      "sample_count": 6200
+    },
+    {
+      "model_name": "XGBoost",
+      "horizon_minutes": 30,
+      "mae": 15.76,
+      "rmse": 25.756,
+      "r2": 0.9746,
+      "mape_safe": 21.35,
+      "sample_count": 6200
+    },
+    {
+      "model_name": "XGBoost",
+      "horizon_minutes": 60,
+      "mae": 18.361,
+      "rmse": 31.13,
+      "r2": 0.963,
+      "mape_safe": 23.28,
+      "sample_count": 6200
+    },
+    {
+      "model_name": "XGBoost",
+      "horizon_minutes": 120,
+      "mae": 21.372,
+      "rmse": 37.165,
+      "r2": 0.9471,
+      "mape_safe": 27.89,
+      "sample_count": 6200
+    },
+    {
+      "model_name": "HistoricalBaseline",
+      "horizon_minutes": 15,
+      "mae": 19.263,
+      "rmse": 33.567,
+      "r2": 0.9569,
+      "mape_safe": 22.08,
+      "sample_count": 6200
+    },
+    {
+      "model_name": "HistoricalBaseline",
+      "horizon_minutes": 30,
+      "mae": 22.416,
+      "rmse": 40.507,
+      "r2": 0.9373,
+      "mape_safe": 25.12,
+      "sample_count": 6200
+    },
+    {
+      "model_name": "HistoricalBaseline",
+      "horizon_minutes": 60,
+      "mae": 35.929,
+      "rmse": 65.389,
+      "r2": 0.8366,
+      "mape_safe": 37.44,
+      "sample_count": 6200
+    },
+    {
+      "model_name": "HistoricalBaseline",
+      "horizon_minutes": 120,
+      "mae": 68.308,
+      "rmse": 116.315,
+      "r2": 0.4823,
+      "mape_safe": 73.47,
+      "sample_count": 6200
+    }
+  ],
+  "by_route": [
+    {
+      "route_code": "CMRL-BLUE",
+      "model_name": "LightGBM",
+      "mae": 15.495,
+      "rmse": 20.091,
+      "r2": 0.9785,
+      "mape_safe": 21.22,
+      "sample_count": 1400
+    },
+    {
+      "route_code": "CMRL-BLUE",
+      "model_name": "XGBoost",
+      "mae": 15.08,
+      "rmse": 19.425,
+      "r2": 0.9799,
+      "mape_safe": 20.47,
+      "sample_count": 1400
+    },
+    {
+      "route_code": "CMRL-BLUE",
+      "model_name": "HistoricalBaseline",
+      "mae": 23.251,
+      "rmse": 33.189,
+      "r2": 0.9413,
+      "mape_safe": 24.54,
+      "sample_count": 1400
+    },
+    {
+      "route_code": "MRTS-1",
+      "model_name": "LightGBM",
+      "mae": 23.637,
+      "rmse": 31.706,
+      "r2": 0.9767,
+      "mape_safe": 20.97,
+      "sample_count": 1400
+    },
+    {
+      "route_code": "MRTS-1",
+      "model_name": "XGBoost",
+      "mae": 23.417,
+      "rmse": 30.597,
+      "r2": 0.9783,
+      "mape_safe": 20.9,
+      "sample_count": 1400
+    },
+    {
+      "route_code": "MRTS-1",
+      "model_name": "HistoricalBaseline",
+      "mae": 35.714,
+      "rmse": 50.985,
+      "r2": 0.9397,
+      "mape_safe": 25.4,
+      "sample_count": 1400
+    },
+    {
+      "route_code": "MRTS-VEL",
+      "model_name": "LightGBM",
+      "mae": 17.16,
+      "rmse": 22.338,
+      "r2": 0.9797,
+      "mape_safe": 20.9,
+      "sample_count": 1200
+    },
+    {
+      "route_code": "MRTS-VEL",
+      "model_name": "XGBoost",
+      "mae": 17.081,
+      "rmse": 22.038,
+      "r2": 0.9802,
+      "mape_safe": 21.02,
+      "sample_count": 1200
+    },
+    {
+      "route_code": "MRTS-VEL",
+      "model_name": "HistoricalBaseline",
+      "mae": 27.009,
+      "rmse": 38.574,
+      "r2": 0.9395,
+      "mape_safe": 26.36,
+      "sample_count": 1200
+    },
+    {
+      "route_code": "MTC-21G",
+      "model_name": "LightGBM",
+      "mae": 1.605,
+      "rmse": 2.215,
+      "r2": 0.9713,
+      "mape_safe": 10.58,
+      "sample_count": 1200
+    },
+    {
+      "route_code": "MTC-21G",
+      "model_name": "XGBoost",
+      "mae": 1.596,
+      "rmse": 2.135,
+      "r2": 0.9734,
+      "mape_safe": 10.31,
+      "sample_count": 1200
+    },
+    {
+      "route_code": "MTC-21G",
+      "model_name": "HistoricalBaseline",
+      "mae": 2.057,
+      "rmse": 2.996,
+      "r2": 0.9476,
+      "mape_safe": 13.94,
+      "sample_count": 1200
+    },
+    {
+      "route_code": "MTC-29C",
+      "model_name": "LightGBM",
+      "mae": 1.599,
+      "rmse": 2.123,
+      "r2": 0.9728,
+      "mape_safe": 11.4,
+      "sample_count": 1000
+    },
+    {
+      "route_code": "MTC-29C",
+      "model_name": "XGBoost",
+      "mae": 1.557,
+      "rmse": 2.016,
+      "r2": 0.9755,
+      "mape_safe": 11.29,
+      "sample_count": 1000
+    },
+    {
+      "route_code": "MTC-29C",
+      "model_name": "HistoricalBaseline",
+      "mae": 2.004,
+      "rmse": 2.846,
+      "r2": 0.9512,
+      "mape_safe": 14.84,
+      "sample_count": 1000
+    }
+  ],
+  "by_period": [
+    {
+      "period": "Evening Peak",
+      "model_name": "LightGBM",
+      "mae": 14.606,
+      "rmse": 23.659,
+      "r2": 0.9855,
+      "mape_safe": 9.15,
+      "sample_count": 1240
+    },
+    {
+      "period": "Evening Peak",
+      "model_name": "XGBoost",
+      "mae": 14.112,
+      "rmse": 22.153,
+      "r2": 0.9873,
+      "mape_safe": 9.11,
+      "sample_count": 1240
+    },
+    {
+      "period": "Evening Peak",
+      "model_name": "HistoricalBaseline",
+      "mae": 26.145,
+      "rmse": 43.007,
+      "r2": 0.952,
+      "mape_safe": 14.78,
+      "sample_count": 1240
+    },
+    {
+      "period": "Midday",
+      "model_name": "LightGBM",
+      "mae": 12.202,
+      "rmse": 18.848,
+      "r2": 0.9731,
+      "mape_safe": 10.13,
+      "sample_count": 1488
+    },
+    {
+      "period": "Midday",
+      "model_name": "XGBoost",
+      "mae": 12.29,
+      "rmse": 19.035,
+      "r2": 0.9726,
+      "mape_safe": 10.2,
+      "sample_count": 1488
+    },
+    {
+      "period": "Midday",
+      "model_name": "HistoricalBaseline",
+      "mae": 16.899,
+      "rmse": 28.929,
+      "r2": 0.9367,
+      "mape_safe": 12.73,
+      "sample_count": 1488
+    },
+    {
+      "period": "Morning Peak",
+      "model_name": "LightGBM",
+      "mae": 17.236,
+      "rmse": 26.777,
+      "r2": 0.9841,
+      "mape_safe": 7.82,
+      "sample_count": 992
+    },
+    {
+      "period": "Morning Peak",
+      "model_name": "XGBoost",
+      "mae": 16.756,
+      "rmse": 25.726,
+      "r2": 0.9854,
+      "mape_safe": 7.65,
+      "sample_count": 992
+    },
+    {
+      "period": "Morning Peak",
+      "model_name": "HistoricalBaseline",
+      "mae": 33.004,
+      "rmse": 51.048,
+      "r2": 0.9424,
+      "mape_safe": 13.14,
+      "sample_count": 992
+    },
+    {
+      "period": "Off-Peak",
+      "model_name": "LightGBM",
+      "mae": 10.297,
+      "rmse": 16.161,
+      "r2": 0.8676,
+      "mape_safe": 40.66,
+      "sample_count": 2480
+    },
+    {
+      "period": "Off-Peak",
+      "model_name": "XGBoost",
+      "mae": 10.265,
+      "rmse": 15.9,
+      "r2": 0.8719,
+      "mape_safe": 39.92,
+      "sample_count": 2480
+    },
+    {
+      "period": "Off-Peak",
+      "model_name": "HistoricalBaseline",
+      "mae": 11.745,
+      "rmse": 18.644,
+      "r2": 0.8238,
+      "mape_safe": 44.03,
+      "sample_count": 2480
+    }
+  ],
+  "residual_quantiles_5_95": {
+    "LightGBM": {
+      "15": [
+        -32.51,
+        30.29
+      ],
+      "30": [
+        -47.28,
+        36.05
+      ],
+      "60": [
+        -64.83,
+        36.96
+      ],
+      "120": [
+        -112.97,
+        39.59
+      ]
+    },
+    "XGBoost": {
+      "15": [
+        -32.27,
+        30.19
+      ],
+      "30": [
+        -45.1,
+        36.36
+      ],
+      "60": [
+        -64.45,
+        36.81
+      ],
+      "120": [
+        -113.59,
+        40.6
+      ]
+    },
+    "HistoricalBaseline": {
+      "15": [
+        -171.94,
+        35.62
+      ],
+      "30": [
+        -174.13,
+        40.24
+      ],
+      "60": [
+        -201.4,
+        76.42
+      ],
+      "120": [
+        -294.0,
+        171.48
+      ]
+    }
+  }
+}

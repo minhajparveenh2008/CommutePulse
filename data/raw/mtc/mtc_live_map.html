@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no, interactive-widget=resizes-content">
+  <title>MTC Bus Routes and Live Bus Tracking in Chennai | Every Stop</title>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Chennai MTC Buses">
+  <meta property="og:title" content="Chennai MTC buses, every route and every live bus">
+  <meta property="og:description" content="Every Chennai MTC bus route and stop on one map, with live buses, the next bus at every stop, road speeds and fares. Search a route number or find the stop nearest you.">
+  <meta property="og:url" content="https://mtc.reclaimchennai.city/">
+  <meta property="og:image" content="https://mtc.reclaimchennai.city/og/site.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Chennai MTC buses, every route and every live bus">
+  <meta name="twitter:description" content="Every Chennai MTC bus route and stop, every live bus moving on the map, the next bus at every stop, real road speeds and fares.">
+  <meta name="twitter:image" content="https://mtc.reclaimchennai.city/og/site.png">
+  <meta name="description" content="Every Chennai MTC bus route and stop on one map, with live buses, the next bus at every stop, road speeds and fares. Search a route number or find the stop nearest you.">
+  <link rel="icon" href="pwa/icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="pwa/apple-touch-icon.png">
+  <meta name="theme-color" content="#f01b48">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="MTC Buses">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+  <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+  <script src="../assets/busmap/indiaborder.js?v=1"></script>
+  <!-- one look for every bus network (Delhi is the reference): ../assets/busmap/ -->
+  <link rel="stylesheet" href="../assets/busmap/busmap.css?v=38">
+  <style>:root { --c-route:#2563eb; }  /* MTC's route tags stay blue */
+    /* the bus in 3D on its card (live.js hero3D) */
+    .lv-hero { position: relative; min-height: 150px; }
+    /* "Hide buses not on a trip": filled grey with white text while it is in force, as Accessible only is blue */
+    .lv-f.ng { border: 1px solid #e2ddd2; }
+    .lv-f.ng.on, #lv-strip .lv-drop .lv-f.ng.on { background: #6f6b63; color: #fff; border-color: #6f6b63; }
+    .lv-f.ng.on i { background: rgba(255,255,255,.3) !important; color: #fff; }
+    .lv-f.ng.on .lv-n, .lv-f.ng.on span { color: #fff !important; }
+    .lv-f.ng.on:hover { background: #5d5a53; }
+    /* folded bus card: the next stop on its last line (live.js miniNext) */
+    .lv-mnext { display: none; }
+    #card.min.lv-hasnext .lv-mnext { display: flex; align-items: center; gap: 7px; margin-top: 5px; font-size: 13px; font-weight: 600; color: #1c1c1e; min-width: 0; }
+    #card.min.lv-hasnext { max-height: 110px; }
+    @media (min-width:700px){ #card.min.lv-hasnext { max-height: 102px; } }
+    .lv-mnext > i { flex: none; width: 9px; height: 9px; border-radius: 50%; background: #9a958a; }
+    .lv-mtrack { overflow: hidden; white-space: nowrap; min-width: 0; flex: 1; mask-image: linear-gradient(90deg, #000 92%, transparent); -webkit-mask-image: linear-gradient(90deg, #000 92%, transparent); }
+    .lv-mtxt { display: inline-block; }
+    .lv-mtxt.scroll { animation: lv-mscroll var(--dur, 8s) ease-in-out infinite; }
+    @keyframes lv-mscroll { 0%, 18% { transform: translateX(0); } 70%, 88% { transform: translateX(var(--dx)); } 100% { transform: translateX(0); } }
+    .lv-mnext.appr > i { background: #f0a000; animation: lv-blink 1.4s ease-in-out infinite; }
+    .lv-mnext.appr .lv-mtrack b { animation: lv-blink 1.4s ease-in-out infinite; }
+    .lv-mnext.near > i { background: #f01b48; animation: lv-blink .5s steps(2, jump-none) infinite; }
+    .lv-mnext.near .lv-mtrack b { color: #d3123b; animation: lv-blink .5s steps(2, jump-none) infinite; }
+    .lv-mnext.at > i { background: #16a34a; box-shadow: 0 0 0 3px rgba(22,163,74,.2); }
+    .lv-mnext.at .lv-mtrack b { color: #15803d; }
+    @keyframes lv-blink { 50% { opacity: .25; } }
+    @media (prefers-reduced-motion: reduce) { .lv-mnext .lv-mtrack b, .lv-mnext > i { animation: none !important; } .lv-mtxt.scroll { animation-duration: 20s; } }
+    body.bm-dark #card.min.lv-hasnext .lv-mnext { color: #f2f2f2; }
+    .lv-shade { display: flex; gap: 8px; align-items: flex-start; margin: 8px 0 2px; padding: 8px 10px; border-radius: 10px; background: #fff6dc; color: #5a4300; font-size: 13px; line-height: 1.35; }
+    .lv-shade svg { flex: none; margin-top: 1px; color: #e09a00; }
+    .lv-shade.even { background: #f3f1ea; color: #555; }
+    body.bm-dark .lv-shade { background: #3a3220; color: #f3e3b5; }
+    body.bm-dark .lv-shade.even { background: #2c2c2e; color: #ccc; }
+    .lv-mv { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .35s; background: transparent; --poster-color: transparent; --progress-bar-color: transparent; }
+    .lv-mv.in { position: relative; opacity: 1; height: 180px; cursor: grab; }
+    .lv-mv.in:active { cursor: grabbing; }
+    /* a stray bus named in the route card: MTC lists it on the route, it is on another road */
+    .lv-link { font: inherit; color: inherit; background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer; }
+    /* the route card's workings: folded until tapped (app.js renderWorkings) */
+    #card .wktg { display: flex; align-items: center; gap: 6px; width: 100%; background: none; border: 0; padding: 6px 0; font-family: inherit; cursor: pointer; text-align: left; }
+    #card .wktg i { width: 7px; height: 7px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(-45deg); transition: transform .15s; margin-left: 2px; }
+    #card .wktg[aria-expanded="true"] i { transform: rotate(45deg); }
+    /* where the rider can catch the route or bus (live.js nearRoute / nearBus) */
+    .lv-near { display: grid; gap: 6px; margin-bottom: 4px; }
+    .lv-nr { display: grid; grid-template-columns: 1fr auto; grid-template-areas: "dir nx" "st nx"; gap: 1px 10px; align-items: center; width: 100%; text-align: left; font: inherit; color: inherit; background: var(--glass-inner, #fff); border: 1px solid rgba(0,0,0,.07); border-radius: 12px; padding: 9px 11px; cursor: pointer; }
+    .lv-nr .dir { grid-area: dir; font-weight: 700; font-size: 13.5px; }
+    .lv-nr .st { grid-area: st; font-size: 12.5px; color: var(--muted); }
+    .lv-nr .st b { color: var(--ink, #1c1c1e); font-weight: 600; }
+    .lv-nr .nx { grid-area: nx; text-align: right; font-size: 12px; color: var(--muted); max-width: 46%; }
+    .lv-nr .nx > small { display: block; }
+    .lv-cd b { font-size: 17px; color: var(--ink, #1c1c1e); font-variant-numeric: tabular-nums; }
+    .lv-cd small { display: block; font-weight: 600; }
+    .lv-nearbus .lv-cd b { font-size: inherit; } .lv-nearbus .lv-cd small { display: inline; }
+    .lv-cd .ok { color: #15803d; } .lv-cd .go { color: #c2410c; } .lv-cd .miss { color: #b91c1c; }
+    body.bm-dark .lv-nr { background: rgba(255,255,255,.05); border-color: rgba(255,255,255,.1); }
+    body.bm-dark .lv-nr .st b, body.bm-dark .lv-cd b { color: #f2f2f2; }
+    body.bm-dark .lv-cd .ok { color: #4ade80; } body.bm-dark .lv-cd .go { color: #fb923c; } body.bm-dark .lv-cd .miss { color: #f87171; }
+  </style>
+  <link rel="stylesheet" href="../assets/busmap/editor.css?v=2">
+  <script src="../assets/busmap/i18n.js?v=18" data-langs="en,ta" data-names-ta="../assets/busmap/places/ta_chennai.json?v=1"></script>
+<link rel="canonical" href="https://mtc.reclaimchennai.city/">
+<script type="application/ld+json" id="seo-ld">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Chennai MTC Bus Explorer","url":"https://mtc.reclaimchennai.city/","applicationCategory":"TravelApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"inLanguage":"en","publisher":{"@type":"Organization","name":"Reclaim City Foundation","url":"https://reclaim.city/"},"about":{"@type":"Organization","name":"Metropolitan Transport Corporation (Chennai)","alternateName":"MTC"}},{"@type":"Dataset","license":"https://creativecommons.org/licenses/by/4.0/","name":"Chennai MTC live bus positions","description":"Live GPS positions, arrival predictions and GTFS-Realtime for every Chennai MTC bus.","url":"https://mtc.reclaimchennai.city/developers.html","isAccessibleForFree":true,"creator":{"@type":"Organization","name":"Reclaim City Foundation","url":"https://reclaim.city/"}}]}</script>
+<!-- ai-hints -->
+<meta name="reclaim:system" content="mapsv2">
+<link rel="alternate" type="text/plain" title="Guide for AI assistants (llms.txt)" href="https://mtc.reclaimchennai.city/llms.txt">
+<link rel="alternate" type="application/json" title="Every bus system: feeds, live data, planner" href="https://maps.reclaim.city/ai/systems.json">
+<link rel="service-desc" type="application/openapi+json" href="https://api.reclaim.city/transit/v1/openapi.json">
+<link rel="mcp-server" href="https://api.reclaim.city/mcp">
+<!-- /ai-hints -->
+<script defer src=https://analysis.reclaimchennai.city/rc.js data-website-id=2aed3791-2950-4dd4-98ce-c1e228da0bfb></script></head>
+
+<body>
+<!-- ai-guide --><noscript><div style="max-width:720px;margin:16px auto;font:15px/1.5 system-ui,sans-serif"><h1>Chennai MTC bus map</h1><p>Every Chennai MTC bus route and stop on one map, with live buses, the next bus at every stop, road speeds and fares. Search a route number or find the stop nearest you.</p><p>This map needs JavaScript. AI assistants and programs: read the data instead of this page. Guide: <a href="https://mtc.reclaimchennai.city/llms.txt">https://mtc.reclaimchennai.city/llms.txt</a>. MCP server (no key): https://api.reclaim.city/mcp (system "mapsv2"). JSON API: https://api.reclaim.city/transit/v1/departures?system=mapsv2&amp;stop=&lt;stop id, name, or lat,lon from this link's ?stop=&gt;, https://api.reclaim.city/transit/v1/plan?system=mapsv2&amp;from=…&amp;to=…&amp;time=12:00 (live buses and arrival times, timetables, journey planner; OpenAPI https://api.reclaim.city/transit/v1/openapi.json). Connect an assistant: <a href="https://maps.reclaim.city/connect/">https://maps.reclaim.city/connect/</a>.</p></div></noscript><!-- /ai-guide -->
+  <div id="map"></div>
+  <div id="loading"><img id="pxcoach" alt="" width="190" height="141"><span>Loading Chennai bus network…</span></div>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+    <g id="g-bus"><path fill="currentColor" d="M17.5 8.52c-.15-.66-.6-.92-1.29-1.19-.66-.26-2.27-.57-3.46-.58-1.19 0-2.8.32-3.47.58-.68.26-1.13.53-1.27 1.19l-.51 3.67v5.05h.88v.79c0 .96 1.51.96 1.51 0v-.8h5.72v.8c0 .96 1.51.96 1.51 0v-.8H18v-5.05l-.51-3.66zm-6.91-.33h4.32c.43 0 .43.6 0 .6H10.6a.3.3 0 0 1 0-.59zm-1.46 7.47c-.4 0-.72-.3-.72-.69 0-.37.32-.67.71-.67.4 0 .73.3.73.67 0 .38-.33.68-.73.68h.01zm3.57-2.69H9.12c-.38 0-.46-.25-.42-.5l.4-2.66c.05-.33.17-.54.62-.54h6.04c.46 0 .57.21.63.54l.4 2.66c.04.25-.04.5-.41.5H12.7zm3.67 2.68c-.4 0-.73-.3-.73-.68 0-.37.33-.67.73-.67.4 0 .72.3.74.67 0 .38-.33.68-.73.68h-.01z"/></g>
+  </defs></svg>
+
+  <div id="fabs">
+    <button id="search-fab" title="Search" aria-label="Search" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>
+    </button>
+  </div>
+
+  <div class="mapbtns">
+    <button class="mapbtn" id="layers-btn" title="Layers" aria-label="Layers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></button>
+    <button class="mapbtn" id="loc-btn" title="My location" aria-label="My location"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><line x1="12" y1="2" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22"/><line x1="2" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22" y2="12"/><circle cx="12" cy="12" r="2.6" fill="currentColor" stroke="none"/></svg></button>
+  </div>
+  <div id="layer-menu">
+    <button class="lyr on" data-lyr="routes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="5" r="2.6"/><path d="M8.6 19h8.9a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7h8.9"/></svg><span>Bus routes</span></button>
+    <button class="lyr on" data-lyr="labels"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h16M4 15h16M10 3 8 21M16 3l-2 18"/></svg><span>Route numbers</span></button>
+    <button class="lyr on" data-lyr="stops"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/></svg><span>Bus stops</span></button>
+    <button class="lyr on" data-lyr="metro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="13" rx="4"/><path d="M8 3.2V6a4 4 0 0 0 8 0V3.2"/><path d="M9 12h.01M15 12h.01M7.5 16 5.5 21M16.5 16l2 5"/></svg><span>Metro / MRTS</span></button>
+    <button class="lyr on" data-lyr="termini"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1.2-1 4-1 5 2 8 2 4-1 4-1V3s-1.2 1-4 1-5-2-8-2-4 1-4 1Z"/><path d="M4 22v-7"/></svg><span>Termini</span></button>
+    <a class="lyr" href="db/" style="text-decoration:none;display:flex;align-items:center;gap:10px;padding:8px 11px;border-radius:8px;font-size:13px;color:var(--ink);font-weight:600;border-top:1px solid var(--line);margin-top:4px"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/></svg><span>Dashboard</span></a>
+  </div>
+
+  <div id="panel">
+    <div class="ptop">
+      <h1>Chennai MTC Buses</h1>
+      <div id="searchbox">
+        <input id="q" type="search" placeholder="Route, stop, bus or journey…" autocomplete="off">
+        <svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>
+      </div>
+    </div>
+    <div id="results"></div>
+  </div>
+
+  <div id="card">
+    <div class="chead">
+      <button class="cclose" id="card-close" aria-label="Close">✕</button>
+      <h2 id="card-title"></h2>
+      <div class="csub" id="card-sub"></div>
+    </div>
+    <div class="cscroll" id="card-body"></div>
+  </div>
+
+  <script src="../assets/busmap/busmap.js?v=20"></script>
+  <script src="../assets/busmap/nearby.js?v=5" data-walk="/walk/route" data-card="off"></script>
+  <script src="../assets/busmap/cables.js?v=4b"></script>
+  <script src="app.js?v=202612171653"></script>
+  <script src="../assets/busmap/incidents.js?v=27"></script>
+  <script src="incidents_mtc.js?v=3"></script>
+  <script src="buses.js?v=4"></script>
+  <script src="iso.js?v=4"></script>
+  <!-- the loading screen: MTC's nine service types one after another, in their map colours (live.js ST), drawn
+       by iso.js on the page; each livery is lent to BUSART.L only while its picture is drawn -->
+  <script>(() => {
+    const T = [['Ordinary', '#d9468f'], ['Low floor', '#6b3fc2'], ['Deluxe', '#e8772e'], ['Express', '#d4b106'], ['Small bus', '#5f6b7a'],
+      ['Ladies only', '#f490b8'], ['Electric', '#1f9d55', 1], ['Electric AC', '#1f9d55', 1, 1], ['Premium', '#a8823a', 1, 1]];
+    const mix = (h, t, k) => '#' + [1, 3, 5].map(i => Math.round(parseInt(h.slice(i, i + 2), 16) * (1 - k) + t * k).toString(16).padStart(2, '0')).join('');
+    BUSMAP.loaderCycle(T.map(([name, col, ev, ac], i) => ({ name, col, img: () => {
+      const k = '_ld' + i, L = BUSART.L;
+      L[k] = { name, roof: mix(col, 255, 0.5), body: col, skirt: mix(col, 0, 0.3), glass: ev || ac ? '#15181c' : '#33404a', stripe: '#ffffff',
+        bolt: ev ? '#ffffff' : null, mask: ev || ac ? '#16191d' : col, key: col, ev: ev ? 1 : 0, ac: ac ? 1 : 0, panel: ev || ac ? 1 : 0 };
+      try { return BUSISO.portrait(k, 1, BUSMAP.LOADER_HEADING); } finally { delete L[k]; }
+    } })));
+  })();</script>
+  <script src="../assets/busmap/delta.js?v=1b"></script>
+  <script src="../assets/busmap/selfx.js?v=4"></script>
+  <script src="live.js?v=75"></script>
+  <script src="traffic.js?v=4"></script>
+  <script src="../assets/busmap/divert.js?v=6"></script>
+  <script src="../assets/busmap/editor.js?v=5"></script>
+  <script src="../assets/busmap/editkit.js?v=2"></script>
+  <script src="../assets/busmap/planner.js?v=17"></script>
+  <script src="../assets/busmap/plannerui.js?v=19" data-stops="" data-timetable="" data-occupancy="" data-ph="Adyar to T Nagar at 9 am" data-credit="Timetable: MTC, from the Chennai One feed (India_GTFS)."></script>
+<script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));</script>
+<script src="../assets/busmap/askai.js?v=1" defer></script>
+<script src="../assets/busmap/askbus.js?v=1" defer data-city="Chennai (MTC)"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6ce5c648919d5ee',t:'MTc5Nzc2NjcwNw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6ce5c648919d5ee',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"b16479f828de4b8496444a3ec128777c","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+
+</html>

@@ -1,0 +1,483 @@
+[
+  {
+    "source_name": "cmrl_phpdt",
+    "folder": "cmrl",
+    "url": "https://commuters-data.chennaimetrorail.org/phpdt",
+    "saved_path": "C:\\Users\\Raagini Ramakrishnan\\neorv32-setups\\commutepulse\\data\\raw\\cmrl\\phpdt.html",
+    "fetched_at": "2026-12-20T11:37:38.330737+00:00",
+    "status_code": 200,
+    "content_type": "text/html",
+    "bytes": 29140,
+    "summary": {
+      "title": "Commuters Data",
+      "asset_links": [
+        "runtime-es2015.a27e93aa8df441ad6efe.js",
+        "runtime-es5.a27e93aa8df441ad6efe.js",
+        "polyfills-es5.d976e57840e6b532bca2.js",
+        "polyfills-es2015.83514e9a0806b0b41b76.js",
+        "scripts.b259b0bb78b5f2e1813f.js",
+        "main-es2015.bdca11e4f325c6f40b4b.js",
+        "main-es5.bdca11e4f325c6f40b4b.js"
+      ],
+      "api_hints": []
+    },
+    "error": null
+  },
+  {
+    "source_name": "reclaim_api_docs",
+    "folder": "mtc",
+    "url": "https://api.reclaimchennai.city/docs/",
+    "saved_path": "C:\\Users\\Raagini Ramakrishnan\\neorv32-setups\\commutepulse\\data\\raw\\mtc\\reclaim_docs.html",
+    "fetched_at": "2026-12-20T11:37:38.333884+00:00",
+    "status_code": 200,
+    "content_type": "text/html; charset=utf-8",
+    "bytes": 100325,
+    "summary": {
+      "title": "Free Public APIs for Chennai, Tamil Nadu and India | API Docs",
+      "asset_links": [
+        "https://api.reclaim.city/transit/v1/openapi.json",
+        "https://api.reclaim.city/tenders/v1/openapi.json",
+        "https://api.reclaim.city/tasmac/v1/openapi.json",
+        "https://api.reclaim.city/traffic/v1/openapi.json",
+        "https://api.reclaim.city/geo/openapi.json",
+        "https://api.reclaim.city/.well-known/ai-catalog.json",
+        "https://api.reclaim.city/.well-known/agent-skills/index.json",
+        "https://api.reclaim.city/.well-known/mcp/server-card.json",
+        "https://maps.reclaim.city/ai/systems.json",
+        "https://tasmac.reclaimchennai.city/.well-known/agent-skills/index.json",
+        "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092"
+      ],
+      "api_hints": [
+        "https://api.reclaim.city/transit/v1/openapi.json",
+        "https://api.reclaim.city/tenders/v1/openapi.json",
+        "https://api.reclaim.city/tasmac/v1/openapi.json",
+        "https://api.reclaim.city/traffic/v1/openapi.json",
+        "https://api.reclaim.city/geo/openapi.json",
+        "https://api.reclaim.city/.well-known/api-catalog",
+        "https://api.reclaim.city/.well-known/ai-catalog.json",
+        "https://api.reclaim.city/.well-known/agent-skills/index.json",
+        "https://api.reclaim.city/geo/api/lookup",
+        "https://api.reclaim.city/geo/api/lookup?lat=13.0604&lng=80.2496",
+        "https://api.reclaim.city/geo/api/health",
+        "https://police.reclaimchennai.city/api/lookup?lat=&amp;lng=",
+        "https://police.reclaimchennai.city/api/reports/public",
+        "https://police.reclaimchennai.city/api/stats",
+        "https://police.reclaimchennai.city/api/report",
+        "https://cpi.reclaimchennai.city/api/meta",
+        "https://cpi.reclaimchennai.city/api/dates",
+        "https://cpi.reclaimchennai.city/api/map",
+        "https://cpi.reclaimchennai.city/api/zones",
+        "https://cpi.reclaimchennai.city/api/dynamics"
+      ]
+    },
+    "error": null
+  },
+  {
+    "source_name": "reclaim_openapi",
+    "folder": "mtc",
+    "url": "https://api.reclaimchennai.city/openapi.json",
+    "saved_path": "C:\\Users\\Raagini Ramakrishnan\\neorv32-setups\\commutepulse\\data\\raw\\mtc\\reclaim_openapi.json",
+    "fetched_at": "2026-12-20T11:37:38.335290+00:00",
+    "status_code": 404,
+    "content_type": "text/plain; charset=utf-8",
+    "bytes": 9,
+    "summary": null,
+    "error": "HTTP 404: Not found"
+  },
+  {
+    "source_name": "reclaim_feeds_catalog",
+    "folder": "mtc",
+    "url": "https://maps.reclaim.city/gtfs/feeds.json",
+    "saved_path": "C:\\Users\\Raagini Ramakrishnan\\neorv32-setups\\commutepulse\\data\\raw\\mtc\\feeds.json",
+    "fetched_at": "2026-12-20T11:37:38.336932+00:00",
+    "status_code": 200,
+    "content_type": "application/json",
+    "bytes": 194761,
+    "summary": {
+      "type": "dict",
+      "keys": [
+        "generated",
+        "repository",
+        "spec",
+        "feeds"
+      ],
+      "counts": {
+        "spec": 2,
+        "feeds": 108
+      }
+    },
+    "error": null
+  },
+  {
+    "source_name": "mtc_rt_vehicle_positions",
+    "folder": "mtc",
+    "url": "https://maps.reclaim.city/mapsv2/rt/vehicle_positions.json",
+    "saved_path": "C:\\Users\\Raagini Ramakrishnan\\neorv32-setups\\commutepulse\\data\\raw\\mtc\\rt_vehicle_positions.json",
+    "fetched_at": "2026-12-20T11:37:38.337872+00:00",
+    "status_code": 200,
+    "content_type": "application/json",
+    "bytes": 916168,
+    "summary": {
+      "type": "dict",
+      "keys": [
+        "header",
+        "entity"
+      ],
+      "counts": {
+        "header": 4,
+        "entity": 2453
+      }
+    },
+    "error": null
+  },
+  {
+    "source_name": "mtc_rt_trip_updates",
+    "folder": "mtc",
+    "url": "https://maps.reclaim.city/mapsv2/rt/trip_updates.json",
+    "saved_path": "C:\\Users\\Raagini Ramakrishnan\\neorv32-setups\\commutepulse\\data\\raw\\mtc\\rt_trip_updates.json",
+    "fetched_at": "2026-12-20T11:37:38.340195+00:00",
+    "status_code": 200,
+    "content_type": "application/json",
+    "bytes": 3433678,
+    "summary": {
+      "type": "dict",
+      "keys": [
+        "header",
+        "entity"
+      ],
+      "counts": {
+        "header": 4,
+        "entity": 1801
+      }
+    },
+    "error": null
+  },
+  {
+    "source_name": "mtc_rt_status",
+    "folder": "mtc",
+    "url": "https://maps.reclaim.city/mapsv2/rt/status.json",
+    "saved_path": "C:\\Users\\Raagini Ramakrishnan\\neorv32-setups\\commutepulse\\data\\raw\\mtc\\rt_status.json",
+    "fetched_at": "2026-12-20T11:37:38.903026+00:00",
+    "status_code": 200,
+    "content_type": "application/json",
+    "bytes": 1102,
+    "summary": {
+      "type": "dict",
+      "keys": [
+        "network",
+        "generated",
+        "generated_iso",
+        "generator",
+        "proto",
+        "ok",
+        "error",
+        "feed_written",
+        "feed_time",
+        "written",
+        "vehicles",
+        "on_trip",
+        "on_new_trip",
+        "on_route",
+        "trip_updates",
+        "stop_time_updates",
+        "input_buses",
+        "input_time",
+        "newest_fix",
+        "input_age_s"
+      ],
+      "counts": {
+        "counters": 20
+      }
+    },
+    "error": null
+  },
+  {
+    "source_name": "mtc_live_vehicles",
+    "folder": "mtc",
+    "url": "https://maps.reclaim.city/mapsv2/live/vehicles.json",
+    "saved_path": "C:\\Users\\Raagini Ramakrishnan\\neorv32-setups\\commutepulse\\data\\raw\\mtc\\live_vehicles.json",
+    "fetched_at": "2026-12-20T11:38:02.667617+00:00",
+    "status_code": 200,
+    "content_type": "application/json",
+    "bytes": 351056,
+    "summary": {
+      "type": "dict",
+      "keys": [
+        "t",
+        "fmt",
+        "polled",
+        "cycle",
+        "v",
+        "src",
+        "eta"
+      ],
+      "counts": {
+        "v": 2449,
+        "eta": 2
+      }
+    },
+    "error": null
+  },
+  {
+    "source_name": "mtc_live_now",
+    "folder": "mtc",
+    "url": "https://maps.reclaim.city/mapsv2/live/now.json",
+    "saved_path": "C:\\Users\\Raagini Ramakrishnan\\neorv32-setups\\commutepulse\\data\\raw\\mtc\\live_now.json",
+    "fetched_at": "2026-12-20T11:38:02.732227+00:00",
+    "status_code": 200,
+    "content_type": "application/json",
+    "bytes": 214714,
+    "summary": {
+      "type": "dict",
+      "keys": [
+        "t",
+        "fmt",
+        "step",
+        "about",
+        "fields",
+        "v"
+      ],
+      "counts": {
+        "fields": 9,
+        "v": 2449
+      }
+    },
+    "error": null
+  },
+  {
+    "source_name": "reclaim_transit_systems",
+    "folder": "mtc",
+    "url": "https://api.reclaim.city/transit/v1/systems",
+    "saved_path": "C:\\Users\\Raagini Ramakrishnan\\neorv32-setups\\commutepulse\\data\\raw\\mtc\\transit_systems.json",
+    "fetched_at": "2026-12-20T11:38:02.869130+00:00",
+    "status_code": 200,
+    "content_type": "application/json; charset=utf-8",
+    "bytes": 21571,
+    "summary": {
+      "type": "dict",
+      "keys": [
+        "count",
+        "systems",
+        "note"
+      ],
+      "counts": {
+        "systems": 73
+      }
+    },
+    "error": null
+  },
+  {
+    "source_name": "reclaim_transit_buses",
+    "folder": "mtc",
+    "url": "https://api.reclaim.city/transit/v1/buses?system=mtc",
+    "saved_path": "C:\\Users\\Raagini Ramakrishnan\\neorv32-setups\\commutepulse\\data\\raw\\mtc\\transit_buses.json",
+    "fetched_at": "2026-12-20T11:38:02.892785+00:00",
+    "status_code": 200,
+    "content_type": "application/json; charset=utf-8",
+    "bytes": 5427,
+    "summary": {
+      "type": "dict",
+      "keys": [
+        "system",
+        "feed_age_s",
+        "matched",
+        "buses",
+        "note"
+      ],
+      "counts": {
+        "buses": 25
+      }
+    },
+    "error": null
+  },
+  {
+    "source_name": "mtc_live_map_page",
+    "folder": "mtc",
+    "url": "https://mtc.reclaimchennai.city/",
+    "saved_path": "C:\\Users\\Raagini Ramakrishnan\\neorv32-setups\\commutepulse\\data\\raw\\mtc\\mtc_live_map.html",
+    "fetched_at": "2026-12-20T11:38:02.950052+00:00",
+    "status_code": 200,
+    "content_type": "text/html; charset=utf-8",
+    "bytes": 19778,
+    "summary": {
+      "title": "MTC Bus Routes and Live Bus Tracking in Chennai | Every Stop",
+      "asset_links": [
+        "https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css",
+        "https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js",
+        "../assets/busmap/indiaborder.js?v=1",
+        "../assets/busmap/i18n.js?v=18",
+        "https://maps.reclaim.city/ai/systems.json",
+        "https://api.reclaim.city/transit/v1/openapi.json",
+        "../assets/busmap/busmap.js?v=20",
+        "../assets/busmap/nearby.js?v=5",
+        "../assets/busmap/cables.js?v=4b",
+        "app.js?v=202612171653",
+        "../assets/busmap/incidents.js?v=27",
+        "incidents_mtc.js?v=3",
+        "buses.js?v=4",
+        "iso.js?v=4",
+        "../assets/busmap/delta.js?v=1b",
+        "../assets/busmap/selfx.js?v=4",
+        "live.js?v=75",
+        "traffic.js?v=4",
+        "../assets/busmap/divert.js?v=6",
+        "../assets/busmap/editor.js?v=5"
+      ],
+      "api_hints": [
+        "https://maps.reclaim.city/ai/systems.json",
+        "https://api.reclaim.city/transit/v1/openapi.json",
+        "https://api.reclaim.city/transit/v1/openapi.json)."
+      ]
+    },
+    "error": null
+  },
+  {
+    "source_name": "mtc_historical_db_page",
+    "folder": "mtc",
+    "url": "https://mtc.reclaimchennai.city/db/",
+    "saved_path": "C:\\Users\\Raagini Ramakrishnan\\neorv32-setups\\commutepulse\\data\\raw\\mtc\\mtc_db.html",
+    "fetched_at": "2026-12-20T11:38:03.401506+00:00",
+    "status_code": 200,
+    "content_type": "text/html; charset=utf-8",
+    "bytes": 112780,
+    "summary": {
+      "title": "MTC Bus Fleet Dashboard | Chennai Buses on the Road, Measured",
+      "asset_links": [
+        "https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css",
+        "https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js",
+        "../../assets/busmap/indiaborder.js?v=1",
+        "history.js?v=3",
+        "../../assets/busmap/dbsearch/dbsearch.js?v=2",
+        "../../assets/busmap/dbsearch/sources.js?v=2",
+        "bunchsearch.js?v=1",
+        "../../assets/busmap/dbsearch/skips.js?v=1",
+        "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092"
+      ],
+      "api_hints": [
+        "https://fonts.googleapis.com",
+        "https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap",
+        "https://github.com/reclaimchennai/ChennaiGTFS/tree/chennai-one-feeds/data/chennai-one/fares"
+      ]
+    },
+    "error": null
+  },
+  {
+    "source_name": "sr_press_release_1218",
+    "folder": "suburban",
+    "url": "https://sr.indianrailways.gov.in/documents/press-release/preview/1218",
+    "saved_path": "C:\\Users\\Raagini Ramakrishnan\\neorv32-setups\\commutepulse\\data\\raw\\suburban\\sr_1218.html",
+    "fetched_at": "2026-12-20T11:38:26.547225+00:00",
+    "status_code": 200,
+    "content_type": "text/html;charset=UTF-8",
+    "bytes": 146383,
+    "summary": {
+      "title": "Preview \u2013 Tambaram - Chengalpattu 4th line : Four lines, One Future - SR Cover Story",
+      "asset_links": [
+        "https://translation-plugin.bhashini.co.in/v3/website_translation_utility.js",
+        "/admin/js/input-guard.js",
+        "/publicView/assets/js/jquery-3.4.1.min.js?v=1795088380836",
+        "/publicView/assets/js/bootstrap.min.js?v=1795088380836",
+        "/publicView/assets/js/popper.min.js?v=1795088380836",
+        "/publicView/assets/js/jquery.flexslider.js?v=1795088380836",
+        "/publicView/assets/js/main.js?v=1795088380836",
+        "/publicView/assets/js/owl.carousel.js?v=1795088380836",
+        "/publicView/assets/js/jquery.easy-ticker.js?v=1795088380836",
+        "/publicView/assets/js/jquery.easing.min.js?v=1795088380836",
+        "/publicView/assets/js/lightbox.min.js?v=1795088380836",
+        "/publicView/assets/js/jquery.mCustomScrollbar.js?v=1795088380836",
+        "/publicView/assets/js/jquery-ui.js?v=1795088380836",
+        "/publicView/assets/js/ticker_custom.js?v=1795088380836",
+        "https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css",
+        "https://cdn.jsdelivr.net/npm/sweetalert2@11",
+        "https://cdn.jsdelivr.net/npm/alertifyjs@1.14.0/build/css/alertify.min.css",
+        "https://cdn.jsdelivr.net/npm/alertifyjs@1.14.0/build/css/themes/default.min.css",
+        "https://cdn.jsdelivr.net/npm/alertifyjs@1.14.0/build/alertify.min.js",
+        "https://www.googletagmanager.com/gtm.js?id=GTM-TQMWDL7Z"
+      ],
+      "api_hints": [
+        "https://fonts.googleapis.com/icon?family=Material+Icons"
+      ]
+    },
+    "error": null
+  },
+  {
+    "source_name": "cmrl_home",
+    "folder": "cmrl",
+    "url": "https://chennaimetrorail.org/",
+    "saved_path": "C:\\Users\\Raagini Ramakrishnan\\neorv32-setups\\commutepulse\\data\\raw\\cmrl\\cmrl_home.html",
+    "fetched_at": "2026-12-20T11:38:26.558853+00:00",
+    "status_code": 200,
+    "content_type": "text/html; charset=UTF-8",
+    "bytes": 209552,
+    "summary": {
+      "title": "Home | CMRL - Welcome to Chennai Metro Rail",
+      "asset_links": [
+        "https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css",
+        "https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.css",
+        "https://chennaimetrorail.org/wp-includes/js/jquery/jquery.min.js?ver=3.7.1",
+        "https://chennaimetrorail.org/wp-includes/js/jquery/jquery-migrate.min.js?ver=3.4.1",
+        "https://chennaimetrorail.org/wp-content/themes/CMRL%20-%20English/assets/js/polyfills.js?ver=2.0",
+        "https://chennaimetrorail.org/wp-content/themes/CMRL%20-%20English/assets/js/primary-navigation.js?ver=2.0",
+        "/wp-content/uploads/2023/11/Line-Map.pdf",
+        "/wp-content/uploads/2024/06/Phase-1-With-Extension-Map-new.pdf",
+        "/wp-content/uploads/2026/11/Phase-I-II-Updated-Map_Name-change-28.07.2026.pdf",
+        "/wp-content/uploads/2023/11/NOC-policy-guidelines.pdf",
+        "/wp-content/uploads/2026/10/Parking-Facility-at-Stations.pdf",
+        "/wp-content/uploads/2026/10/Parking-Tariff.pdf",
+        "https://chennaimetrorail.org/wp-content/uploads/2026/12/Media-wise-Ridership-details_April_2023-to-November_2026.pdf",
+        "/wp-content/uploads/2023/11/Cycle-Pamplet.pdf",
+        "/wp-content/uploads/2025/03/Chennai-Metro-Rail-Carriage-and-Ticket-Rule-2014-and-Amendments.pdf",
+        "/wp-content/uploads/2023/12/CMRL-Brochrue.pdf",
+        "/wp-content/uploads/2026/10/GESI-Newsletter-Issue-01-1.pdf",
+        "/wp-content/uploads/2023/12/fraud_prevention.pdf",
+        "/wp-content/uploads/2023/12/Whistle_Blower.pdf",
+        "https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"
+      ],
+      "api_hints": [
+        "https://chennaimetrorail.org/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fchennaimetrorail.org%2F",
+        "https://chennaimetrorail.org/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fchennaimetrorail.org%2F&#038;format=xml",
+        "https://chennaimetrorail.org/wp-json/",
+        "https://chennaimetrorail.org/wp-json/wp/v2/pages/8",
+        "https://chennaimetrorail.org/wp-content/uploads/2026/12/Media-wise-Ridership-details_April_2023-to-November_2026.pdf",
+        "https://commuters-data.chennaimetrorail.org/phpdt",
+        "https://cdn.jsdelivr.net/npm/@tmcw/togeojson@5.8.1/dist/togeojson.umd.js",
+        "https://maps.googleapis.com/maps/api/js?key=AIzaSyCNvsQ24yfcoVlVwKNZLh3RZA5w4aOCFUQ&libraries=places&callback=initMaps",
+        "https://www.google.com/recaptcha/api.js?render=6LdBoHgqAAAAAPWTRQoIrYmWRpFaq3zr9b57V7_A&amp;ver=3.0"
+      ]
+    },
+    "error": null
+  },
+  {
+    "source_name": "open_meteo_chennai",
+    "folder": "weather",
+    "url": "https://api.open-meteo.com/v1/forecast?latitude=13.0827&longitude=80.2707&current=temperature_2m,relative_humidity_2m,rain,precipitation,weather_code&hourly=temperature_2m,precipitation,rain,weather_code&forecast_days=2&timezone=Asia/Kolkata",
+    "saved_path": "C:\\Users\\Raagini Ramakrishnan\\neorv32-setups\\commutepulse\\data\\raw\\weather\\open_meteo_chennai.json",
+    "fetched_at": "2026-12-20T11:38:26.979903+00:00",
+    "status_code": 200,
+    "content_type": "application/json; charset=utf-8",
+    "bytes": 2443,
+    "summary": {
+      "type": "dict",
+      "keys": [
+        "latitude",
+        "longitude",
+        "generationtime_ms",
+        "utc_offset_seconds",
+        "timezone",
+        "timezone_abbreviation",
+        "elevation",
+        "current_units",
+        "current",
+        "hourly_units",
+        "hourly"
+      ],
+      "counts": {
+        "current_units": 7,
+        "current": 7,
+        "hourly_units": 5,
+        "hourly": 5
+      }
+    },
+    "error": null
+  }
+]

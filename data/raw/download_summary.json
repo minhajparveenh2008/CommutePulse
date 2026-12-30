@@ -1,0 +1,192 @@
+{
+  "downloads": [
+    {
+      "name": "gtfs_mtc",
+      "status": 200,
+      "bytes": 14442829,
+      "path": "C:\\Users\\Raagini Ramakrishnan\\neorv32-setups\\commutepulse\\data\\raw\\mtc\\mtc_gtfs.zip",
+      "url": "https://maps.reclaim.city/gtfs/mtc.zip"
+    },
+    {
+      "name": "gtfs_cmrl",
+      "status": 200,
+      "bytes": 139709,
+      "path": "C:\\Users\\Raagini Ramakrishnan\\neorv32-setups\\commutepulse\\data\\raw\\cmrl\\chennai_metro_gtfs.zip",
+      "url": "https://maps.reclaim.city/gtfs/chennai-metro.zip"
+    },
+    {
+      "name": "gtfs_suburban",
+      "status": 200,
+      "bytes": 188588,
+      "path": "C:\\Users\\Raagini Ramakrishnan\\neorv32-setups\\commutepulse\\data\\raw\\suburban\\chennai_suburban_gtfs.zip",
+      "url": "https://maps.reclaim.city/gtfs/chennai-suburban.zip"
+    },
+    {
+      "name": "mtc_vehicles_info",
+      "status": 200,
+      "bytes": 166877,
+      "path": "C:\\Users\\Raagini Ramakrishnan\\neorv32-setups\\commutepulse\\data\\raw\\mtc\\vehicles_info.json",
+      "url": "https://maps.reclaim.city/mapsv2/rt/vehicles_info.json"
+    },
+    {
+      "name": "cmrl_service_alerts_status",
+      "status": 200,
+      "bytes": 375,
+      "path": "C:\\Users\\Raagini Ramakrishnan\\neorv32-setups\\commutepulse\\data\\raw\\cmrl\\service_alerts_status.json",
+      "url": "https://metro.reclaim.city/rt/chennai/status.json"
+    },
+    {
+      "name": "traffic_chennai_summary",
+      "status": 200,
+      "bytes": 829,
+      "path": "C:\\Users\\Raagini Ramakrishnan\\neorv32-setups\\commutepulse\\data\\raw\\traffic\\chennai_summary.json",
+      "url": "https://api.reclaim.city/traffic/v1/chennai"
+    },
+    {
+      "name": "traffic_chennai_alerts",
+      "status": 200,
+      "bytes": 6750,
+      "path": "C:\\Users\\Raagini Ramakrishnan\\neorv32-setups\\commutepulse\\data\\raw\\traffic\\chennai_alerts.json",
+      "url": "https://api.reclaim.city/traffic/v1/chennai/alerts"
+    },
+    {
+      "name": "traffic_chennai_alerts_hist",
+      "status": 200,
+      "bytes": 54315,
+      "path": "C:\\Users\\Raagini Ramakrishnan\\neorv32-setups\\commutepulse\\data\\raw\\traffic\\chennai_alerts_history.json",
+      "url": "https://api.reclaim.city/traffic/v1/chennai/alerts/history?limit=1000"
+    },
+    {
+      "name": "traffic_chennai_speeds",
+      "status": 200,
+      "bytes": 243089,
+      "path": "C:\\Users\\Raagini Ramakrishnan\\neorv32-setups\\commutepulse\\data\\raw\\traffic\\chennai_speeds.json",
+      "url": "https://api.reclaim.city/traffic/v1/chennai/speeds?limit=500"
+    },
+    {
+      "name": "traffic_chennai_speeds_city",
+      "status": 200,
+      "bytes": 349,
+      "path": "C:\\Users\\Raagini Ramakrishnan\\neorv32-setups\\commutepulse\\data\\raw\\traffic\\chennai_speeds_city.json",
+      "url": "https://api.reclaim.city/traffic/v1/chennai/speeds/city"
+    },
+    {
+      "name": "traffic_chennai_hotspots",
+      "status": 200,
+      "bytes": 162,
+      "path": "C:\\Users\\Raagini Ramakrishnan\\neorv32-setups\\commutepulse\\data\\raw\\traffic\\chennai_hotspots.json",
+      "url": "https://api.reclaim.city/traffic/v1/chennai/hotspots"
+    },
+    {
+      "name": "mtc_db_history_js",
+      "status": 200,
+      "bytes": 17013,
+      "path": "C:\\Users\\Raagini Ramakrishnan\\neorv32-setups\\commutepulse\\data\\raw\\mtc\\db_history.js",
+      "url": "https://mtc.reclaimchennai.city/db/history.js"
+    },
+    {
+      "name": "mtc_db_sources_js",
+      "status": 200,
+      "bytes": 13772,
+      "path": "C:\\Users\\Raagini Ramakrishnan\\neorv32-setups\\commutepulse\\data\\raw\\mtc\\db_sources.js",
+      "url": "https://mtc.reclaimchennai.city/assets/busmap/dbsearch/sources.js"
+    },
+    {
+      "name": "cmrl_phpdt_main_js",
+      "status": 200,
+      "bytes": 3301853,
+      "path": "C:\\Users\\Raagini Ramakrishnan\\neorv32-setups\\commutepulse\\data\\raw\\cmrl\\phpdt_main.js",
+      "url": "https://commuters-data.chennaimetrorail.org/main-es2015.bdca11e4f325c6f40b4b.js"
+    },
+    {
+      "name": "cmrl_ridership_pdf",
+      "status": 200,
+      "bytes": 357358,
+      "path": "C:\\Users\\Raagini Ramakrishnan\\neorv32-setups\\commutepulse\\data\\raw\\cmrl\\Media-wise-Ridership-details_April_2023-to-November_2026.pdf",
+      "url": "https://chennaimetrorail.org/wp-content/uploads/2026/12/Media-wise-Ridership-details_April_2023-to-November_2026.pdf"
+    }
+  ],
+  "hints": {
+    "cmrl_urls": [
+      "http://docs.oasis-open.org/ns/office/1.2/meta/",
+      "http://docs.oasis-open.org/ns/office/1.2/meta/pkg",
+      "http://macVmlSchemaUri",
+      "http://momentjs.com/guides/",
+      "http://openoffice.org/2004/calc",
+      "http://openoffice.org/2004/office",
+      "http://openoffice.org/2004/writer",
+      "http://openoffice.org/2005/report",
+      "http://openoffice.org/2009/table",
+      "http://openoffice.org/2010/draw",
+      "http://purl.oclc.org/ooxml/officeDocument/relationships/worksheet",
+      "http://purl.oclc.org/ooxml/spreadsheetml/main",
+      "http://purl.org/dc/dcmitype/",
+      "http://purl.org/dc/elements/1.1/",
+      "http://purl.org/dc/terms/",
+      "http://schemas.microsoft.com/office/2006/relationships/vbaProject",
+      "http://schemas.microsoft.com/office/2006/relationships/xlExternalLinkPath/xlPathMissing",
+      "http://schemas.microsoft.com/office/2006/relationships/xlMacrosheet",
+      "http://schemas.microsoft.com/office/2014/relationships/chartEx",
+      "http://schemas.microsoft.com/office/excel/2006/2",
+      "http://schemas.microsoft.com/office/excel/2006/main",
+      "http://schemas.microsoft.com/office/mac/excel/2008/main",
+      "http://schemas.openxmlformats.org/drawingml/2006/main",
+      "http://schemas.openxmlformats.org/officeDocument/2006/custom-properties",
+      "http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes",
+      "http://schemas.openxmlformats.org/officeDocument/2006/extended-properties",
+      "http://schemas.openxmlformats.org/officeDocument/2006/relationships",
+      "http://schemas.openxmlformats.org/officeDocument/2006/relationships/chart",
+      "http://schemas.openxmlformats.org/officeDocument/2006/relationships/chartsheet",
+      "http://schemas.openxmlformats.org/officeDocument/2006/relationships/comments"
+    ],
+    "cmrl_paths": [
+      "/api/asset/lookupassetname/",
+      "/api/block",
+      "/api/block/",
+      "/api/block/blocklist/",
+      "/api/block/lookup",
+      "/api/block/lookup/",
+      "/api/client/lookupbyuser",
+      "/api/common/version/",
+      "/api/customer/customer/delete/",
+      "/api/district/",
+      "/api/district/lookup",
+      "/api/eventnotification/allevents",
+      "/api/eventnotification/todayevents",
+      "/api/freeride/MyTicket",
+      "/api/freeride/PassengerInfo",
+      "/api/freeride/TicketInfo",
+      "/api/lookup/",
+      "/api/lookup/cargo/list",
+      "/api/lookup/cargo/master/",
+      "/api/lookup/customer/cargodetails/attachment/",
+      "/api/lookup/customerdetails/list",
+      "/api/lookup/customerdetails/master/",
+      "/api/lookup/customerpl/list/",
+      "/api/lookup/messrs/list/",
+      "/api/lookup/roletype",
+      "/api/lookup/supplier/cargodetails/attachment/",
+      "/api/mhirebooking/dashboard/",
+      "/api/mhirebooking/dashboardchart/",
+      "/api/newevents",
+      "/api/newevents/",
+      "/api/paytm/cancelqrticket",
+      "/api/paytm/farebyod",
+      "/api/paytm/stations",
+      "/api/paytm/validatesvc/",
+      "/api/role",
+      "/api/role/",
+      "/api/role/activate",
+      "/api/roles",
+      "/api/schedule",
+      "/api/supplier/messrs/list"
+    ],
+    "mtc_history_urls": [
+      ";\n    fetch(`route/${k}.json?t=${tick()}`).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(j => {\n      R = j; $(",
+      ";\n    if (!q) return;\n    fetch(`busx/${q}.json?t=${tick()}`).then(r => r.ok ? r.json() : null).then(b => {\n      if (!b || key($(",
+      "route/index.json?t="
+    ],
+    "mtc_db_sources_snippet": "/* Where DBSearch (dbsearch.js) gets its routes and buses: one source per dashboard family. Each reads files the\n   dashboards and maps already publish, only when someone starts typing, so pages load no heavier.\n\n   DBSearch.city(o)  MTC-style maps (Chennai /mapsv2, /delhi, /mumbai, /bengaluru): a rewritten live/vehicles.json\n                     (fmt 2: [reg, working code, lat, lon, bearing, fix epoch, flags, etas]), data/timings.json\n                     (working code -> route number, frequency), data/route_stops.json (where each working goes; it\n                     arrives after the rest and fills destinations in), the per-bus archive db/bus/index.json\n                     ([reg, days, km, type, last day, likely base]) and the dashboard's data.json (bunching: worst\n                     routes and the latest cases).\n       o.map      the map's folder, relative to the page ('../')\n       o.archive  per-bus index (optional)       o.bunch  the dashboard's data.json (optional)\n       o.ids      'fleet' (MTC, BEST: K0677, 8505) or 'plate' (Delhi, BMTC: DL51EV3378)\n       o.alias    reg -> other spellings it answers to (MTC's own site writes J0733 as \"ABJ 0733\")\n       o.page     reg -> what opens the bus's own page (a function on the page, or a link); default the live map\n       o.city     a name to put on its routes (only for merged sources)\n       o.routePage sn -> what opens the route's own view on the page (the MTC /db route history)\n   DBSearch.rtc(o)   the state-transport maps on the shared engine (apsrtc tgsrtc amts hr rjrtc tricity kerala upsrtc):\n                     live/vehicles.json with named cols (veh = plate or fleet no., oprs = route/service number,\n                     next = where it is heading), live/routelink.json where the map has one (TGSRTC: route and\n                     ends by trip), and the ledger's db/buses.json (every registration seen, with its routes).\n       o.map, o.page as above; o.ledger  buses.json (optional); o.routelink true to read it; o.next false where the\n       next column is not a place name (Kerala: a stop id); o.fleetNo where buses go by fleet number, not plate\n   DBSearch.merge([sources], o)  several cities in one bar (/gcc). */\n'use strict';\n(() => {\n  const D = window.DBSearch; if (!D) return;\n  const { norm, esc, fmt } = D;\n  const tick = (m = 5) => Math.floor(Date.now() / (m * 60000));\n  const J = u => u ? fetch(u + (u.includes('?') ? '&' : '?') + 't=' + tick()).then(r => r.ok ? r.json() : null).catch(() => ",
+    "sr_1218_excerpt": "Preview \u2013 Tambaram - Chengalpattu 4th line : Four lines, One Future - SR Cover Story --> --> Old Website Government of India Ministry of Railways Southern Railway search OCR Search Accessibility Controls &times; Oversized Widget Resize Text Reset Dark Contrast Light Contrast Invert Saturation Text Size Increase Text Size Decrease Highlight Links Unhighlight Links Hide Images show Images Default Cursor Increased Cursor Size Text Spacing Line Height Pause Animations Dyslexia Friendly Tooltips Text Align Reset All Accessibility Settings Move/Hide Accessibility Widget Accessibility widget position Left Right Hide Press Alt + A to show the accessibility button again. home Ministry about-us our-team our-organisation our-performance Our Department Our Division ZRUCC & DRUCC Members Details Civil Defence Organisation Offerings schemes-and-services Careers vacancies tenders Tenders Related Documents reports orders-and-notices act-and-policies publications press-release Current Events News & Announcements Personnel Branch Information Accounts Department Information Media Photos Connect Directory rti Corporate Social Responsibility Railway Electrification Grievance Redressal CONTACT NUMBERS FOR HELP & COMPLAINTS Railway Board Train Accidents Inquiry Reports Home documents press-release Previous Next Changes in the pattern of Train Services &nbsp;&gt;&nbsp;Tambaram - Chengalpattu 4th line : Four lines, One Future - SR Cover Story Bookmark | Mail this page | Print this page Tambaram - Chengalpattu 4th line : Four lines, One Future - SR Cover Story SOUTHERN RAILWAY&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;PRESS RELEASE No. 598 A /2026-27&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; 04.12.2026 Tambaram - Chengalpattu 4th line : Four lines, One Future - SR Cover Story SOUTHERN RAILWAY&nbsp; &bull;&nbsp; COVER STORY Four Lines, One Future How the Tambaram&ndash;Chengalpattu railway grew with Chennai &mdash; and how a fourth line will carry the region&#39;s next chapter &nbsp; When the first electric suburban train glided out of Madras Beach towards Tambaram in 1931, few could have imagined that the same"
+  }
+}

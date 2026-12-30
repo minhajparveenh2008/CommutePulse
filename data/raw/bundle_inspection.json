@@ -1,0 +1,300 @@
+{
+  "gtfs_zips": {
+    "mtc/mtc_gtfs.zip": {
+      "agency.txt": 151,
+      "calendar.txt": 128,
+      "feed_info.txt": 206,
+      "routes.txt": 60731,
+      "shapes.txt": 18035265,
+      "stop_times.txt": 68206619,
+      "stops.txt": 176823,
+      "trips.txt": 4986256
+    },
+    "cmrl/chennai_metro_gtfs.zip": {
+      "agency.txt": 138,
+      "calendar.txt": 128,
+      "fare_attributes.txt": 170,
+      "fare_rules.txt": 17633,
+      "feed_info.txt": 191,
+      "pathways.txt": 6429,
+      "routes.txt": 294,
+      "shapes.txt": 91736,
+      "stop_times.txt": 570922,
+      "stops.txt": 31612,
+      "trips.txt": 76093
+    },
+    "suburban/chennai_suburban_gtfs.zip": {
+      "agency.txt": 149,
+      "calendar.txt": 244,
+      "feed_info.txt": 191,
+      "pathways.txt": 5463,
+      "routes.txt": 18899,
+      "shapes.txt": 484396,
+      "stop_times.txt": 558735,
+      "stops.txt": 24199,
+      "trips.txt": 54967
+    }
+  },
+  "mtc_db_fetches": [
+    "data.json?t=",
+    "../data/mtc_fares_official.json?v=20261021",
+    "../data/seg_geo.json",
+    "bus/${q}.json?t=${Math.floor(Date.now() / 600000)}",
+    "bus/index.json?t=",
+    "official.json?t=",
+    "reports.json?t=",
+    "reports_tables.json?t=",
+    "../live/strays.json?t=",
+    "../live/stopchanges.json?t=",
+    "../data/mtc_ac_official.json?t="
+  ],
+  "mtc_hist_fetches": [
+    "route/index.json?t=",
+    "busx/${q}.json?t=${tick()}",
+    "route/${k}.json?t=${tick()}"
+  ],
+  "mtc_db_json_refs": [
+    "/data/mtc_ac_official.json",
+    "/data/mtc_fares_official.json",
+    "/data/seg_geo.json",
+    "/live/stopchanges.json",
+    "/live/strays.json",
+    "bus/index.json",
+    "data.json",
+    "data/mtc_ac_official.json",
+    "official.json",
+    "r.json",
+    "reports.json",
+    "reports_tables.json",
+    "route/index.json",
+    "stopchanges.json",
+    "strays.json"
+  ],
+  "cmrl_domains": [
+    "https://chennaimetrorail.org/",
+    "https://commuters-dataapi.chennaimetrorail.org"
+  ],
+  "cmrl_phpdt_snippets": [
+    "e(0),n.e(12)]).then(n.bind(null,\"9sTf\")).then(e=>e.PassengerflowModule)},{path:\"phpdt\",loadChildren:()=>Promise.all([n.e(2),n.e(0),n.e(13)]).then(n.bind(null,\"sbCK\")).then(e=>e.PhpdtdashboardModule)},{path:\"parkingdashboard\",",
+    "en:()=>Promise.all([n.e(2),n.e(0),n.e(13)]).then(n.bind(null,\"sbCK\")).then(e=>e.PhpdtdashboardModule)},{path:\"parkingdashboard\",loadChildren:()=>Promise.all([n.e(2),n.e(0),n.e(10)]).then(n.bind(null,\"CwLS\")).then(e=>e.Parking"
+  ],
+  "mtc_db_downloads": {
+    "data.json": {
+      "status": 200,
+      "bytes": 103828
+    },
+    "route/index.json": {
+      "status": 200,
+      "bytes": 46760
+    },
+    "bus/index.json": {
+      "status": 200,
+      "bytes": 284042
+    }
+  },
+  "traffic_alerts_sample": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "GeometryCollection",
+        "geometries": [
+          {
+            "type": "Point",
+            "coordinates": [
+              80.2346,
+              13.03898
+            ]
+          },
+          {
+            "type": "LineString",
+            "coordinates": [
+              [
+                80.23459,
+                13.03897
+              ],
+              [
+                80.23454,
+                13.03903
+              ],
+              [
+                80.23452,
+                13.03906
+              ],
+              [
+                80.23459,
+                13.0391
+              ],
+              [
+                80.23453,
+                13.03918
+              ],
+              [
+                80.23378,
+                13.04043
+              ],
+              [
+                80.23374,
+                13.04049
+              ]
+            ]
+          }
+        ]
+      },
+      "properties": {
+        "id": "chennai_x:2129217272657109321",
+        "city": "chennai",
+        "agency": "Greater Chennai Traffic Police",
+        "type": "diversion",
+        "kind": "scheduled",
+        "severity": 0.8,
+        "status": "active",
+        "place": "Pinjala Subramanian Street",
+        "direction": "Pinjala Subramanian Street -> Nageswaran Rao Road",
+        "text": "\ud83d\udea7 TRAFFIC DIVERSION \u2013 PANAGAL PARK METRO STATION\n\n\n\n\ud83d\ude87 Due to CMRL construction work at Panagal Park Metro Station, Venkatanarayanan Road (from Pinjala Subramanian Street to Nageswaran Rao Road) will remain temporarily closed for 3 months, from 07.12.2026 to 05.03.2027.\n\n\n\n\ud83d\udea6 TRAFFIC CHANGES:\n\n\ud83d\udd04 Thanikachalam Road will temporarily operate as a two-way road.\n\n\u21a9\ufe0f One-way traffic on Thiyagaraya Road will be temporarily reversed.\n\n\ud83d\ude97 Vehicles from Burkitt Road towards Nageswaran Rao Road will be diverted via Thanikachalam Road, Thiyagaraya Road and Bhashyam Road.\n\n\ud83d\ude99 Vehicles from Teynampet Signal tow",
+        "start": 1796581800,
+        "end": 1804271340,
+        "source_url": "https://x.com/ChennaiTraffic/status/2129217272657109321",
+        "source": null,
+        "route_ids": [
+          "11M",
+          "12G",
+          "12X",
+          "47C",
+          "11",
+          "13",
+          "47",
+          "72",
+          "10A",
+          "10E",
+          "11G",
+          "11H",
+          "12B",
+          "12M",
+          "13A",
+          "29B",
+          "47A",
+          "47K",
+          "47T",
+          "49A",
+          "A47",
+          "129C",
+          "147A",
+          "147B",
+          "147C",
+          "147V",
+          "578T",
+          "T29C",
+          "11GCT",
+          "11GET",
+          "11SEC",
+          "12GCT",
+          "17DCT",
+          "29NET",
+          "47ACT",
+          "47DCT",
+          "54PCT",
+          "65ACT",
+          "M27CT",
+          "147CCT",
+          "147CET",
+          "T29CCT",
+          "29NETCT",
+          "70C LFC"
+        ],
+        "stop_ids": [],
+        "tags": [],
+        "vehicles": [],
+        "image_text": "\u0baa\u0ba9\u0b95\u0bb2\u0bcd \u0baa\u0bc2\u0b99\u0bcd\u0b95\u0bbe \u0bae\u0bc6\u0b9f\u0bcd\u0bb0\u0bcb \u0bb0\u0baf\u0bbf\u0bb2\u0bcd \u0ba8\u0bbf\u0bb2\u0bc8\u0baf\u0ba4\u0bcd\u0ba4\u0bbf\u0bb2\u0bcd \u0b9a\u0bc6\u0ba9\u0bcd\u0ba9\u0bc8 \u0bae\u0bc6\u0b9f\u0bcd\u0bb0\u0bcb \u0bb0\u0baf\u0bbf\u0bb2\u0bcd\n\u0ba8\u0bbf\u0bb1\u0bc1\u0bb5\u0ba9\u0ba4\u0bcd\u0ba4\u0bbf\u0ba9\u0bcd (CMRL) \u0baa\u0ba3\u0bbf\u0b95\u0bb3\u0bcd \u0ba8\u0b9f\u0bc8\u0baa\u0bc6\u0bb1\u0bcd\u0bb1\u0bc1 \u0bb5\u0bb0\u0bc1\u0b95\u0bbf\u0ba9\u0bcd\u0bb1\u0ba9. \u0ba8\u0bbf\u0bb2\u0bc8\u0baf\u0ba4\u0bcd\u0ba4\u0bbf\u0ba9\u0bcd \u0bae\u0bc7\u0bb2\u0bcd\n\u0b85\u0bae\u0bc8\u0b95\u0bcd\u0b95\u0baa\u0bcd\u0baa\u0b9f\u0bcd\u0b9f\u0bc1\u0bb3\u0bcd\u0bb3 \u0ba4\u0bb1\u0bcd\u0b95\u0bbe\u0bb2\u0bbf\u0b95 \u0b87\u0bb0\u0bc1\u0bae\u0bcd\u0baa\u0bc1\u0ba4\u0bcd \u0ba4\u0b95\u0b9f\u0bc1\u0b95\u0bb3\u0bc8 (816\u0be61 10\u0be6019 116465)\n\u0baa\u0bbe\u0ba4\u0bc1\u0b95\u0bbe\u0baa\u0bcd\u0baa\u0bbe\u0b95 \u0b85\u0b95\u0bb1\u0bcd\u0bb1\u0bc1\u0bb5\u0ba4\u0bb1\u0bcd\u0b95\u0bbe\u0b95, \u0baa\u0bbf\u0b9e\u0bcd\u0b9a\u0bbe\u0bb2\u0bcd \u0b9a\u0bc1\u0baa\u0bcd\u0baa\u0bbf\u0bb0\u0bae\u0ba3\u0bbf\u0baf\u0ba9\u0bcd \u0ba4\u0bc6\u0bb0\u0bc1 \u0bae\u0bc1\u0ba4\u0bb2\u0bcd\n\u0ba8\u0bbe\u0b95\u0bc7\u0bb8\u0bcd\u0bb5\u0bb0\u0ba9\u0bcd \u0bb0\u0bbe\u0bb5\u0bcd \u0b9a\u0bbe\u0bb2\u0bc8 \u0bb5\u0bb0\u0bc8 \u0b89\u0bb3\u0bcd\u0bb3 \u0bb5\u0bc6\u0b99\u0bcd\u0b95\u0b9f\u0ba8\u0bbe\u0bb0\u0bbe\u0baf\u0ba3\u0ba9\u0bcd \u0b9a\u0bbe\u0bb2\u0bc8\u0baf\u0bc8\n\u0ba4\u0bb1\u0bcd\u0b95\u0bbe\u0bb2\u0bbf\u0b95\u0bae\u0bbe\u0b95 \u0bae\u0bc2\u0b9f \u0bae\u0bc1\u0ba9\u0bcd\u0bae\u0bca\u0bb4\u0bbf\u0baf\u0baa\u0bcd\u0baa\u0b9f\u0bcd\u0b9f\u0bc1\u0bb3\u0bcd\u0bb3\u0ba4\u0bc1. \u0b87\u0ba4\u0ba9\u0bc8 \u0bae\u0bc1\u0ba9\u0bcd\u0ba9\u0bbf\u0b9f\u0bcd\u0b9f\u0bc1, 07.12.2026\n\u0bae\u0bc1\u0ba4\u0bb2\u0bcd 05.03.2027 \u0bb5\u0bb0\u0bc8 3 \u0bae\u0bbe\u0ba4 \u0b95\u0bbe\u0bb2\u0ba4\u0bcd\u0ba4\u0bbf\u0bb1\u0bcd\u0b95\u0bc1 \u0b95\u0bc0\u0bb4\u0bcd\u0b95\u0bcd\u0b95\u0ba3\u0bcd\u0b9f \u0baa\u0bcb\u0b95\u0bcd\u0b95\u0bc1\u0bb5\u0bb0\u0ba4\u0bcd\u0ba4\u0bc1\n\u0bae\u0bbe\u0bb1\u0bcd\u0bb1\u0b99\u0bcd\u0b95\u0bb3\u0bcd \u0b9a\u0bc6\u0baf\u0bcd\u0baf\u0baa\u0bcd\u0baa\u0b9f \u0b89\u0bb3\u0bcd\u0bb3\u0ba9:\n\u0baa \u0ba4\u0ba3\u0bbf\u0b95\u0bbe\u0b9a\u0bb2\u0bae\u0bcd \u0b9a\u0bbe\u0bb2\u0bc8\u0baf\u0bbf\u0bb2\u0bcd \u0ba4\u0bb1\u0bcd\u0baa\u0bcb\u0ba4\u0bc1 \u0ba8\u0b9f\u0bc8\u0bae\u0bc1\u0bb1\u0bc8\u0baf\u0bbf\u0bb2\u0bcd \u0b89\u0bb3\u0bcd\u0bb3 \u0b92\u0bb0\u0bc1\u0bb5\u0bb4\u0bbf\u0baa\u0bcd\n\u0baa\u0bcb\u0b95\u0bcd\u0b95\u0bc1\u0bb5\u0bb0\u0ba4\u0bcd\u0ba4\u0bc1 \u0bae\u0bc1\u0bb1\u0bc8 \u0ba4\u0bb1\u0bcd\u0b95\u0bbe\u0bb2\u0bbf\u0b95\u0bae\u0bbe\u0b95 \u0bae\u0bbe\u0bb1\u0bcd\u0bb1\u0baa\u0bcd\u0baa\u0b9f\u0bcd\u0b9f\u0bc1, \u0b85\u0b9a\u0bcd\u0b9a\u0bbe\u0bb2\u0bc8 \u0b87\u0bb0\u0bc1\u0bb5\u0bb4\u0bbf\u0baa\u0bcd\n\u0baa\u0bcb\u0b95\u0bcd\u0b95\u0bc1\u0bb5\u0bb0\u0ba4\u0bcd\u0ba4\u0bc1 \u0b9a\u0bbe\u0bb2\u0bc8\u0baf\u0bbe\u0b95 \u0b9a\u0bc6\u0baf\u0bb2\u0bcd\u0baa\u0b9f\u0bc1\u0bae\u0bcd.\n\u0baa \u0ba4\u0bbf\u0baf\u0bbe\u0b95\u0bb0\u0bbe\u0baf \u0b9a\u0bbe\u0bb2\u0bc8\u0baf\u0bbf\u0bb2\u0bcd \u0ba4\u0bb1\u0bcd\u0baa\u0bcb\u0ba4\u0bc1 \u0ba8\u0b9f\u0bc8\u0bae\u0bc1\u0bb1\u0bc8\u0baf\u0bbf\u0bb2\u0bcd \u0b89\u0bb3\u0bcd\u0bb3 \u0b92\u0bb0\u0bc1\u0bb5\u0bb4\u0bbf\u0baa\u0bcd\n\u0baa\u0bcb\u0b95\u0bcd\u0b95\u0bc1\u0bb5\u0bb0\u0ba4\u0bcd\u0ba4\u0bc1 \u0bae\u0bc1\u0bb1\u0bc8 \u0ba4\u0bb1\u0bcd\u0b95\u0bbe\u0bb2\u0bbf\u0b95\u0bae\u0bbe\u0b95 \u0bae\u0bbe\u0bb1\u0bcd\u0bb1\u0bbf\u0baf\u0bae\u0bc8\u0b95\u0bcd\u0b95\u0baa\u0bcd\u0baa\u0b9f\u0bc1\u0bae\u0bcd. \u0baa\u0bbe\u0ba3\u0bcd\u0b9f\u0bbf \u0baa\u0b9c\u0bbe\u0bb0\u0bcd\n\u0b95\u0bbe\u0bb5\u0bb2\u0bcd \u0ba8\u0bbf\u0bb2\u0bc8\u0baf\u0bae\u0bcd \u0baa\u0b95\u0bcd\u0b95\u0ba4\u0bcd\u0ba4\u0bbf\u0bb2\u0bbf\u0bb0\u0bc1\u0ba8\u0bcd\u0ba4\u0bc1 \u0bb5\u0bbe\u0b95\u0ba9\u0b99\u0bcd\u0b95\u0bb3\u0bcd \u0ba8\u0bc1\u0bb4\u0bc8\u0baf \u0ba4\u0b9f\u0bc8\n\u0bb5\u0bbf\u0ba4\u0bbf\u0b95\u0bcd\u0b95\u0baa\u0bcd\u0baa\u0b9f\u0bcd\u0b9f\u0bc1\u0bb3\u0bcd\u0bb3\u0ba4\u0bc1. \u0bae\u0bbe\u0bb1\u0bbe\u0b95, \u0ba4\u0ba3\u0bbf\u0b95\u0bbe\u0b9a\u0bb2\u0bae\u0bcd \u0b9a\u0bbe\u0bb2\u0bc8 \u0b9a\u0ba8\u0bcd\u0ba4\u0bbf\u0baa\u0bcd\u0baa\u0bc1 \u0bb5\u0bb4\u0bbf\u0baf\u0bbe\u0b95\n\u0bb5\u0bbe\u0b95\u0ba9\u0b99\u0bcd\u0b95\u0bb3\u0bcd \u0ba8\u0bc1\u0bb4\u0bc8\u0baf \u0b85\u0ba9\u0bc1\u0bae\u0ba4\u0bbf\u0b95\u0bcd\u0b95\u0baa\u0bcd\u0baa\u0b9f\u0bc1\u0bae\u0bcd.\n\u0baa \u0baa\u0bb0\u0bcd\u0b95\u0bbf\u0b9f\u0bcd \u0b9a\u0bbe\u0bb2\u0bc8\u0baf\u0bbf\u0bb2\u0bbf\u0bb0\u0bc1\u0ba8\u0bcd\u0ba4\u0bc1 \u0ba8\u0bbe\u0b95\u0bc7\u0bb8\u0bcd\u0bb5\u0bb0\u0ba9\u0bcd \u0bb0\u0bbe\u0bb5\u0bcd \u0b9a\u0bbe\u0bb2\u0bc8\u0b95\u0bcd\u0b95\u0bc1\u0b9a\u0bcd \u0b9a\u0bc6\u0bb2\u0bcd\u0bb2\u0bc1\u0bae\u0bcd\n\u0bb5\u0bbe\u0b95\u0ba9\u0b99\u0bcd\u0b95\u0bb3\u0bcd, \u0bae\u0bbe\u0ba8\u0b95\u0bb0\u0baa\u0bcd \u0baa\u0bcb\u0b95\u0bcd\u0b95\u0bc1\u0bb5\u0bb0\u0ba4\u0bcd\u0ba4\u0bc1\u0b95\u0bcd \u0b95\u0bb4\u0b95 (MTC) \u0baa\u0bc7\u0bb0\u0bc1\u0ba8\u0bcd\u0ba4\u0bc1\u0b95\u0bb3\u0bcd \u0b89\u0b9f\u0bcd\u0baa\u0b9f,\n\u0ba4\u0b9f\u0bc8 \u0b9a\u0bc6\u0baf\u0bcd\u0baf\u0baa\u0bcd\u0baa\u0b9f\u0bcd\u0b9f\u0bc1\u0bb3\u0bcd\u0bb3\u0ba9. \u0b85\u0ba4\u0bb1\u0bcd\u0b95\u0bc1\u0baa\u0bcd \u0baa\u0ba4\u0bbf\u0bb2\u0bbe\u0b95, \u0b85\u0bb5\u0bc8 \u0ba4\u0ba3\u0bbf\u0b95\u0bbe\u0b9a\u0bb2\u0bae\u0bcd\n\u0b9a\u0bbe\u0bb2\u0bc8, \u0ba4\u0bbf\u0baf\u0bbe\u0b95\u0bb0\u0bbe\u0baf \u0b9a\u0bbe\u0bb2\u0bc8 \u0bae\u0bb1\u0bcd\u0bb1\u0bc1\u0bae\u0bcd \u0baa\u0bbe\u0bb7\u0bcd\u0baf\u0bae\u0bcd \u0b9a\u0bbe\u0bb2\u0bc8 \u0bb5\u0bb4\u0bbf\u0baf\u0bbe\u0b95\u0ba4\u0bcd \u0ba4\u0b99\u0bcd\u0b95\u0bb3\u0ba4\u0bc1\n\u0b87\u0bb2\u0b95\u0bcd\u0b95\u0bc8 \u0b85\u0b9f\u0bc8\u0baf\u0bb2\u0bbe\u0bae\u0bcd.\n\u0baa \u0ba4\u0bc7\u0ba9\u0bbe\u0bae\u0bcd\u0baa\u0bc7\u0b9f\u0bcd\u0b9f\u0bc8 \u0b9a\u0bbf\u0b95\u0bcd\u0ba9\u0bb2\u0bcd \u0baa\u0b95\u0bc1\u0ba4\u0bbf\u0baf\u0bbf\u0bb2\u0bbf\u0bb0\u0bc1\u0ba8\u0bcd\u0ba4\u0bc1 \u0ba8\u0bbe\u0b95\u0bc7\u0bb8\u0bcd\u0bb5\u0bb0\u0ba9\u0bcd \u0bb0\u0bbe\u0bb5\u0bcd \u0b9a\u0bbe\u0bb2\u0bc8\u0b95\u0bcd\u0b95\u0bc1\n\u0bb5\u0bbe\u0b95\u0ba9\u0b99\u0bcd\u0b95\u0bb3\u0bcd \u0b9a\u0bc6\u0bb2\u0bcd\u0bb2\u0ba4\u0bcd \u0ba4\u0b9f\u0bc8 \u0bb5\u0bbf\u0ba4\u0bbf\u0b95\u0bcd\u0b95\u0baa\u0bcd\u0baa\u0b9f\u0bcd\u0b9f\u0bc1\u0bb3\u0bcd\u0bb3\u0ba4\u0bc1. \u0b85\u0ba4\u0bb1\u0bcd\u0b95\u0bc1\u0baa\u0bcd \u0baa\u0ba4\u0bbf\u0bb2\u0bbe\u0b95,\n\u0b85\u0bb5\u0bc8 \u0ba4\u0bbf\u0baf\u0bbe\u0b95\u0bb0\u0bbe\u0baf \u0b9a\u0bbe\u0bb2\u0bc8 \u0bae\u0bb1\u0bcd\u0bb1\u0bc1\u0bae\u0bcd \u0baa\u0bbe\u0bb7\u0bcd\u0baf\u0bae\u0bcd \u0b9a\u0bbe\u0bb2\u0bc8 \u0bb5\u0bb4\u0bbf\u0baf\u0bbe\u0b95\u0ba4\u0bcd \u0ba4\u0b99\u0bcd\u0b95\u0bb3\u0ba4\u0bc1\n\u0b87\u0bb2\u0b95\u0bcd\u0b95\u0bc8 \u0b85\u0b9f\u0bc8\u0baf\u0bb2\u0bbe\u0bae\u0bcd.\n\u0baa \u0bb5\u0b9f\u0b95\u0bcd\u0b95\u0bc1 \u0b89\u0bb8\u0bcd\u0bae\u0bbe\u0ba9\u0bcd \u0b9a\u0bbe\u0bb2\u0bc8\u0baf\u0bbf\u0bb2\u0bbf\u0bb0\u0bc1\u0ba8\u0bcd\u0ba4\u0bc1 \u0b85\u0ba3\u0bcd\u0ba3\u0bbe \u0b9a\u0bbe\u0bb2\u0bc8 \u0bae\u0bb1\u0bcd\u0bb1\u0bc1\u0bae\u0bcd\n\u0ba4\u0ba3\u0bbf\u0b95\u0bbe\u0b9a\u0bb2\u0bae\u0bcd \u0b9a\u0bbe\u0bb2\u0bc8 \u0ba8\u0bcb\u0b95\u0bcd\u0b95\u0bbf\u0b9a\u0bcd \u0b9a\u0bc6\u0bb2\u0bcd\u0bb2\u0bc1\u0bae\u0bcd \u0bb5\u0bbe\u0b95\u0ba9\u0b99\u0bcd\u0b95\u0bb3\u0bcd, \u0bae\u0bbe\u0ba8\u0b95\u0bb0\u0baa\u0bcd\n\u0baa\u0bcb\u0b95\u0bcd\u0b95\u0bc1\u0bb5\u0bb0\u0ba4\u0bcd\u0ba4\u0bc1\u0b95\u0bcd \u0b95\u0bb4\u0b95 (MTC) \u0baa\u0bc7\u0bb0\u0bc1\u0ba8\u0bcd\u0ba4\u0bc1\u0b95\u0bb3\u0bcd \u0b89\u0b9f\u0bcd\u0baa\u0b9f, \u0ba4\u0b9f\u0bc8\n\u0b9a\u0bc6\u0baf\u0bcd\u0baf\u0baa\u0bcd\u0baa\u0b9f\u0bcd\u0b9f\u0bc1\u0bb3\u0bcd\u0bb3\u0ba9. \u0b85\u0ba4\u0bb1\u0bcd\u0b95\u0bc1\u0baa\u0bcd \u0baa\u0ba4\u0bbf\u0bb2\u0bbe\u0b95, \u0b85\u0bb5\u0bc8 \u0b9c\u0bbf.\u0b8e\u0ba9\u0bcd.\u0b9a\u0bc6\u0b9f\u0bcd\u0b9f\u0bbf \u0b9a\u0bbe\u0bb2\u0bc8,\n\u0bb5\u0bbe\u0ba3\u0bbf \u0bae\u0bb9\u0bbe\u0bb2\u0bcd \u0b9a\u0bbf\u0b95\u0bcd\u0ba9\u0bb2\u0bcd \u0bae\u0bb1\u0bcd\u0bb1\u0bc1\u0bae\u0bcd \u0b9f\u0bbe\u0b95\u0bcd\u0b9f\u0bb0\u0bcd \u0ba8\u0bbe\u0baf\u0bb0\u0bcd \u0b9a\u0bbe\u0bb2\u0bc8 \u0bb5\u0bb4\u0bbf\u0baf\u0bbe\u0b95\u0ba4\u0bcd\n\u0ba4\u0b99\u0bcd\u0b95\u0bb3\u0ba4\u0bc1 \u0b87\u0bb2\u0b95\u0bcd\u0b95\u0bc8 \u0b85\u0b9f\u0bc8\u0baf\u0bb2\u0bbe\u0bae\u0bcd.\nX ChennaiTraffic | () ChennaiTrafficPolice | chennaitrafficpolice\n\nNNAI TRAFFIC POLICE\nPANAGAL PARK METRO S S TRAFFIC FLOW\nVyssarsy \u0ba4\u0bcd \u0b9a\u0bae\u0bcd\u0bcd\u0bb3\u0bb2\u0bc8 \u0b95 \u0b9f\u0bcd -\n'\u2019 \u0b85\u0b9e\u0bcd\u0b95\u0bc1\u0bae\u0bbe\u0ba3 \u0b87 Grom S \u0b87\nCoats ng\nGrand Chennat \u0b9a\u0bcd\nby GRY Motels \u00b0\n\u0bb2\u0bc1 ), \u0bed\u0be6\u0be7\u0be6 \u0b8e\u0bcd\u0be6\u0baa\u0bbe\u0ba4 \u0bb5\u0bb2\u0bae Food Shelter >\n\u0bb5 PROPOSED : \u0b85\u0bb3\u0b95 \u0b89\u0ba3 |\nGRT Jewellers' > = \u0ba3\u0bcd \u0bb5, PROPOSED\ne B, e \u0ba9\u0ba9\u0bcd \u0b87\u0ba4\u0ba9\u0bc8 \u0bae 7 & WORK AREA\n& \u0b9a\u0bbe\u0b95\u0bc8 \u0b95\u0bcd Crescent Park 5y, 2 2 -\n\u0bb5 Pk i 5 'y PRO"
+      }
+    }
+  ],
+  "traffic_speeds_count": 500,
+  "traffic_speeds_sample": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            80.26424,
+            13.05448
+          ],
+          [
+            80.26445,
+            13.0553
+          ],
+          [
+            80.26442,
+            13.05564
+          ],
+          [
+            80.26454,
+            13.05656
+          ],
+          [
+            80.26461,
+            13.05688
+          ],
+          [
+            80.26478,
+            13.0572
+          ]
+        ]
+      },
+      "properties": {
+        "id": "chennai:cb201de349|stn_96cb4e3299",
+        "from_stop": "Royapettah Hospital",
+        "to_stop": "Westly School Royapettah",
+        "length_m": 311,
+        "speed_kmph_now": 13.0,
+        "buses_last_hour": 18,
+        "speed_kmph_typical": 13.1,
+        "typical_hour": 17,
+        "free_flow_kmph": 22.7,
+        "congestion": 0.43,
+        "congestion_basis": "now"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            80.26478,
+            13.0572
+          ],
+          [
+            80.26539,
+            13.05828
+          ],
+          [
+            80.2656,
+            13.05965
+          ],
+          [
+            80.26558,
+            13.06002
+          ],
+          [
+            80.26539,
+            13.06048
+          ]
+        ]
+      },
+      "properties": {
+        "id": "chennai:stn_96cb4e3299|d96d8c7b8f",
+        "from_stop": "Westly School Royapettah",
+        "to_stop": "Express Avenue",
+        "length_m": 387,
+        "speed_kmph_now": 12.9,
+        "buses_last_hour": 22,
+        "speed_kmph_typical": 12.7,
+        "typical_hour": 17,
+        "free_flow_kmph": 25.0,
+        "congestion": 0.48,
+        "congestion_basis": "now"
+      }
+    }
+  ]
+}

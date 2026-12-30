@@ -1,0 +1,19 @@
+{
+  "source": "Southern Railway press release No. 598A/2026-27 dated 04.12.2026 (sr.indianrailways.gov.in/documents/press-release/preview/1218), Figure 4: average daily passengers, October 2026",
+  "line": "Chennai Beach - Tambaram - Chengalpattu (South Line), section Tambaram-Chengalpattu",
+  "line_capacity_utilisation": 0.87,
+  "stations_in_order_from_tambaram": [
+    {"code":"TBM","name":"Tambaram","passengers_per_day":56672,"km_from_tbm":0.0},
+    {"code":"PRGL","name":"Perungalathur","passengers_per_day":11996,"km_from_tbm":4.0},
+    {"code":"VDR","name":"Vandalur","passengers_per_day":6579,"km_from_tbm":6.5},
+    {"code":"UPM","name":"Urapakkam","passengers_per_day":8605,"km_from_tbm":8.5},
+    {"code":"GI","name":"Guduvancheri","passengers_per_day":14871,"km_from_tbm":11.0},
+    {"code":"POTI","name":"Potheri","passengers_per_day":8009,"km_from_tbm":15.0},
+    {"code":"CTM","name":"Kattankulathur","passengers_per_day":3789,"km_from_tbm":16.5},
+    {"code":"MMNK","name":"Maraimalai Nagar","passengers_per_day":5179,"km_from_tbm":18.5},
+    {"code":"SKL","name":"Singaperumal Koil","passengers_per_day":7144,"km_from_tbm":22.0},
+    {"code":"PWU","name":"Paranur","passengers_per_day":3041,"km_from_tbm":25.5},
+    {"code":"CGL","name":"Chengalpattu","passengers_per_day":27028,"km_from_tbm":30.0}
+  ],
+  "note": "km_from_tbm values are approximate (section length 30 km per the release); only the order matters for the model."
+}

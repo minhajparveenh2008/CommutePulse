@@ -1,0 +1,1264 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Free Public APIs for Chennai, Tamil Nadu and India | API Docs</title>
+<meta name="description" content="Free, open APIs for Chennai, Tamil Nadu and India. No key, no signup. Police jurisdictions, local bodies, food prices, air quality, traffic, TASMAC prices, tenders, and GTFS and live GTFS-Realtime bus feeds.">
+<style>
+  :root{
+    --bg:#fbfaf7; --panel:#fff; --ink:#1c1c1e; --muted:#6b6b70; --line:#e6e2d9;
+    --accent:#1d4ed8; --get:#0f766e; --post:#b45309; --code:#f4f1ea; --warn:#b91c1c;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#0d1117; --panel:#151b23; --ink:#e6edf3; --muted:#98a1ac; --line:#28303a;
+           --accent:#60a5fa; --get:#5eead4; --post:#fbbf24; --code:#11161d; --warn:#fca5a5; }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+       font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,system-ui,sans-serif}
+  .wrap{max-width:920px;margin:0 auto;padding:38px 20px 80px}
+  h1{font-size:1.9rem;margin:0 0 6px;letter-spacing:-.02em}
+  .sub{color:var(--muted);margin:0 0 26px}
+  h2{font-size:1.25rem;margin:38px 0 6px;letter-spacing:-.01em;scroll-margin-top:16px}
+  h3{font-size:1rem;margin:22px 0 6px}
+  p{margin:.5em 0}
+  a{color:var(--accent)}
+  code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+  code{background:var(--code);padding:.12em .38em;border-radius:5px;font-size:.9em}
+  pre{background:var(--code);border:1px solid var(--line);border-radius:10px;
+      padding:13px 15px;overflow-x:auto;font-size:.85rem;line-height:1.5}
+  pre code{background:none;padding:0}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;
+        padding:18px 20px;margin:14px 0}
+  .ep{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin:14px 0 4px}
+  .m{font-size:.72rem;font-weight:700;letter-spacing:.06em;padding:.2em .5em;
+     border-radius:5px;border:1px solid currentColor}
+  .get{color:var(--get)} .post{color:var(--post)}
+  .path{font-family:ui-monospace,monospace;font-size:.92rem;word-break:break-all}
+  .note{border-left:3px solid var(--accent);padding:2px 0 2px 13px;margin:12px 0;color:var(--muted)}
+  .warn{border-left-color:var(--warn)}
+  table{width:100%;border-collapse:collapse;margin:10px 0;font-size:.9rem;display:block;overflow-x:auto}
+  th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:.74rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+  .toc{columns:2;column-gap:26px;margin:0;padding-left:18px}
+  .toc li{margin:3px 0;break-inside:avoid}
+  @media (max-width:560px){ .toc{columns:1} }
+  footer{margin-top:52px;padding-top:20px;border-top:1px solid var(--line);
+         color:var(--muted);font-size:.87rem}
+</style>
+<link rel="canonical" href="https://api.reclaim.city/docs/">
+<link rel="alternate" type="text/plain" href="https://api.reclaim.city/llms.txt" title="llms.txt">
+<meta property="og:title" content="Free Public APIs for Chennai, Tamil Nadu and India | API Docs">
+<meta property="og:description" content="Free, open APIs for Chennai, Tamil Nadu and India. No key, no signup. Police jurisdictions, local bodies, food prices, air quality, traffic, TASMAC prices, tenders, and GTFS and live GTFS-Realtime bus feeds.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Reclaim City">
+<meta name="twitter:card" content="summary">
+<meta property="og:url" content="https://api.reclaim.city/docs/">
+<script type="application/ld+json" id="seo-ld">{"@context":"https://schema.org","@graph":[{"@type":"WebAPI","name":"Reclaim City public APIs","description":"Free, open APIs for Chennai, Tamil Nadu and India. No key, no signup. Police jurisdictions, local bodies, food prices, air quality, traffic, TASMAC prices, tenders, and GTFS and live GTFS-Realtime bus feeds.","url":"https://api.reclaim.city/docs/","documentation":"https://api.reclaim.city/docs/","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"Reclaim City Foundation","url":"https://reclaim.city/"},"termsOfService":"https://api.reclaim.city/docs/#rules"},{"@type":"TechArticle","headline":"Public APIs for Chennai, Tamil Nadu and India","url":"https://api.reclaim.city/docs/","inLanguage":"en","publisher":{"@type":"Organization","name":"Reclaim City Foundation","url":"https://reclaim.city/"}}]}</script>
+<script defer src=https://analysis.reclaimchennai.city/rc.js data-website-id=2e9cf426-aadf-4e41-a211-532493e8ccf9></script></head>
+<body>
+<div class="wrap">
+
+<h1>Public APIs for Chennai, Tamil Nadu and India</h1>
+<p class="sub">Open endpoints over public-interest data for Chennai and Tamil Nadu. No API key, no signup, CORS open for reads.</p>
+
+<div class="card">
+  <strong>Before you start</strong>
+  <ul class="toc">
+    <li><a href="#agents">For AI agents and apps: MCP servers and catalogs</a></li>
+    <li><a href="#geo">Geo lookup</a></li>
+    <li><a href="#police">Police locator</a></li>
+    <li><a href="#cpi">Retail food prices</a></li>
+    <li><a href="#hrce">Temple collections</a></li>
+    <li><a href="#aqi">Air &amp; weather</a></li>
+    <li><a href="#survey">Community prices</a></li>
+    <li><a href="#buses">Public transit (GTFS, GTFS-Realtime)</a></li>
+    <li><a href="#traffic">Traffic: police alerts, bus speeds, congestion, cameras</a></li>
+    <li><a href="#tasmac">TASMAC liquor prices, shops and sales (API, MCP)</a></li>
+    <li><a href="#tenders">Government tenders (API &amp; bulk data)</a></li>
+    <li><a href="#rules">Limits &amp; fair use</a></li>
+  </ul>
+</div>
+
+<div class="note">
+  All endpoints are <strong>read-only unless marked <span class="m post">POST</span></strong>.
+  Responses are JSON. Reads send <code>Access-Control-Allow-Origin: *</code>, so you can call
+  them straight from a browser.
+</div>
+
+<h2 id="agents">For AI agents and apps</h2>
+<div class="card">
+  <p>Every API lives at <code>https://api.reclaim.city/&lt;dataset&gt;/</code>: the REST API at <code>/&lt;dataset&gt;/v1</code>
+  and, for AI assistants, an MCP server at <code>/&lt;dataset&gt;/mcp</code>. Add an MCP address as a custom connector
+  (remote MCP server, Streamable HTTP) in Claude, ChatGPT, Cursor, VS Code or any MCP client. No key, no session, read-only.</p>
+  <table>
+    <tr><th>Data</th><th>MCP server</th><th>REST API (OpenAPI)</th></tr>
+    <tr><td>Buses across India</td><td><code>https://api.reclaim.city/transit/mcp</code></td>
+      <td><a href="https://api.reclaim.city/transit/v1/openapi.json">/transit/v1</a></td></tr>
+    <tr><td>Tamil Nadu government tenders</td><td><code>https://api.reclaim.city/tenders/mcp</code></td>
+      <td><a href="https://api.reclaim.city/tenders/v1/openapi.json">/tenders/v1</a></td></tr>
+    <tr><td>TASMAC prices, shops and sales</td><td><code>https://api.reclaim.city/tasmac/mcp</code></td>
+      <td><a href="https://api.reclaim.city/tasmac/v1/openapi.json">/tasmac/v1</a></td></tr>
+    <tr><td>Traffic</td><td></td><td><a href="https://api.reclaim.city/traffic/v1/openapi.json">/traffic/v1</a></td></tr>
+    <tr><td>Geo lookup</td><td></td><td><a href="https://api.reclaim.city/geo/openapi.json">/geo</a></td></tr>
+  </table>
+  <p>For software that finds APIs by itself: the API catalog
+  <a href="https://api.reclaim.city/.well-known/api-catalog"><code>/.well-known/api-catalog</code></a> (RFC 9727), the AI catalog
+  <a href="https://api.reclaim.city/.well-known/ai-catalog.json"><code>/.well-known/ai-catalog.json</code></a> (MCP server cards
+  and agent skills), a card for each MCP server at <code>&lt;mcp address&gt;/server-card</code> (MCP SEP-2127),
+  <a href="https://api.reclaim.city/.well-known/agent-skills/index.json">agent skills</a>,
+  <a href="https://api.reclaim.city/llms.txt"><code>/llms.txt</code></a>, and a JSON index at
+  <a href="https://api.reclaim.city/"><code>https://api.reclaim.city/</code></a>.</p>
+</div>
+
+<!-- ─────────── GEO ─────────── -->
+<h2 id="geo">Geo lookup</h2>
+<p>Give it a coordinate in Tamil Nadu; get back who polices it, which local body governs it,
+and the nearest named road. This is the one to use if you only need a single call.</p>
+
+<div class="card">
+  <div class="ep"><span class="m get">GET</span>
+    <span class="path">https://api.reclaim.city/geo/api/lookup</span></div>
+  <table>
+    <tr><th>Param</th><th>Type</th><th>Notes</th></tr>
+    <tr><td><code>lat</code></td><td>float</td><td>Required. 8.0–13.7</td></tr>
+    <tr><td><code>lng</code></td><td>float</td><td>Required. 76.1–80.5</td></tr>
+  </table>
+<pre><code>curl "https://api.reclaim.city/geo/api/lookup?lat=13.0604&lng=80.2496"</code></pre>
+<pre><code>{
+  "coords": { "lat": 13.0604, "lng": 80.2496 },
+  "in_coverage": true,
+  "law_and_order_police": {
+    "station": "F4 Thousand Light PS", "district": "Chennai",
+    "taluk": "Egmore", "zone": "Chennai Central", "phone": "044-23452684"
+  },
+  "traffic_police": {
+    "station": "F3 Nungambakkam PS", "district": "East", "sub_division": "Triplicane"
+  },
+  "nearest_station": {
+    "name": "F4 Thousand Lights", "lat": 13.059867, "lng": 80.254768, "distance_km": 0.563
+  },
+  "local_body": {
+    "type": "Corporation", "name": "Chennai", "district": "Chennai",
+    "zone": "Teynampet", "ward": "111"
+  },
+  "road": { "name": "Rutland Gate VI Street", "distance_m": 23.5 }
+}</code></pre>
+
+  <div class="note"><strong><code>in_coverage</code> matters.</strong> Tamil Nadu is not a
+  rectangle — its bounding box also contains parts of Karnataka and Kerala, so Bengaluru passes
+  a naive bounds check. When a point falls inside the box but matches no administrative polygon,
+  <code>in_coverage</code> is <code>false</code> and <code>nearest_station</code>/<code>road</code>
+  are <code>null</code> rather than returning a station 30 km away as if it were an answer.
+  Points outside the box entirely get a <code>400</code>.</div>
+
+  <p><strong>Coverage:</strong> jurisdictions, stations and local bodies are statewide.
+  <code>road</code> is <strong>Chennai only</strong>, and <code>null</code> when the nearest
+  road is more than 80 m away.</p>
+
+  <div class="ep"><span class="m get">GET</span>
+    <span class="path">https://api.reclaim.city/geo/api/health</span></div>
+  <p>Liveness plus per-layer feature counts — useful to confirm a deploy loaded all its data.</p>
+</div>
+
+<!-- ─────────── POLICE ─────────── -->
+<h2 id="police">Police locator</h2>
+<p>The same lookup, plus community-reported corrections to the jurisdiction data.</p>
+
+<div class="card">
+  <div class="ep"><span class="m get">GET</span>
+    <span class="path">https://police.reclaimchennai.city/api/lookup?lat=&amp;lng=</span></div>
+  <p>Identical shape to the geo lookup above, minus <code>in_coverage</code>.</p>
+
+  <div class="ep"><span class="m get">GET</span>
+    <span class="path">https://police.reclaimchennai.city/api/reports/public</span></div>
+  <p>Corrections that have been reviewed and approved. Nothing pending or rejected is exposed.</p>
+
+  <div class="ep"><span class="m get">GET</span>
+    <span class="path">https://police.reclaimchennai.city/api/stats</span></div>
+  <p>Aggregate counts by report type and status.</p>
+
+  <div class="ep"><span class="m post">POST</span>
+    <span class="path">https://police.reclaimchennai.city/api/report</span></div>
+  <p>Submit a correction. Requires a Cloudflare Turnstile token, so it is meant to be called
+  from the site's own form rather than a script.</p>
+</div>
+
+<!-- ─────────── CPI ─────────── -->
+<h2 id="cpi">Retail food prices</h2>
+<p>Daily retail prices from the Department of Consumer Affairs — 609 collection centres,
+24.4 million observations going back to 2009.</p>
+
+<div class="card">
+  <div class="ep"><span class="m get">GET</span>
+    <span class="path">https://cpi.reclaimchennai.city/api/meta</span></div>
+  <p>Commodities, centres and the available date range. Start here to discover valid parameters.</p>
+
+  <div class="ep"><span class="m get">GET</span>
+    <span class="path">https://cpi.reclaimchennai.city/api/dates</span></div>
+  <div class="ep"><span class="m get">GET</span>
+    <span class="path">https://cpi.reclaimchennai.city/api/map</span></div>
+  <p>Prices by centre for a given commodity and date — the data behind the choropleth.</p>
+
+  <div class="ep"><span class="m get">GET</span>
+    <span class="path">https://cpi.reclaimchennai.city/api/zones</span></div>
+  <div class="ep"><span class="m get">GET</span>
+    <span class="path">https://cpi.reclaimchennai.city/api/dynamics</span></div>
+  <div class="ep"><span class="m get">GET</span>
+    <span class="path">https://cpi.reclaimchennai.city/api/forecast</span></div>
+  <div class="ep"><span class="m get">GET</span>
+    <span class="path">https://cpi.reclaimchennai.city/api/centre/{centre_id}/history</span></div>
+  <p>Full price history for one centre.</p>
+
+  <div class="ep"><span class="m get">GET</span>
+    <span class="path">https://cpi.reclaimchennai.city/api/health</span></div>
+<pre><code>curl "https://cpi.reclaimchennai.city/api/meta" | jq '.commodities[:5]'</code></pre>
+</div>
+
+<!-- ─────────── HRCE ─────────── -->
+<h2 id="hrce">Temple collections</h2>
+<p>Point-of-sale transaction totals for temples administered by the HR&amp;CE department,
+with 779 geocoded temples.</p>
+
+<div class="card">
+  <div class="ep"><span class="m get">GET</span>
+    <span class="path">https://hrce.reclaimchennai.city/api/summary</span></div>
+  <div class="ep"><span class="m get">GET</span>
+    <span class="path">https://hrce.reclaimchennai.city/api/by_bank</span></div>
+  <div class="ep"><span class="m get">GET</span>
+    <span class="path">https://hrce.reclaimchennai.city/api/by_jurisdiction</span></div>
+  <div class="ep"><span class="m get">GET</span>
+    <span class="path">https://hrce.reclaimchennai.city/api/top_temples</span></div>
+  <div class="ep"><span class="m get">GET</span>
+    <span class="path">https://hrce.reclaimchennai.city/api/trend</span></div>
+  <p>Totals across every snapshot, for time series.</p>
+  <div class="ep"><span class="m get">GET</span>
+    <span class="path">https://hrce.reclaimchennai.city/api/map</span></div>
+  <div class="ep"><span class="m get">GET</span>
+    <span class="path">https://hrce.reclaimchennai.city/api/temple/{templeid}</span></div>
+
+  <div class="ep"><span class="m post">POST</span>
+    <span class="path">https://hrce.reclaimchennai.city/api/temple/{templeid}/report</span></div>
+  <p>Report a wrong location or send a note. Body: <code>{"note": "...", "lat": 13.08, "lng": 80.27}</code>
+  — at least one of <code>note</code> or a lat/lng pair is required.</p>
+</div>
+
+<!-- ─────────── AQI ─────────── -->
+<h2 id="aqi">Air &amp; weather</h2>
+<p>Air quality, weather and rainfall readings from a network of Chennai stations.</p>
+
+<div class="card">
+  <div class="ep"><span class="m get">GET</span>
+    <span class="path">https://pol.reclaimchennai.city/api/stations</span></div>
+  <p>Every station with its latest reading.</p>
+
+  <div class="ep"><span class="m get">GET</span>
+    <span class="path">https://pol.reclaimchennai.city/api/history</span></div>
+  <table>
+    <tr><th>Param</th><th>Type</th><th>Notes</th></tr>
+    <tr><td><code>uid</code></td><td>string</td><td>Station id, or <code>all</code></td></tr>
+    <tr><td><code>metric</code></td><td>string</td><td>e.g. <code>noise</code>, <code>pm25</code></td></tr>
+    <tr><td><code>hours</code></td><td>int</td><td>1–2160 (90 days)</td></tr>
+  </table>
+
+  <div class="ep"><span class="m get">GET</span>
+    <span class="path">https://pol.reclaimchennai.city/api/trend</span></div>
+  <div class="ep"><span class="m get">GET</span>
+    <span class="path">https://pol.reclaimchennai.city/api/wx</span></div>
+  <div class="ep"><span class="m get">GET</span>
+    <span class="path">https://pol.reclaimchennai.city/api/lightning</span></div>
+</div>
+
+<!-- ─────────── SURVEY ─────────── -->
+<h2 id="survey">Community prices</h2>
+<p>Crowd-sourced everyday prices, plus an explorer over the collected series.</p>
+
+<div class="card">
+  <div class="ep"><span class="m get">GET</span>
+    <span class="path">https://cpi.reclaimchennai.city/analiz/api/survey/items</span></div>
+  <p>The items open for submission, with plausible price ranges.</p>
+
+  <div class="ep"><span class="m get">GET</span>
+    <span class="path">https://cpi.reclaimchennai.city/analiz/api/survey/summary</span></div>
+  <div class="ep"><span class="m get">GET</span>
+    <span class="path">https://cpi.reclaimchennai.city/analiz/api/explore/facets</span></div>
+  <div class="ep"><span class="m get">GET</span>
+    <span class="path">https://cpi.reclaimchennai.city/analiz/api/explore/cards</span></div>
+  <table>
+    <tr><th>Param</th><th>Type</th><th>Notes</th></tr>
+    <tr><td><code>q</code></td><td>string</td><td>Free-text search</td></tr>
+    <tr><td><code>source</code></td><td>string</td><td>Comma-separated, max 40</td></tr>
+    <tr><td><code>limit</code></td><td>int</td><td>1–200, default 60</td></tr>
+    <tr><td><code>offset</code></td><td>int</td><td>Paging</td></tr>
+  </table>
+
+  <div class="ep"><span class="m get">GET</span>
+    <span class="path">https://cpi.reclaimchennai.city/analiz/api/explore/series</span></div>
+  <div class="ep"><span class="m get">GET</span>
+    <span class="path">https://cpi.reclaimchennai.city/analiz/api/explore/observations</span></div>
+
+  <div class="ep"><span class="m post">POST</span>
+    <span class="path">https://cpi.reclaimchennai.city/analiz/api/survey/submit</span></div>
+  <p>Submit an observed price. Values outside the item's plausible range are rejected.</p>
+</div>
+
+<!-- ─────────── BUSES ─────────── -->
+<h2 id="buses">Public transit: GTFS and GTFS-Realtime</h2>
+<p>Timetables for public transit across India in <a href="https://gtfs.org/documentation/schedule/reference/">GTFS Schedule</a> form,
+and live <a href="https://gtfs.org/documentation/realtime/reference/">GTFS-Realtime 2.0</a> feeds for the networks the
+<a href="https://maps.reclaim.city/">bus maps</a> track. The static feeds cover 66 networks in 21 states and union territories:
+city buses, state transport corporations, suburban rail and MRTS, metro, RRTS and ferries, and the metros' live service
+alerts (<a href="#metro-alerts">below</a>). Each one is the timetable behind
+a map, so its ids are the ids the live feeds use. All of them are in the
+<a href="https://github.com/reclaimchennai/India_GTFS">India_GTFS repository</a>, nested by state and city, with a README
+for each state.</p>
+
+<h3 id="gtfs-static">Static GTFS</h3>
+<div class="card">
+  <div class="ep"><span class="m get">GET</span>
+    <span class="path">https://maps.reclaim.city/gtfs/feeds.json</span></div>
+  <p>The catalog. For each feed it gives: <code>id</code>, <code>name</code>, <code>state</code>, <code>download</code> (GitHub),
+  <code>mirror</code>, <code>modes</code>, <code>agencies</code>, the counts (<code>routes</code>, <code>stops</code>,
+  <code>trips</code>, <code>shapes</code>), the service window (<code>service_start</code>, <code>service_end</code>),
+  <code>source</code> (name, url, licence), every change we made to the source data (<code>changes</code>), the live
+  endpoints where there are any (<code>realtime</code>), and <code>bytes</code> and <code>sha256</code>.</p>
+  <div class="ep"><span class="m get">GET</span>
+    <span class="path">https://maps.reclaim.city/gtfs/{id}.zip</span></div>
+  <p>One feed (<code>application/zip</code>), for example <code>mtc</code>, <code>mumbai</code>, <code>mumbai-suburban</code>,
+  <code>delhi</code>, <code>delhi-metro</code>, <code>chennai-suburban</code>, <code>kolkata-metro</code>, <code>bengaluru</code>,
+  <code>apsrtc</code>, <code>tgsrtc</code> or <code>hr</code>. The same files are at
+  <code>https://raw.githubusercontent.com/reclaimchennai/India_GTFS/main/&lt;state&gt;/&lt;city&gt;/&lt;feed&gt;.zip</code>.</p>
+<pre><code># every feed, with its download link and live endpoints
+curl -s https://maps.reclaim.city/gtfs/feeds.json | jq -r '.feeds[] | [.id, .state, .name, .download] | @tsv'</code></pre>
+  <p>Each zip follows the GTFS Schedule reference: files at the root, reference files only, UTF-8, and
+  <code>feed_info.txt</code> always present. Shapes are on nearly every trip: from the source where it has them, otherwise
+  the map's road-snapped line. Times after midnight run past <code>24:00:00</code>, in <code>Asia/Kolkata</code>. The only
+  changes from each source are conformance fixes, each one listed per feed under <code>changes</code>:</p>
+  <ul>
+    <li>placeholder trips removed</li>
+    <li>backward times corrected</li>
+    <li>trips that never run removed</li>
+    <li>a wrong <code>route_type</code> corrected</li>
+    <li>missing shapes, calendars and <code>feed_info.txt</code> added</li>
+  </ul>
+</div>
+
+<h3 id="gtfs-rt">Live: GTFS-Realtime</h3>
+<p>Each network has a <strong>VehiclePositions</strong> feed (every bus heard from in the last 45 minutes: position, bearing,
+speed and vehicle number, plus its trip when the bus is matched to one) and a
+<strong>TripUpdates</strong> feed (the arrival time, and the delay where known, at each stop still ahead).</p>
+
+<div class="card">
+  <table>
+    <tr><th>Network</th><th><code>{network}</code></th><th>Static feed (ids match)</th></tr>
+    <tr><td>MTC (Chennai)</td><td><code>mapsv2</code></td><td><code>mtc</code>: the Chennai One MTC GTFS</td></tr>
+    <tr><td>Delhi (DTC + cluster)</td><td><code>delhi</code></td><td><code>delhi</code>: the Delhi Transport Department GTFS</td></tr>
+    <tr><td>Mumbai region (BEST, TMT, KDMT, VVMT)</td><td><code>mumbai</code></td><td><code>mumbai</code>: croyla/mumbai-gtfs</td></tr>
+    <tr><td>Gurugram (GMCBL)</td><td><code>gurugram</code></td><td><code>gurugram</code></td></tr>
+    <tr><td>Bengaluru (BMTC)</td><td><code>bengaluru</code> (also <code>bmtc</code>)</td><td><code>bengaluru</code>: Vonter/bmtc-gtfs</td></tr>
+    <tr><td>APSRTC (Andhra Pradesh)</td><td><code>apsrtc</code></td><td><code>apsrtc</code>: reclaimchennai/apsrtc</td></tr>
+    <tr><td>TGSRTC (Telangana)</td><td><code>tgsrtc</code></td><td><code>tgsrtc</code>: reclaimchennai/tgsrtc</td></tr>
+    <tr><td>OSRTC (Odisha)</td><td><code>osrtc</code></td><td><code>osrtc</code>: built live from the tracker, <code>https://maps.reclaim.city/osrtc/rt/gtfs.zip</code></td></tr>
+    <tr><td>Chandigarh tricity (CTU: Chandigarh, Mohali, Panchkula)</td><td><code>tricity</code></td><td><code>tricity</code>: CTU's timetables and tracker, built by reclaim.city</td></tr>
+    <tr><td>Haryana Roadways (Haryana, statewide)</td><td><code>hr</code></td><td><code>hr</code>: Haryana Roadways' depot timetables and live tracking, built by reclaim.city</td></tr>
+    <tr><td>Ahmedabad (AMTS city buses, Janmarg BRTS)</td><td><code>amts</code></td><td><code>ahmedabad</code>: AMTS and Janmarg's own timetables and tracker (Amdavad ONE), built by reclaim.city</td></tr>
+    <tr><td>Pune (PMPML)</td><td><code>pmpml</code> (also <code>pune</code>)</td><td><code>pune</code>: croyla/pmpml-gtfs</td></tr>
+    <tr><td>RSRTC (Rajasthan Roadways)</td><td><code>rjrtc</code></td><td><code>rjrtc</code>: RSRTC's own runs and timetable, built by reclaim.city</td></tr>
+  </table>
+
+  <div class="ep"><span class="m get">GET</span>
+    <span class="path">https://maps.reclaim.city/{network}/rt/vehicle_positions.pb</span></div>
+  <div class="ep"><span class="m get">GET</span>
+    <span class="path">https://maps.reclaim.city/{network}/rt/trip_updates.pb</span></div>
+  <p><code>Content-Type: application/x-protobuf</code>. Each response is a full dataset (<code>incrementality: FULL_DATASET</code>),
+  and there are no parameters, keys or sign-up. The same feeds as JSON (protobuf's JSON mapping) sit beside them:
+  <code>vehicle_positions.json</code>, <code>trip_updates.json</code>.</p>
+
+  <div class="ep"><span class="m get">GET</span>
+    <span class="path">https://maps.reclaim.city/{network}/rt/status.json</span></div>
+  <div class="ep"><span class="m get">GET</span>
+    <span class="path">https://maps.reclaim.city/{map}/live/now.json</span></div>
+  <p><b>Where each bus is now, estimated</b> (MTC <code>mapsv2</code>, <code>delhi</code>, <code>bengaluru</code>, <code>mumbai</code>,
+  <code>pmpml</code>): rewritten every 5 s. Each bus is placed on its route line where it most likely is between GPS fixes,
+  from its last fix and the predicted arrivals ahead, moving as a bus does (no jumps, never backwards), with where it will be
+  every 5 s for the next 30 s. <b>Estimates, not GPS</b>: the GTFS-Realtime feeds carry only real fixes. Poll every 10–15 s
+  and animate along <code>ahead</code>; format and a drawing snippet:
+  <a href="https://maps.reclaim.city/mapsv2/developers.html#now">developers page</a>.</p>
+
+  <div class="ep"><span class="m get">GET</span>
+    <span class="path">https://maps.reclaim.city/{network}/rt/vehicles_info.json</span></div>
+  <p>What is known of each bus beyond what GTFS-Realtime has fields for, written with the feeds and keyed by the bus's
+  <code>vehicle.id</code>. A key is left out when it is not known:</p>
+<pre><code>{"t": 1796475000, "network": "mapsv2", "about": "...",
+ "v": {"K0180": {"ac": true, "electric": true, "low_floor": true, "service": "Premium", "working": "2639", "trip": "scheduled"},
+       "M1052": {"service": "Deluxe", "status": "waiting_for_next_trip", "working": "c:21G", "trip": "new"}}}</code></pre>
+  <table>
+    <tr><th>Key</th><th>Meaning</th></tr>
+    <tr><td><code>ac</code>, <code>electric</code>, <code>low_floor</code></td><td>Air-conditioned; electric; low floor with a ramp
+        (wheelchair accessible: also <code>vehicle.wheelchair_accessible</code> in VehiclePositions)</td></tr>
+    <tr><td><code>service</code></td><td>The operator's service class: MTC Express, Deluxe, Small bus, Ladies only, Premium; Delhi
+        Express, Premium, DEVI; BMTC Vajra, Vayu Vajra (airport), Metro feeder, Big Circle, Chakra and the rest; Mumbai and
+        Pune Express, Premium; the RTCs' own names (APSRTC Express, TGSRTC Pallevelugu, CTU Non AC ...)</td></tr>
+    <tr><td><code>operator</code>, <code>depot</code></td><td>Delhi: <code>DIMTS cluster</code> for cluster buses. RTCs: the bus's depot</td></tr>
+    <tr><td><code>status</code></td><td><code>waiting_for_next_trip</code> (at its terminus; in VehiclePositions
+        <code>current_status: STOPPED_AT</code> with that trip), <code>in_depot</code>, <code>no_trip</code></td></tr>
+    <tr><td><code>route</code>, <code>working</code></td><td>The route number shown on the bus where the operator gives one that
+        differs from the timetable's (RTCs: its route as named, e.g. <code>JAI-GOV</code>); the map's own route variant</td></tr>
+    <tr><td><code>next_stop</code>, <code>next_stop_at</code> / <code>next_stop_eta</code></td><td>RTCs: the operator's own next
+        stop and its time (Unix seconds) or wait as the operator words it</td></tr>
+    <tr><td><code>trip</code></td><td><code>scheduled</code> (a static trip), <code>new</code> (a NEW trip, below) or <code>none</code></td></tr>
+  </table>
+
+  <p>Written every cycle (about every 15 s), also when the cycle failed or there was nothing to report. It says how fresh the
+  feed is, how much of it is matched to a trip, and what the generator had to leave out or repair:</p>
+<pre><code>{"network": "delhi", "generated": 1796399211, "generated_iso": "2026-12-04T21:16:51+05:30",
+ "ok": true, "error": null, "feed_written": true, "feed_time": 1796399211, "last_ok": 1796399211,
+ "consecutive_failures": 0,
+ "vehicles": 4566, "on_trip": 2834, "on_route": 2834, "trip_updates": 2834, "stop_time_updates": 38431,
+ "input_buses": 4566, "input_time": 1796399207, "input_age_s": 4, "newest_fix": 1796399211, "newest_fix_age_s": 0,
+ "static_feed_version": "v1", "cycle_ms": 949, "generator": "gtfs_rt.py 2026-12-04", "proto": "google/transit 9e5344c2",
+ "counters": {"stale_vehicle_dropped": 0, "stale_no_trip": 0, "trip_lost_to_another_bus": 467, "trip_second_choice": 1030,
+              "stop_times_repaired": 0, "guard_duplicate_trip_dropped": 0, "guard_backward_dropped": 0, ...}}</code></pre>
+  <table>
+    <tr><th>Field</th><th>Meaning</th></tr>
+    <tr><td><code>generated</code></td><td>when this file was written (epoch seconds; <code>generated_iso</code> the same in IST)</td></tr>
+    <tr><td><code>ok</code>, <code>error</code>, <code>consecutive_failures</code>, <code>last_ok</code></td><td>whether this cycle
+        read its source and wrote the feeds; if not, the kind of error, how many cycles in a row have failed, and when the feeds
+        were last written</td></tr>
+    <tr><td><code>feed_written</code>, <code>feed_time</code></td><td>whether this cycle wrote the feeds, and the header
+        <code>timestamp</code> of the feeds now being served (<code>written</code> is the same number, kept for older readers)</td></tr>
+    <tr><td><code>input_time</code>, <code>input_age_s</code></td><td>when the source (the map's live file) was last written, and how
+        long before <code>generated</code> that was. A source that has stopped shows here first</td></tr>
+    <tr><td><code>newest_fix</code>, <code>newest_fix_age_s</code></td><td>the newest bus position in the feed and its age</td></tr>
+    <tr><td><code>vehicles</code>, <code>on_trip</code>, <code>on_route</code>, <code>trip_updates</code>,
+        <code>stop_time_updates</code>, <code>input_buses</code></td><td>entities in the feeds: positions, positions with a
+        <code>trip_id</code>, positions with a <code>route_id</code> (the same number, as only matched buses carry one), trip
+        updates and the stop times in them; and how many buses the source listed</td></tr>
+    <tr><td><code>static_feed_version</code></td><td>the <code>feed_info.feed_version</code> of the static feed the ids come from;
+        the same string is in each feed's header (<code>feed_version</code>)</td></tr>
+    <tr><td><code>counters</code></td><td>per cycle: buses left out (<code>stale_vehicle_dropped</code>: no position for 45 minutes;
+        <code>bad_position</code>, <code>bad_timestamp</code>, <code>future_fix_dropped</code>,
+        <code>duplicate_vehicle_id_dropped</code>), buses given no trip (<code>stale_no_trip</code>: no position for 15 minutes;
+        <code>trip_not_running_now</code>; <code>trip_wrong_direction</code>; <code>trip_far_from_line</code>: more than a
+        kilometre from the trip's line; <code>trip_lost_to_another_bus</code>), buses on a trip but 200 m to 1 km from its
+        line (<code>on_trip_off_its_line</code>: the line or the match is off), buses moved to
+        another trip of their route because a closer bus had the nearest one (<code>trip_second_choice</code>), stop times changed
+        (<code>stop_times_repaired</code> in <code>updates_with_times_repaired</code> updates, <code>stop_repeats_dropped</code>,
+        <code>updates_cut_at_broken_time</code>), and the two last-resort guards, which should stay at 0
+        (<code>guard_duplicate_trip_dropped</code>, <code>guard_backward_dropped</code>)</td></tr>
+  </table>
+
+<pre><code># Python: decode a feed
+pip install gtfs-realtime-bindings
+python3 - &lt;&lt;'PY'
+import urllib.request
+from google.transit import gtfs_realtime_pb2
+m = gtfs_realtime_pb2.FeedMessage()
+m.ParseFromString(urllib.request.urlopen("https://maps.reclaim.city/mumbai/rt/vehicle_positions.pb").read())
+for e in m.entity[:3]:
+    v = e.vehicle
+    print(v.vehicle.label, v.trip.trip_id, v.position.latitude, v.position.longitude)
+PY</code></pre>
+  <p>The feeds are written with bindings generated from <code>gtfs-realtime.proto</code> as it stands at
+  <a href="https://github.com/google/transit/tree/9e5344c220525ede6815d941ce0f14d64810fb7d/gtfs-realtime/proto">google/transit
+  9e5344c2</a> (24 Nov 2026). Any GTFS-Realtime 2.0 reader decodes them.</p>
+
+  <h3>Freshness and availability</h3>
+  <p>Each feed looks for a new live file every 2 s and is rewritten as soon as one arrives (at least every 15 s), so it is no
+  more than a few seconds behind the map's own <code>vehicles.json</code>. OSRTC, whose source changes every few seconds, is
+  rewritten every 15 s. The header <code>timestamp</code> is the moment the feed was generated; each bus
+  carries the time of its own position (<code>vehicle.timestamp</code>), and each trip update the time of the position it was
+  worked out from (<code>trip_update.timestamp</code>).</p>
+  <p>A bus whose last position is more than 45 minutes old is not in the feed (the maps treat such a bus as off duty). A bus
+  whose last position is more than 15 minutes old is in VehiclePositions without a trip, and has no trip update: a prediction
+  from a position that old is not current.</p>
+  <p>How often the sources refresh a bus:</p>
+  <ul>
+    <li>about every 60 s: APSRTC, Delhi</li>
+    <li>about every minute: TGSRTC moving buses</li>
+    <li>about every 3 min: MTC, Mumbai, Bengaluru</li>
+    <li>every few minutes: OSRTC (asked one bus at a time)</li>
+    <li>Haryana Roadways: the whole state is read about every 45 s, but the tracker itself runs behind: on 4 Dec 2026 no
+    position was under 5 minutes old when read, and half were over 15 (each bus's GPS fix carries its own time, so about half
+    its buses have a position but no trip at any moment)</li>
+    <li>about every 30 s to 1 min: Pune PMPML</li>
+    <li>about every 30 s to 1 min: Ahmedabad AMTS and Janmarg buses (asked one route at a time, busy routes most often; each
+    bus's GPS fix carries its own time)</li>
+    <li>about every 1 to 2 min: Chandigarh tricity buses on a duty (asked one bus at a time; CTU's tracker gives no GPS time, so a
+    position is timed when it is read)</li>
+  </ul>
+  <p>If a source cannot be read, the last good feed stays up: its header <code>timestamp</code> (and <code>feed_time</code> in
+  <code>status.json</code>) stops advancing, and <code>status.json</code>, which is still written every cycle, shows
+  <code>"ok": false</code>. If a source can be read but has stopped changing, the feed goes on being written and its buses drop
+  out as their positions age; <code>input_age_s</code> shows how long the source has been still. Check the header
+  <code>timestamp</code> before treating the data as current. Responses carry <code>Cache-Control: public, max-age=10</code> and <code>Access-Control-Allow-Origin: *</code>;
+  polling faster than every 10–15 s gains nothing.</p>
+
+  <h3>How buses are matched to trips</h3>
+  <p>A bus matched to a trip in the static feed carries <code>trip_id</code>, <code>route_id</code>, <code>start_date</code> (the
+  service day) and <code>schedule_relationship: SCHEDULED</code>, in both feeds. No static feed here has
+  <code>frequencies.txt</code>, so <code>trip_id</code> and <code>start_date</code> name one trip instance and
+  <code>start_time</code> is not used.</p>
+  <p><b>NEW trips</b> (MTC, Delhi, Mumbai, Gurugram, Bengaluru, Pune). Operators run more buses than their published
+  timetables list, and some at other times. A bus on a known route with predicted times at the stops ahead but no timetable
+  trip of its own is published as an extra trip: <code>schedule_relationship: NEW</code>, a <code>trip_id</code> of ours
+  beginning <code>new-</code> (never one of the static feed's; the same for that bus all day while it runs that route
+  variant), the static feed's <code>route_id</code>, <code>start_date</code>, and in the trip update a <code>stop_id</code>
+  and <code>arrival.time</code> at each stop ahead, without <code>stop_sequence</code>. NEW is still marked experimental in
+  the specification: readers built on older bindings see an unknown trip and can skip it. <code>status.json</code> counts them
+  in <code>on_new_trip</code>. Any other bus with no trip has a position only: no trip descriptor and no trip update.</p>
+  <p><b>One bus per trip.</b> There is at most one TripUpdate, and one VehiclePosition, for a trip instance. Where the trip comes
+  from the timetable (every network below except APSRTC, OSRTC and Rajasthan), the buses of a route are matched to its trips
+  together: each trip goes to one bus, as many buses as possible get a trip, and among those ways the one with the least total
+  difference between timetable and prediction is taken. A bus left over (more buses on the road than timetabled trips within 30
+  minutes) keeps its position only. A trip is only a candidate if it runs the bus's way (it must serve at least two of the
+  stops around the bus in the order the bus reaches them) and its line in <code>shapes.txt</code> passes within a kilometre
+  of the bus; a trip whose line the bus is on, to 200 m, is preferred to one it is not on.</p>
+  <p><b>Stop times.</b> Stop time updates are in <code>stop_sequence</code> order, with <code>stop_id</code>, and their times
+  strictly increase. Where a source predicts a later stop before an earlier one, the later time is raised to the earlier stop's
+  (a second apart); where the source's list jumps back by more than 30 minutes it is cut there. <code>delay</code> is given only
+  against the matched trip's timetable.</p>
+  <table>
+    <tr><th>Network</th><th>trip_id</th><th>Stop times ahead</th></tr>
+    <tr><td>APSRTC</td><td>Exact: a live bus id is <code>&lt;ddmmyyyy&gt;_&lt;trip_id&gt;</code></td>
+        <td>The timetable, plus how late the bus is running now</td></tr>
+    <tr><td>TGSRTC</td><td>Collected district services: <code>tgc-&lt;serviceId&gt;</code>, while the timetable has that service
+        running (a link left from an earlier run gives no trip). Official city routes: a trip whose timetable has the bus's
+        planned time (within 3 min) at one of its next three stops and follows its stops in order</td><td>Our nowcast model's
+        predicted arrivals</td></tr>
+    <tr><td>MTC, Delhi, Mumbai, Gurugram, Bengaluru</td><td>A timetabled trip, running that day, whose times at the bus's next
+        three stops are within 30 min of its predicted arrivals; the buses of a route share its trips out as above</td><td>The predicted arrivals (MTC: MTC's own), with <code>stop_sequence</code>,
+        <code>stop_id</code> and the delay against that trip. Bengaluru: BMTC's own tracking; a bus on a route the static
+        feed lacks (the map adds those from BMTC's app) has a position but no trip</td></tr>
+    <tr><td>Pune PMPML</td><td>As for Delhi. PMPML's published timetable has few trips after about 3 pm, so in the evening most buses have a
+        position but no trip</td><td>The map's predicted arrivals, with <code>stop_sequence</code>, <code>stop_id</code> and the
+        delay against that trip</td></tr>
+    <tr><td>OSRTC</td><td>Exact: OSRTC's own route id (one service, e.g. <code>5974</code>)</td>
+        <td>OSRTC's own expected times (<code>arrival.time</code> only). Many services run more than once a day, so there is
+        no <code>delay</code>. OSRTC's list sometimes carries another run's times further along; the update ends where they
+        begin</td></tr>
+    <tr><td>Chandigarh tricity</td><td>A trip of the bus's CTU route id (the static feed's <code>shape_id</code>) whose timetabled time
+        at the bus's next stop is within 30 min of its predicted arrival there, shared out one bus each. Buses on depot runs, or on route
+        directions CTU publishes no times for, have a position but no trip</td>
+        <td>CTU's own arrival time for the next stop, then our nowcast (stop-to-stop times from the buses' own runs), with
+        <code>stop_sequence</code>, <code>stop_id</code> and the delay against that trip. The static feed's times after a
+        trip's first stop are estimates (<code>timepoint=0</code>): CTU publishes only first and last bus and frequency</td></tr>
+    <tr><td>Haryana Roadways</td><td>A trip of the bus's service (the static feed's <code>shape_id</code>: its route's towns in the
+        direction the bus is moving) whose timetabled time at the bus's next town is within 30 min of its predicted arrival
+        there, shared out one bus each. A bus on a corridor with no timetabled departure, or far from its route's line, has a position but no trip</td>
+        <td>Our nowcast for each town ahead (town-to-town times from the buses' own runs, else the road's driving time), with
+        <code>stop_sequence</code>, <code>stop_id</code> and the delay against that trip. Stops are towns and bus stands: Haryana
+        Roadways publishes no stops, and its timetables give only the departure time (<code>timepoint=0</code> after it)</td></tr>
+    <tr><td>Ahmedabad AMTS and Janmarg</td><td>A trip of the bus's route id (one direction, e.g. <code>1790</code> = 101sh-D)
+        whose timetabled time at the stop the bus is approaching is within 30 min of its expected arrival there, or of now when
+        the tracker gives none; buses heading for the same stop share those trips out one each. A bus on a route with no timetable has a position but no trip</td>
+        <td>The tracker's own expected arrival at the next stop, where it gives one, with <code>stop_sequence</code>,
+        <code>stop_id</code> and the delay against that trip. The static feed's times are the operators' own for every timed
+        stop (<code>timepoint=1</code>); stops between timed ones are spread by distance (<code>timepoint=0</code>)</td></tr>
+    <tr><td>RSRTC (Rajasthan)</td><td>Exact: RSRTC's tracker names each bus's run (route, schedule, trip, start time), and the
+        static feed's <code>trip_id</code> is built from the same four. A bus between runs, or on a run the static feed lacks,
+        has a position only</td>
+        <td>Our predicted times for the stops ahead, with <code>stop_sequence</code>, <code>stop_id</code> and the delay against
+        that trip</td></tr>
+  </table>
+  <div class="note">Unofficial feeds, built by reclaim.city from the public tracking services of each operator. No driver data
+  is in any feed. The generators are open: <code>gtfs_rt.py</code> (live) and the tools in
+  <a href="https://github.com/reclaimchennai/India_GTFS">India_GTFS</a> (static). Each static feed keeps its source's licence,
+  and feeds.json gives it.</div>
+</div>
+
+<h3 id="station-aliases">Metro stations: what people call them</h3>
+<div class="card">
+  <p>Every metro station of the 19 networks, with what people call it besides its name, so a typed place or a bus
+  stop can be matched to a station: nicknames (<code>CP</code> for Rajiv Chowk, <code>South Ex</code>, <code>KBS</code>),
+  former names (<code>HUDA City Centre</code>, <code>Tin Factory</code>), short forms, the terminus or landmark meant
+  (<code>ISBT</code>, <code>NDLS</code>) and spellings a plain search misses. Each alias has a <code>kind</code> and a
+  <code>source</code> (a URL, or <code>local usage</code> for nicknames nobody writes down); <code>kind: "app"</code> marks the
+  app's own. Ids are the metro GTFS's <code>stop_id</code>s.</p>
+  <pre><code>GET https://metro.reclaim.city/data/station-aliases.json
+{"about", "generated", "cities": {"delhi": [{"id": "rajiv_chowk", "name": {"en": "Rajiv Chowk", "hi": "…"},
+  "geo": [28.63274, 77.21951], "lines": ["yellow", "blue"],
+  "aliases": [{"alias": "CP", "kind": "nickname", "source": "https://…"}, …]}, …], …}}</code></pre>
+</div>
+
+<h3 id="metro-alerts">Live: metro service alerts</h3>
+<div class="card">
+  <p>For the metros whose operators post service notices, a GTFS-Realtime <b>Alerts</b> feed carries them: station closures,
+  disruptions, the all-clear and planned changes. Each alert names the routes (<code>route_id</code>) and stations
+  (<code>stop_id</code>) it affects, its active period, a <code>cause</code>, an <code>effect</code> (station closed:
+  <code>NO_SERVICE</code>; delays: <code>SIGNIFICANT_DELAYS</code>; revised timings: <code>MODIFIED_SERVICE</code>; the all-clear:
+  <code>NO_EFFECT</code>) and a <code>severity_level</code>, in the operator's own words, with its Tamil, Kannada, Hindi, Telugu
+  or Marathi copy where it posted one. The ids are those of the city's metro GTFS in India_GTFS
+  (<code>&lt;city&gt;-india-metro</code>: route_id = line, stop_id = station), built from the
+  <a href="https://metro.reclaim.city/">India Metro</a> app's data: timetables, track shapes and fares between every pair of stations.</p>
+  <table>
+    <tr><th>Network</th><th>{city}</th><th>Sources</th><th>Static feed (ids match)</th></tr>
+    <tr><td>Delhi NCR metro (DMRC, Noida Metro, Rapid Metro, Namo Bharat)</td><td><code>delhi</code></td><td>DMRC's website and its posts on X</td><td><code>delhi-india-metro</code></td></tr>
+    <tr><td>Chennai Metro (CMRL)</td><td><code>chennai</code></td><td>CMRL's posts on X</td><td><code>chennai-india-metro</code></td></tr>
+    <tr><td>Bengaluru Namma Metro (BMRCL)</td><td><code>bengaluru</code></td><td>BMRCL's posts on X</td><td><code>bengaluru-india-metro</code></td></tr>
+    <tr><td>Mumbai Metro (Lines 1, 2A, 3, 7)</td><td><code>mumbai</code></td><td>Mumbai Metro One, MMMOCL and MMRCL's posts on X</td><td><code>mumbai-india-metro</code></td></tr>
+    <tr><td>Hyderabad Metro (L&amp;T)</td><td><code>hyderabad</code></td><td>L&amp;T Metro Hyderabad's posts on X</td><td><code>hyderabad-india-metro</code></td></tr>
+  </table>
+  <pre><code>GET https://metro.reclaim.city/rt/{city}/service_alerts.pb     application/x-protobuf
+GET https://metro.reclaim.city/rt/{city}/service_alerts.json   the same feed as JSON (protobuf's JSON mapping)
+GET https://metro.reclaim.city/rt/{city}/status.json           {"network", "feed_time", "written", "alerts", "sources"}</code></pre>
+  <p>Rewritten every minute, as a full dataset (<code>FULL_DATASET</code>); the header <code>timestamp</code> is when the newest
+  source was last read. When two sources tell the same event (DMRC posts most closures on its website and on X) it is
+  one alert. A disruption posted without an end lapses after 3 hours, an all-clear after 12, other notices a day after
+  they take effect. There are no vehicle positions or trip updates for the metros: no operator publishes train positions.
+  Same headers as the bus feeds: <code>Cache-Control: public, max-age=10</code>, <code>Access-Control-Allow-Origin: *</code>.</p>
+</div>
+
+
+<h3 id="bus-live-files">Live: each map's own files</h3>
+<div class="card">
+  <p>Besides GTFS-Realtime, every map with live buses publishes the files it draws from. They hold more than
+  GTFS-Realtime has fields for (service types, the operator's own arrival times, buses with no trip), in each map
+  engine's shape. <code>{map}</code> is the map's folder: <code>mapsv2</code> (Chennai MTC), <code>bengaluru</code>
+  (also <code>bmtc</code>), <code>delhi</code>, <code>mumbai</code>, <code>pune</code> (also <code>pmpml</code>),
+  <code>apsrtc</code>, <code>tgsrtc</code>, <code>osrtc</code>, <code>amts</code>, <code>kerala</code>, <code>tricity</code>,
+  <code>hr</code>, <code>rjrtc</code>, <code>gsrtc</code>, <code>mprtc</code>, <code>upsrtc</code>.</p>
+  <div class="ep"><span class="m get">GET</span>
+    <span class="path">https://maps.reclaim.city/{map}/live/vehicles.json</span></div>
+  <p>Every bus heard from, rewritten every 5–15 s: <code>{"t", "fmt", "v": [[reg, route variant, lat, lon, bearing,
+  fix (Unix s), flags, [stop index, seconds after fix, …]], …]}</code>. Each bus's <code>fix</code> is its own GPS time:
+  a bus waiting at a terminus can go 10 minutes without one. Field by field, with an animation snippet, on the
+  <a href="https://mtc.reclaimchennai.city/developers.html">MTC developer page</a>.</p>
+  <p><b>Flags differ by network.</b> Chennai MTC: <code>p</code> is Premium only together with <code>e</code>
+  (an electric Premium bus); <code>p</code> alone means the bus is in a depot; <code>g</code> means MTC lists it on a route
+  more than 2 km from every stop of it. Bengaluru BMTC: <code>g</code> means the trip was worked out from the bus's GPS,
+  <code>p</code> means stood at a depot or terminus, and capital letters are BMTC's service families (<code>K</code> Vayu Vajra
+  airport, <code>V</code> Vajra, <code>F</code> metro feeder, <code>X</code> express, <code>B</code> Big Circle, <code>C</code> Chakra,
+  <code>S</code> shuttles, <code>R</code> V-KSRTC, <code>D</code> depot runs, <code>Z</code> special). For words with the same meaning
+  on every network, read <code>rt/vehicles_info.json</code> (above).</p>
+  <div class="ep"><span class="m get">GET</span>
+    <span class="path">https://maps.reclaim.city/{map}/live/now.json</span></div>
+  <p>Estimated positions now, every 5 s (MTC, Bengaluru, Delhi, Mumbai, Pune): see <code>now.json</code> above.</p>
+  <p><b>CORS:</b> <code>rt/</code>, <code>/gtfs/</code> and the transit API answer any origin. <code>live/</code> and <code>data/</code>
+  do not send <code>Access-Control-Allow-Origin</code> yet: read them from a server, or use <code>rt/*.json</code> in a browser.</p>
+</div>
+
+<h3 id="transit-api">Questions answered: the transit API and MCP server</h3>
+<div class="card">
+  <p>For apps and AI assistants that have a rider's question rather than a map to draw: the same timetables, live buses
+  and journey planner as the maps, as answers. One service for every bus map; <code>system</code> is a map's id
+  (<code>bmtc</code>, <code>mtc</code>, <code>delhi</code>, <code>mumbai</code>, <code>pmpml</code>, <code>tgsrtc</code>,
+  <code>hyderabad</code>, <code>kochi</code> … from <code>/transit/v1/systems</code>), and can be left out when a point is given.
+  Times are IST; give <code>time</code> as <code>HH:MM</code> or <code>12 pm</code>; places as names, stop ids or <code>lat,lon</code>.
+  Every answer carries links to the map.</p>
+  <table>
+    <tr><th>GET https://api.reclaim.city/transit/v1/…</th><th>Answers</th></tr>
+    <tr><td><code>systems?query=</code></td><td>The 73 bus maps, with which have live buses, live arrivals, a planner and alerts</td></tr>
+    <tr><td><code>stops?system=&amp;q=</code> or <code>&amp;lat=&amp;lon=</code></td><td>Stops and landmarks by name, or the stops near a point with the routes at each</td></tr>
+    <tr><td><code>departures?system=&amp;stop=&amp;time=&amp;window_min=&amp;route=&amp;to=</code></td><td>The timetable at a stop from a time, how often each route runs, and live predicted arrivals near now. <code>to</code> keeps the buses that go on to a place, with their arrival there</td></tr>
+    <tr><td><code>plan?system=&amp;from=&amp;to=&amp;time=&amp;arrive_by=</code></td><td>Door-to-door journeys from the map's planner (RAPTOR over the weekday timetable): walks, changes, waits, how often</td></tr>
+    <tr><td><code>route?system=&amp;route=</code></td><td>Each direction's stops in order with minutes, trips a day, first and last bus, trips by hour, buses on it now</td></tr>
+    <tr><td><code>buses?system=&amp;bus=</code> | <code>&amp;route=</code> | <code>&amp;lat=&amp;lon=</code></td><td>Real GPS of buses, with service type, AC, electric, fix age</td></tr>
+    <tr><td><code>alerts?system=</code> or <code>&amp;city=&amp;kind=</code></td><td>Traffic police alerts, road speeds, hotspots, cameras (the <a href="#traffic">traffic API</a>)</td></tr>
+  </table>
+<pre><code># airport buses from Prestige Tech Park, Bengaluru, from 12:00
+curl -s 'https://api.reclaim.city/transit/v1/departures?system=bmtc&amp;stop=12.94259,77.69717&amp;time=12:00&amp;window_min=90&amp;to=Airport'
+{"stop": {"name": "Kadubisanahalli", "stop_ids": ["Dq0KLkq8", "taVpv34i"], "walk_from_point_m": 0, ...},
+ "timetable": {"routes": [{"route": "KIA-8", "towards": "Kempegowda International Airport", "departures": 6, "every_min": 14}, ...],
+  "departures": [{"at": "12:07", "route": "KIA-8", "arrives": "14:18", "ride_min": 131}, {"at": "12:08", "route": "KIA-8C", "arrives": "14:11"}, ...]}, ...}</code></pre>
+  <p><b>MCP:</b> the same calls are the tools of <code>https://api.reclaim.city/mcp</code> (Streamable HTTP, stateless, no key,
+  read-only): <code>list_systems</code>, <code>find_stop</code>, <code>departures</code>, <code>plan_trip</code>, <code>route_info</code>,
+  <code>bus_live</code>, <code>alerts</code>. <a href="https://maps.reclaim.city/connect/">How to add it</a> to Claude, ChatGPT, Grok,
+  Perplexity, Cursor, VS Code, Gemini CLI, Hermes, OpenClaw and others. OpenAPI:
+  <a href="https://api.reclaim.city/transit/v1/openapi.json">/transit/v1/openapi.json</a>; server card:
+  <a href="https://api.reclaim.city/.well-known/mcp/server-card.json">/.well-known/mcp/server-card.json</a>. Guides for language models:
+  <a href="https://maps.reclaim.city/llms.txt">llms.txt</a> (and one per map, e.g. <a href="https://maps.reclaim.city/bmtc/llms.txt">/bmtc/llms.txt</a>);
+  every map, its feeds and live files: <a href="https://maps.reclaim.city/ai/systems.json">ai/systems.json</a>.</p>
+  <p>120 requests a minute per address (then <code>429</code>); answers cached 15 s (<code>systems</code> 10 min);
+  <code>Access-Control-Allow-Origin: *</code>. Errors are <code>{"error": "…"}</code> with 400 (a parameter), 429 or 503 (a source
+  not reachable). Timetables are weekday timetables; live predictions exist only near the current time and only where the
+  network has GTFS-Realtime.</p>
+</div>
+<!-- ─────────── TRAFFIC ─────────── -->
+<h2 id="traffic">Traffic: police alerts, bus speeds, congestion</h2>
+<p>One API for road conditions in Indian cities, city by city. It brings together three kinds of data, and cities have
+different amounts of each:</p>
+<ul>
+  <li><strong>Police alerts.</strong> Breakdowns, crashes, diversions, closures, waterlogging, events and processions, taken
+  from each traffic police force's own posts and site. Each alert is placed on the road and lists the bus routes and stops
+  it touches.</li>
+  <li><strong>Observed bus speeds.</strong> Our own measurement from the live GPS of the city's buses. It gives the speed on
+  every stop-to-stop road in the last hour, and the typical speed at each hour over the last 7 days, with stops and signals
+  included: what a bus rider gets.</li>
+  <li><strong>Official congestion places.</strong> The spots a police force itself names as congested. Where its data allows,
+  it also gives how often each spot is jammed at each hour of the week.</li>
+</ul>
+
+<div class="card">
+  <table>
+    <tr><th>City (<code>{city}</code>)</th><th>Police alerts</th><th>Bus speeds</th><th>Official congestion places</th></tr>
+    <tr><td>Hyderabad <code>hyderabad</code></td><td>Hyderabad, Cyberabad and Malkajgiri Traffic Police (@HYDTP, @CYBTRAFFIC, @MKJTRAFFIC and the Malkajgiri traffic police stations on X) and the e-challan site; history since 2020 (Malkajgiri since 2021, few posts before Jul 2026)</td>
+        <td>TGSRTC buses (Telangana-wide)</td><td>Hyderabad Traffic Police's list of major congested areas</td></tr>
+    <tr><td>Bengaluru <code>bengaluru</code></td><td>Bengaluru Traffic Police: @blrcitytraffic and 56 station, ACP and DCP accounts</td>
+        <td>BMTC buses</td><td>BTP's congestion dashboard: 558 places, with the share of checks jammed at every hour of the week</td></tr>
+    <tr><td>Chennai <code>chennai</code></td><td>Greater Chennai Traffic Police (@ChennaiTraffic)</td><td>MTC buses</td><td>—</td></tr>
+    <tr><td>Delhi <code>delhi</code></td><td>Delhi Traffic Police: advisories site and @dtptraffic</td><td>DTC and cluster buses</td><td>—</td></tr>
+    <tr><td>Mumbai region <code>mumbai</code></td><td>Mumbai Traffic Police (@MTPHereToHelp): #MTPTrafficUpdate posts
+        (slow traffic, breakdowns, fallen trees, waterlogging) and advisories, their posters read; history since 5 Nov 2026</td>
+        <td>BEST, TMT, KDMT, VVMT buses</td><td>—</td></tr>
+    <tr><td>Andhra Pradesh <code>andhra-pradesh</code></td><td>—</td><td>APSRTC buses (state-wide)</td><td>—</td></tr>
+    <tr><td>Chandigarh tricity <code>chandigarh</code></td><td>Chandigarh Traffic Police (@trafficchd): diversions for processions,
+        events and marathons; read twice a day; history since 10 Nov 2026</td><td>CTU buses</td><td>—</td></tr>
+    <tr><td>Pune <code>pune</code></td><td>Pune City Traffic Police (@PuneCityTraffic): diversions, closures and events,
+        posted in Marathi and placed from X's English translation and the advisory image; history since Sep 2026</td>
+        <td>PMPML buses (since 27 Nov 2026: the typical-hour profile fills over its first week)</td><td>—</td></tr>
+    <tr><td>Ahmedabad <code>ahmedabad</code></td><td>—</td><td>AMTS and Janmarg BRTS buses</td><td>—</td></tr>
+  </table>
+  <p>Everything is GeoJSON or JSON with <code>[longitude, latitude]</code> coordinates. Times are Unix seconds; hours of the day
+  are IST. Every response has a <code>freshness</code> block: <code>source_updated</code> is when the underlying data last
+  changed, and <code>ok: false</code> means the last refresh failed and you are getting the last good copy. The machine-readable
+  description is at <a href="https://api.reclaim.city/traffic/v1/openapi.json">/traffic/v1/openapi.json</a>.</p>
+</div>
+
+<h3 id="traffic-start">Start here</h3>
+<div class="card">
+  <div class="ep"><span class="m get">GET</span>
+    <span class="path">https://api.reclaim.city/traffic/v1/cities</span></div>
+  <p>Every city and which of the three datasets it has.</p>
+
+  <div class="ep"><span class="m get">GET</span>
+    <span class="path">https://api.reclaim.city/traffic/v1/{city}</span></div>
+  <p>One city: active alert count, the city-wide median bus speed now and by hour, how many roads are measured, how many
+  official places there are, and how fresh each source is.</p>
+
+  <div class="ep"><span class="m get">GET</span>
+    <span class="path">https://api.reclaim.city/traffic/v1/near</span></div>
+  <p>Everything around a point in one call: active alerts, official congestion places and measured bus roads within the
+  radius, nearest first. The city is found from the point.</p>
+  <table>
+    <tr><th>Param</th><th>Type</th><th>Notes</th></tr>
+    <tr><td><code>lat</code>, <code>lon</code></td><td>float</td><td>Required</td></tr>
+    <tr><td><code>radius</code></td><td>m</td><td>10–5000, default 500</td></tr>
+    <tr><td><code>city</code></td><td>string</td><td>Optional: force a city</td></tr>
+  </table>
+<pre><code>curl "https://api.reclaim.city/traffic/v1/near?lat=12.9172&lon=77.6229&radius=400"</code></pre>
+<pre><code>{
+  "city": "bengaluru", "lat": 12.9172, "lon": 77.6229, "radius_m": 400,
+  "alerts": [],
+  "hotspots": [ { "type": "Feature", "geometry": { "type": "Point", "coordinates": [77.6234, 12.91717] },
+      "properties": { "name": "Silk Board Junction", "police_station": "Madiwala", "corridor": "ORR East 1",
+                      "jam_share_pct": 14, "peak_jam_share_pct": 97, "peak_hour_of_week": 33,
+                      "typical_queue_m": 454, "distance_m": 54, ... } } ],
+  "speeds": [ { "type": "Feature", "geometry": { "type": "LineString", "coordinates": [...] },
+      "properties": { "from_stop": "Roopena Agrahara", "to_stop": "Central Silk Board", "length_m": 849,
+                      "speed_kmph_now": 12.2, "buses_last_hour": 10, "speed_kmph_typical": 11.8,
+                      "free_flow_kmph": 18.4, "congestion": 0.34, "distance_m": 11, ... } } ],
+  "city_median_kmph_now": 16.5
+}</code></pre>
+</div>
+
+<h3 id="traffic-alerts">Police alerts</h3>
+<div class="card">
+  <div class="ep"><span class="m get">GET</span>
+    <span class="path">https://api.reclaim.city/traffic/v1/{city}/alerts</span></div>
+  <p>Alerts in force now, newest first. Each is one GeoJSON feature: a point, or a <code>GeometryCollection</code> of the
+  point and the road stretch it covers (a diversion, closure or procession route).</p>
+  <table>
+    <tr><th>Param</th><th>Type</th><th>Notes</th></tr>
+    <tr><td><code>state</code></td><td>string</td><td><code>active</code> (default), <code>upcoming</code> (announced, not
+        started) or <code>all</code></td></tr>
+    <tr><td><code>type</code></td><td>string</td><td>Comma-separated: <code>congestion</code>, <code>breakdown</code>,
+        <code>accident</code>, <code>diversion</code>, <code>closure</code>, <code>works</code>, <code>waterlogging</code>,
+        <code>tree_fall</code>, <code>event</code>, <code>u_turn_change</code>, <code>other</code>, …</td></tr>
+    <tr><td><code>route</code></td><td>string</td><td>Only alerts on this bus route number (the city map's numbers)</td></tr>
+    <tr><td><code>bbox</code></td><td>string</td><td><code>min_lon,min_lat,max_lon,max_lat</code></td></tr>
+    <tr><td><code>lat</code>, <code>lon</code>, <code>radius</code></td><td>float, m</td><td>Within radius (default 1000 m),
+        nearest first, with <code>distance_m</code></td></tr>
+    <tr><td><code>limit</code></td><td>int</td><td>1–1000, default 500</td></tr>
+  </table>
+<pre><code>curl "https://api.reclaim.city/traffic/v1/hyderabad/alerts?type=diversion,closure"</code></pre>
+<pre><code>{ "type": "FeatureCollection", "city": "hyderabad", "state": "active", "count": 6,
+  "freshness": { "source_updated": 1795676039, "fetched": 1795676039, "ok": true },
+  "features": [ { "type": "Feature", "geometry": { "type": "Point", "coordinates": [...] },
+    "properties": {
+      "id": "hydtp_x:2125841827635101998", "city": "hyderabad", "agency": "Hyderabad Traffic Police",
+      "type": "diversion", "kind": "unplanned", "severity": 0.8, "status": "active",
+      "place": "Kavadiguda", "direction": "",
+      "text": "TRAFFIC ALERT Due to the Samvidhan Raksha Rally at Old Ambedkar Statue, vehicular traffic is being diverted ...",
+      "start": 1795675162, "end": 1795689562, "source_url": "https://x.com/HYDTP/status/2125841827635101998",
+      "route_ids": ["16A/20P", "16R/20P"], "stop_ids": [...], "tags": [], "vehicles": [] } }, ... ] }</code></pre>
+  <p><code>kind</code> is <code>unplanned</code> (a breakdown, a crash), <code>scheduled</code> (announced works, events),
+  <code>network_change</code> (a new U-turn or one-way) or <code>standing</code> (a long-running arrangement, in force until
+  ended). <code>end</code> is the time the police gave, or an expected clearing time by type when they gave none.
+  <code>severity</code> runs 0–1. <code>vehicles</code> lists a bus registration when the alert is about a bus.</p>
+
+  <div class="ep"><span class="m get">GET</span>
+    <span class="path">https://api.reclaim.city/traffic/v1/{city}/alerts/history</span></div>
+  <p>Every past alert that could be placed, newest first, in pages. Hyderabad has Cyberabad and Hyderabad posts since 2020,
+  over 2,200 placed alerts. Bengaluru starts on 26 Oct 2026, Chennai in Jul 2026, Pune in Sep 2026, and Delhi has the advisories still on its
+  closures list.</p>
+  <table>
+    <tr><th>Param</th><th>Type</th><th>Notes</th></tr>
+    <tr><td><code>since</code>, <code>until</code></td><td>Unix time or <code>YYYY-MM-DD</code></td><td>By start time, IST;
+        a date in <code>until</code> includes that day</td></tr>
+    <tr><td><code>type</code>, <code>route</code>, <code>bbox</code>, <code>lat</code>/<code>lon</code>/<code>radius</code></td>
+        <td></td><td>As above</td></tr>
+    <tr><td><code>agency</code></td><td>string</td><td>Part of the name, e.g. <code>cyberabad</code></td></tr>
+    <tr><td><code>offset</code>, <code>limit</code></td><td>int</td><td>Paging; limit up to 5000 (default 500). The answer gives
+        <code>total</code> and <code>next_offset</code></td></tr>
+  </table>
+<pre><code>curl "https://api.reclaim.city/traffic/v1/hyderabad/alerts/history?since=2026-11-01&type=waterlogging&limit=50"</code></pre>
+</div>
+
+<h3 id="traffic-speeds">Observed bus speeds</h3>
+<div class="card">
+  <div class="ep"><span class="m get">GET</span>
+    <span class="path">https://api.reclaim.city/traffic/v1/{city}/speeds</span></div>
+  <p>One GeoJSON line per stop-to-stop road. Each road has its speed in the last hour and its typical speed at the chosen
+  hour, both medians over the buses that drove it. It also has a free-flow speed: the 90th percentile of its hourly medians,
+  given when at least 6 hours are known. <code>congestion</code> is <code>1 − speed / free_flow</code>, so 0 is moving freely
+  and 0.9 is crawling at a tenth of its usual best.</p>
+  <table>
+    <tr><th>Param</th><th>Type</th><th>Notes</th></tr>
+    <tr><td><code>when</code></td><td>string</td><td><code>now</code> (default; roads a bus crossed in the last hour) or
+        <code>typical</code></td></tr>
+    <tr><td><code>hour</code></td><td>int</td><td>0–23 IST, for <code>typical</code> (default: the current hour)</td></tr>
+    <tr><td><code>sort</code></td><td>string</td><td><code>slowest</code> or <code>congested</code></td></tr>
+    <tr><td><code>min_kmph</code>, <code>max_kmph</code></td><td>float</td><td>Speed range</td></tr>
+    <tr><td><code>min_buses</code></td><td>int</td><td>Fewest buses in the last hour; use 3 or more for a firmer number</td></tr>
+    <tr><td><code>profile</code></td><td><code>1</code></td><td>Adds <code>typical_kmph_by_hour</code> (24 values, null where
+        no bus ran)</td></tr>
+    <tr><td><code>bbox</code>, <code>lat</code>/<code>lon</code>/<code>radius</code></td><td></td><td>Radius up to 5000 m,
+        default 500</td></tr>
+    <tr><td><code>limit</code></td><td>int</td><td>Default 5000. A whole city is 4,500–18,500 roads, several MB, so filter
+        with <code>bbox</code> or <code>sort</code></td></tr>
+  </table>
+<pre><code># the 20 most congested roads in Bengaluru right now, with at least 3 buses on them
+curl "https://api.reclaim.city/traffic/v1/bengaluru/speeds?sort=congested&min_buses=3&limit=20"</code></pre>
+<pre><code>{ "type": "FeatureCollection", "city": "bengaluru", "when": "now", "hour": 12, "window_days": 7, "now_window_min": 60,
+  "features": [ { "type": "Feature", "geometry": { "type": "LineString", "coordinates": [...] },
+    "properties": { "id": "bengaluru:9JeyjvSD|YpZkmBN8", "from_stop": "Sony World 80Ft Road koramangala",
+      "to_stop": "Military Bridge", "length_m": 1764, "speed_kmph_now": 4.3, "buses_last_hour": 3,
+      "speed_kmph_typical": 15.4, "typical_hour": 12, "free_flow_kmph": 34.5, "congestion": 0.88,
+      "congestion_basis": "now" } }, ... ] }</code></pre>
+
+  <div class="ep"><span class="m get">GET</span>
+    <span class="path">https://api.reclaim.city/traffic/v1/{city}/speeds/city</span></div>
+  <p>The city-wide median bus speed now and for each hour of the day, with the slowest and fastest hours.</p>
+  <div class="note">Bus speeds describe the roads buses use, at the times they run. A road with one bus in the hour is one
+  observation. Speeds include time at stops, so they are below car speeds on the same road. The <code>id</code> is stable
+  for a road between map updates, so it can be used to join requests over time.</div>
+</div>
+
+<h3 id="traffic-hotspots">Official congestion places</h3>
+<div class="card">
+  <div class="ep"><span class="m get">GET</span>
+    <span class="path">https://api.reclaim.city/traffic/v1/{city}/hotspots</span></div>
+  <p><strong>Hyderabad:</strong> the 21 areas on Hyderabad Traffic Police's
+  <a href="https://echallan.tspolice.gov.in/htp/tcongestion.html">list of major congested areas</a>, as points and road
+  lines (<code>kind: "listed"</code>, no hourly data).
+  <strong>Bengaluru:</strong> 558 places from Bengaluru Traffic Police's
+  <a href="https://btp.karnataka.gov.in/188/congestion-map/kn">congestion dashboard</a>. That dashboard records every
+  congested stretch in the city every 15 minutes; here it is pooled per place and hour of the week, 1 Aug – 7 Oct 2026
+  (<code>kind: "measured"</code>). <code>jam_share_pct</code> is the share of that hour's checks that found a jam there.</p>
+  <table>
+    <tr><th>Param</th><th>Type</th><th>Notes</th></tr>
+    <tr><td><code>day</code></td><td>string</td><td><code>mon</code>…<code>sun</code> or 0–6 (Bengaluru; default today, IST)</td></tr>
+    <tr><td><code>hour</code></td><td>int</td><td>0–23 IST (Bengaluru; default now)</td></tr>
+    <tr><td><code>min_pct</code></td><td>float</td><td>Only places jammed in at least this share of checks</td></tr>
+    <tr><td><code>profile</code></td><td><code>1</code></td><td>Adds <code>jam_share_pct_by_hour_of_week</code> (168 values,
+        0 = Monday 00:00 IST)</td></tr>
+    <tr><td><code>bbox</code></td><td>string</td><td><code>min_lon,min_lat,max_lon,max_lat</code></td></tr>
+  </table>
+<pre><code>curl "https://api.reclaim.city/traffic/v1/bengaluru/hotspots?day=tue&hour=18&min_pct=80"</code></pre>
+<pre><code>{ "type": "FeatureCollection", "city": "bengaluru", "hour_of_week": 42, "count": 19,
+  "features": [ { "type": "Feature", "geometry": { "type": "Point", "coordinates": [77.61906, 12.92691] },
+    "properties": { "id": "btp:2", "name": "Ayyappa Temple Junction", "agency": "Bengaluru Traffic Police",
+      "police_station": "Madiwala", "corridor": "Hosur Road", "kind": "measured", "jam_share_pct": 90,
+      "peak_jam_share_pct": 100, "peak_hour_of_week": 166, "typical_queue_m": 338, "severe_or_high_pct": 19,
+      "recurring_pct": 97, "alerts": 4382 } } ] }</code></pre>
+  <p>For cities without an official list, <code>/{city}/speeds?sort=congested</code> gives the roads where buses are
+  slowest against their own usual speed.</p>
+</div>
+
+<h3 id="traffic-cameras">Traffic police cameras</h3>
+<div class="card">
+  <div class="ep"><span class="m get">GET</span>
+    <span class="path">https://api.reclaim.city/traffic/v1/{city}/cameras</span></div>
+  <p><strong>Hyderabad:</strong> the CCTV cameras whose stills Hyderabad and Malkajgiri Traffic Police put on their
+  alerts on X. Each still has the camera name printed on it. We read the name and what the camera looks at from the
+  picture. A camera is placed where its name is on the map; if the name is not found, it is placed roughly where its
+  alerts are (<code>approximate: true</code>). <code>alerts_seen</code> counts the alerts it appeared on, from
+  <code>first_seen</code> to <code>last_seen</code> (Unix time), and <code>last_post</code> links the latest one. Most
+  seen first.</p>
+  <table>
+    <tr><th>Param</th><th>Type</th><th>Notes</th></tr>
+    <tr><td><code>agency</code></td><td>string</td><td>Part of the agency name, e.g. <code>Malkajgiri</code></td></tr>
+    <tr><td><code>q</code></td><td>string</td><td>Part of the camera name</td></tr>
+    <tr><td><code>approximate</code></td><td><code>0</code></td><td>Only cameras placed by their own name</td></tr>
+    <tr><td><code>lat</code>, <code>lon</code>, <code>radius</code></td><td>float</td><td>Cameras within <code>radius</code> m (default 1000), nearest first, with <code>distance_m</code></td></tr>
+    <tr><td><code>bbox</code></td><td>string</td><td><code>min_lon,min_lat,max_lon,max_lat</code></td></tr>
+    <tr><td><code>limit</code></td><td>int</td><td>Up to 5000 (default 1000)</td></tr>
+  </table>
+<pre><code>curl "https://api.reclaim.city/traffic/v1/hyderabad/cameras?lat=17.4443&amp;lon=78.4708&amp;radius=500"</code></pre>
+<pre><code>{ "type": "FeatureCollection", "city": "hyderabad", "count": 1,
+  "features": [ { "type": "Feature", "geometry": { "type": "Point", "coordinates": [78.4708, 17.44426] },
+    "properties": { "id": "hyderabad:kims-sunshine-begumpet-pnt", "name": "KIMS SUNSHINE BEGUMPET (PNT)",
+      "agency": "Malkajgiri Traffic Police", "approximate": false, "place": "P&amp;T Jn",
+      "views": ["Along Sardar Patel Road beside the flyover at Begumpet (PNT); dense queue, slow movement"],
+      "alerts_seen": 39, "first_seen": 1788182640, "last_seen": 1796135511,
+      "last_post": "https://x.com/MKJTRAFFIC/status/2127772669039018428", "distance_m": 0 } } ] }</code></pre>
+  <p><code>/near</code> includes the cameras around the point too. Cities whose police post no camera stills return an
+  empty list.</p>
+</div>
+
+<div class="note">The alerts are read from what each police force publishes and placed on the map by our own matching, so a
+place can be wrong when a post is vague, and alerts with no clear place are left out. Bus speeds are our own measurement
+from the operators' public tracking. Each source keeps its owner's terms. Alerts refresh within a few minutes of the police
+posting; bus speeds every few minutes; official places when the police update their lists. Answers are cached for 30 s
+(5 min for places and history).</div>
+
+
+<!-- ─────────── TASMAC ─────────── -->
+<h2 id="tasmac">TASMAC liquor prices, shops and sales</h2>
+<p>Open data on Tamil Nadu's state liquor retailer. Every TASMAC shop's stock is read from TASMAC's public feed every
+20 minutes and kept, so falling stock gives sales by shop, district and bottling since 10 Aug 2026. Prices are the
+printed MRP in rupees, with every TASMAC price list back to 2012 and a monthly TASMAC price index. The site is
+<a href="https://tasmac.reclaimchennai.city">tasmac.reclaimchennai.city</a>.</p>
+
+<div class="card">
+  <p>JSON over GET, no key, CORS open. Money is rupees at MRP. A <strong>bottling</strong> (<code>sku_id</code>) is one brand
+  in one size. Sales are worked out from falling stock, so they are a floor, and a trading day runs 11 am to 11 am.
+  Dry days have no rows. Answers are cached for 5 minutes.</p>
+  <table>
+    <tr><th>Way in</th><th>Address</th></tr>
+    <tr><td>REST API</td><td><code>https://api.reclaim.city/tasmac/v1</code></td></tr>
+    <tr><td>OpenAPI 3.1</td><td><a href="https://api.reclaim.city/tasmac/v1/openapi.json">/tasmac/v1/openapi.json</a></td></tr>
+    <tr><td>MCP server for AI agents</td><td><code>https://api.reclaim.city/tasmac/mcp</code> (also <code>https://tasmac.reclaimchennai.city/mcp</code>; Streamable HTTP, read-only, 14 tools)</td></tr>
+    <tr><td>Any page as Markdown</td><td>add <code>.md</code> to the path, or send <code>Accept: text/markdown</code></td></tr>
+    <tr><td>Overview for agents</td><td><a href="https://tasmac.reclaimchennai.city/llms.txt">llms.txt</a>, <a href="https://tasmac.reclaimchennai.city/llms-full.txt">llms-full.txt</a></td></tr>
+    <tr><td>Bulk data</td><td><a href="https://github.com/reclaimchennai/tasmac-ledger/releases/latest">GitHub releases</a>: CSV and Parquet zips, SQLite, the raw 20-minute readings, the original price list PDFs</td></tr>
+  </table>
+</div>
+
+<h3 id="tasmac-catalogue">Find a bottle and its price</h3>
+<div class="card">
+  <div class="ep"><span class="m get">GET</span><span class="path">https://api.reclaim.city/tasmac/v1/search?q={text}</span></div>
+  <p>Shops, bottlings, brands and makers by name, or a shop by its number. Use it to turn a name into an ID.</p>
+
+  <div class="ep"><span class="m get">GET</span><span class="path">https://api.reclaim.city/tasmac/v1/products</span></div>
+  <p>Bottlings with their current MRP, maker, and how many shops hold them right now.</p>
+  <table>
+    <tr><th>Param</th><th>Type</th><th>Notes</th></tr>
+    <tr><td><code>q</code></td><td>string</td><td>Name or maker contains</td></tr>
+    <tr><td><code>category</code></td><td>string</td><td>BRANDY, WHISKY, RUM, VODKA, GIN, BEER, WINE or OTHER</td></tr>
+    <tr><td><code>brand_id</code>, <code>maker_id</code></td><td>int</td><td>Only this brand or maker</td></tr>
+    <tr><td><code>in_stock</code></td><td>1</td><td>Only bottlings some shop holds now</td></tr>
+    <tr><td><code>sort</code>, <code>dir</code></td><td>string</td><td>mrp, shops, bottles, value, product or size; asc or desc</td></tr>
+    <tr><td><code>limit</code>, <code>offset</code></td><td>int</td><td>1 to 500, default 50</td></tr>
+  </table>
+<pre><code>curl "https://api.reclaim.city/tasmac/v1/products?q=old%20monk&amp;limit=1"</code></pre>
+<pre><code>{ "total": 18, "limit": 1, "offset": 0,
+  "products": [{ "sku_id": 881, "name": "OLD MONK GOLD RESERVE SUPER PREMIUM RUM", "brand_id": 1181,
+    "category": "RUM", "size": "180ml", "volume_ml": 180, "mrp_rupees": 230,
+    "maker": "TRANSWORLD BREWERIES AND DISTILLERIES PRIVATE LIMITED", "maker_id": 459,
+    "shops_stocking_now": 2153, "bottles_in_shops_now": 257471,
+    "url": "https://tasmac.reclaimchennai.city/catalogue/881" }] }</code></pre>
+
+  <div class="ep"><span class="m get">GET</span><span class="path">https://api.reclaim.city/tasmac/v1/products/{sku_id}</span></div>
+  <p>One bottling with its <strong>full price history</strong> (every TASMAC price list since 2012, then the live feed;
+  <code>source</code> names the list), its last 30 days of sales, and its stock by district.</p>
+
+  <div class="ep"><span class="m get">GET</span><span class="path">https://api.reclaim.city/tasmac/v1/brands</span></div>
+  <div class="ep"><span class="m get">GET</span><span class="path">https://api.reclaim.city/tasmac/v1/brands/{brand_id}</span></div>
+  <p>Brands with their price range and sizes, and one brand with every bottling of it. Takes <code>q</code>,
+  <code>category</code>, <code>limit</code> and <code>offset</code>.</p>
+
+  <div class="ep"><span class="m get">GET</span><span class="path">https://api.reclaim.city/tasmac/v1/makers</span></div>
+  <p>The distilleries, breweries and importers that supply TASMAC. Takes <code>q</code>.</p>
+</div>
+
+<h3 id="tasmac-shops">Shops and districts</h3>
+<div class="card">
+  <div class="ep"><span class="m get">GET</span><span class="path">https://api.reclaim.city/tasmac/v1/shops?lat={lat}&amp;lon={lon}</span></div>
+  <p>The open shops nearest a point, with the distance in metres and what each holds now. Without <code>lat</code> and
+  <code>lon</code> it lists shops, filtered by <code>district_id</code> or <code>q</code> (address, taluk or shop number).</p>
+<pre><code>curl "https://api.reclaim.city/tasmac/v1/shops?lat=13.0336&amp;lon=80.2687&amp;limit=3"</code></pre>
+
+  <div class="ep"><span class="m get">GET</span><span class="path">https://api.reclaim.city/tasmac/v1/shops/{shop_no}</span></div>
+  <p>One shop with every bottling it holds right now and its last 30 days of sales.</p>
+
+  <div class="ep"><span class="m get">GET</span><span class="path">https://api.reclaim.city/tasmac/v1/districts</span></div>
+  <p>The 38 districts with their IDs, shop counts and stock on hand.</p>
+</div>
+
+<h3 id="tasmac-sales">Sales</h3>
+<div class="card">
+  <div class="ep"><span class="m get">GET</span><span class="path">https://api.reclaim.city/tasmac/v1/sales/daily</span></div>
+  <p>Every trading day since 10 Aug 2026, statewide or for one district, with bottles, rupees, litres and pure
+  alcohol, split by drink. Takes <code>from</code>, <code>to</code> (YYYY-MM-DD) and <code>district_id</code>.</p>
+<pre><code>curl "https://api.reclaim.city/tasmac/v1/sales/daily?from=2026-11-07&amp;to=2026-11-07"</code></pre>
+<pre><code>{ "scope": "Tamil Nadu", "from": "2026-11-07", "to": "2026-11-07",
+  "days": [{ "day": "2026-11-07", "bottles": 14285339, "sales_rupees": 2557374310,
+    "sales_crore_rupees": 255.74, "litres": 3661095, "pure_alcohol_litres": 1175455,
+    "by_drink": { "BRANDY": { "bottles": 10310218, "sales_rupees": 1808186710 }, "BEER": { ... } } }] }</code></pre>
+
+  <div class="ep"><span class="m get">GET</span><span class="path">https://api.reclaim.city/tasmac/v1/sales/districts?day={YYYY-MM-DD}</span></div>
+  <p>Every district's sales for one day. The default is the last complete day.</p>
+
+  <div class="ep"><span class="m get">GET</span><span class="path">https://api.reclaim.city/tasmac/v1/sales/top-products</span></div>
+  <p>The best sellers over a window, the last 7 complete days unless you give <code>from</code> and <code>to</code>.
+  Takes <code>district_id</code>, <code>by</code> (<code>sales_rupees</code> or <code>bottles</code>) and <code>limit</code>.</p>
+
+  <div class="ep"><span class="m get">GET</span><span class="path">https://api.reclaim.city/tasmac/v1/overview</span></div>
+  <p>Shops reporting now, bottles and stock value on the shelves, and the last complete trading day.</p>
+</div>
+
+<h3 id="tasmac-index">The TASMAC price index</h3>
+<div class="card">
+  <div class="ep"><span class="m get">GET</span><span class="path">https://api.reclaim.city/tasmac/v1/prices/index</span></div>
+  <p>What the same bottles cost each month since 10 Sep 2012 (set to 100). Every bottling on sale today counts by how
+  much of it sells. Each drink has its own index, and Tamil Nadu's consumer price index (MoSPI, base 2012) and its pan,
+  tobacco and intoxicants index sit beside it from the same start. <code>price_rises</code> lists every month the index
+  moved by 1% or more, with what the press reported.</p>
+<pre><code>{ "months": [ ..., { "month": "2026-12", "tasmac_index": 190.5, "brandy": 189.26, "beer": 147.3, ... } ],
+  "price_rises": [{ "month": "2014-11", "change": 0.2168, "reported": "Rs 10 on an ordinary or medium quarter ..." }, ...] }</code></pre>
+</div>
+
+<h3 id="tasmac-mcp">For AI agents</h3>
+<div class="card">
+  <p>The MCP server at <code>https://api.reclaim.city/tasmac/mcp</code> (also on the site, <code>https://tasmac.reclaimchennai.city/mcp</code>) has the same calls as tools
+  (<code>search</code>, <code>get_product</code>, <code>find_shops</code>, <code>sales_daily</code>,
+  <code>price_index</code> and more). It needs no key and keeps no session. Add it to a client as a remote
+  Streamable HTTP server. Its card is at
+  <a href="https://api.reclaim.city/tasmac/mcp/server-card">/tasmac/mcp/server-card</a>,
+  and the site also publishes an <a href="https://tasmac.reclaimchennai.city/.well-known/api-catalog">API catalog</a>
+  (RFC 9727), an <a href="https://tasmac.reclaimchennai.city/.well-known/agent-skills/index.json">agent skill</a> and a
+  <a href="https://tasmac.reclaimchennai.city/sitemap.xml">sitemap</a>.</p>
+</div>
+<div class="note">Source: TASMAC's public stock feed and TASMAC's MRP lists. MIT licence. Code and method at
+<a href="https://github.com/reclaimchennai/tasmac-ledger">github.com/reclaimchennai/tasmac-ledger</a>.</div>
+
+
+<!-- ─────────── TENDERS ─────────── -->
+<h2 id="tenders">Government tenders (Tamil Nadu e-procurement)</h2>
+<p>Every tender published on <a href="https://tntenders.gov.in">tntenders.gov.in</a> since 2010, plus Chennai Metro
+Rail's from eprocure.gov.in: about 756,000 tenders with their departments, values, dates, bids, bidders, awards and
+amendments, the tender documents captured before the portal deletes them at close, and the text read out of 2.1 million
+documents (PDF text, OCR for scans, spreadsheets). The archive behind
+<a href="https://tenders.reclaimchennai.city">tenders.reclaimchennai.city</a>; source on
+<a href="https://github.com/reclaimchennai/tenders">GitHub</a>.</p>
+
+<div class="note">Four ways in, by how much you need: the <strong>MCP server</strong>
+(<code>https://api.reclaim.city/tenders/mcp</code>) to ask an AI assistant, the <strong>JSON API</strong> for a
+question at a time, the <strong>bulk files</strong> for the whole archive, and for agents <code>/llms.txt</code> plus a JSON twin of every page
+(add <code>.json</code> to any <code>/tender/&lt;id&gt;</code> address). The OpenAPI spec is at
+<a href="https://api.reclaim.city/tenders/v1/openapi.json"><code>/api/v1/openapi.json</code></a>, with an
+interactive explorer at <a href="https://api.reclaim.city/tenders/v1/docs"><code>/api/v1/docs</code></a>.</div>
+
+<div class="card">
+  <h3>Search tenders</h3>
+  <div class="ep"><span class="m get">GET</span>
+    <span class="path">https://api.reclaim.city/tenders/v1/tenders</span></div>
+  <p>Every filter is optional and they combine. Repeat a list parameter to mean either-of
+  (<code>?status=live&amp;status=upcoming</code>).</p>
+  <table>
+    <tr><th>Param</th><th>Type</th><th>Notes</th></tr>
+    <tr><td><code>q</code></td><td>string</td><td>Keywords over title, description, department and reference. A tender id or
+      reference number is looked up exactly</td></tr>
+    <tr><td><code>org</code></td><td>string, repeatable</td><td>Department, e.g. <code>Corporation of Chennai</code>
+      (names from <code>/organisations</code>)</td></tr>
+    <tr><td><code>status</code></td><td>repeatable</td><td><code>live</code>, <code>upcoming</code>, <code>closed</code>,
+      <code>awarded</code>, <code>cancelled</code>, <code>undated</code>. Each result's <code>status</code> uses the same words</td></tr>
+    <tr><td><code>published_from</code>, <code>published_to</code></td><td>YYYY-MM-DD</td><td>Inclusive</td></tr>
+    <tr><td><code>value_min</code>, <code>value_max</code></td><td>rupees</td><td>On the value the tender states</td></tr>
+    <tr><td><code>category</code></td><td>repeatable</td><td><code>Works</code>, <code>Goods</code>, <code>Services</code></td></tr>
+    <tr><td><code>pincode</code>, <code>bidder</code></td><td>string</td><td><code>bidder</code>: a firm among the bidders</td></tr>
+    <tr><td><code>sort</code></td><td>string</td><td><code>relevance</code> (with <code>q</code>), <code>closing_desc</code> (default),
+      <code>closing_asc</code>, <code>published_desc</code>, <code>published_asc</code>, <code>value_desc</code>,
+      <code>value_asc</code>, <code>name_asc</code>, <code>name_desc</code></td></tr>
+    <tr><td><code>limit</code>, <code>offset</code></td><td>int</td><td><code>limit</code> up to 100 (default 25);
+      <code>offset</code> up to 10,000. Follow <code>next</code> rather than building pages</td></tr>
+  </table>
+<pre><code>curl "https://api.reclaim.city/tenders/v1/tenders?q=storm+water+drain&amp;status=live&amp;limit=1"</code></pre>
+<pre><code>{ "count": 92, "limit": 1, "offset": 0,
+  "next": "https://api.reclaim.city/tenders/v1/tenders?q=storm+water+drain&amp;status=live&amp;limit=1&amp;offset=1",
+  "results": [ { "tender_id": "2026_MAWS_727920_1", "reference_number": "4220/2026/E1/6",
+    "title": "Construction of Storm water drain at Ramasamypuram in Aruppukottai Municiplaity.",
+    "short_name": "Storm water drain at Ramasamypuram in Aruppukottai Municiplaity",
+    "organisation": "MAWS", "organisation_path": ["MAWS", "Arruppukottai Municipality"],
+    "category": "Works", "tender_type": "Open Tender", "product_category": "Civil Works",
+    "location": "ARUPPUKOTTAI", "pincode": "626101", "value_inr": 410000.0, "value_raw": "4,10,000",
+    "published_at": "2026-11-19T09:00:00", "closing_at": "2026-12-08T15:00:00",
+    "opening_at": "2026-12-08T15:30:00", "status": "live", "cancelled_at": null, "awarded_at": null,
+    "awarded_to": null, "award_value_inr": null, "corrigendum_count": 0, "portal": "tntenders",
+    "page_url": "https://tenders.reclaimchennai.city/tender/2026_MAWS_727920_1",
+    "api_url": "https://api.reclaim.city/tenders/v1/tenders/2026_MAWS_727920_1" } ] }</code></pre>
+  <p>Dates are the portal's own, Indian Standard Time, as <code>YYYY-MM-DDTHH:MM:SS</code>. <code>value_inr</code> is
+  what the tender states; many state none (<code>null</code>), so a sum over results covers only those that do.</p>
+
+  <h3>One tender, in full</h3>
+  <div class="ep"><span class="m get">GET</span>
+    <span class="path">https://api.reclaim.city/tenders/v1/tenders/{tender_id}</span></div>
+  <p>The list fields plus <code>work_description</code>, EMD and fee, <code>award</code>, every <code>bid</code> (bidder,
+  status, the department's remark, quoted value, rank), <code>corrigenda</code>, <code>documents</code> with download
+  links, <code>published_together</code> (the other tenders of the same notice, with their total), <code>place</code>
+  (where the work is, only as precisely as the record says) and <code>portal_fields</code>: every field the portal
+  published, as published. Adding <code>.json</code> to a tender page's address gives the same object.</p>
+<pre><code>curl "https://api.reclaim.city/tenders/v1/tenders/2026_CoC_729410_1"</code></pre>
+<pre><code>{ "tender_id": "2026_CoC_729410_1",
+  "reference_number": "S.P.D.C.No.B1/02064-1/2026 -Package -1",
+  "short_name": "Redevelopment of Smart Street along Sardar Patel Road",
+  "organisation": "Corporation of Chennai", "value_inr": 54713500.0, "status": "live",
+  "published_at": "2026-11-24T11:00:00", "closing_at": "2026-12-09T15:00:00",
+  "documents": [ { "document_id": 6987533, "filename": "NIT_Document.zip", "section": "NIT Document",
+      "status": "captured", "byte_size": 1819067, "sha256": "8bf9bc06…",
+      "download_url": "https://tenders.reclaimchennai.city/doc/6987533",
+      "text_url": "https://api.reclaim.city/tenders/v1/documents/6987533/text" }, … ],
+  "published_together": { "count": 4, "total_value_inr": 186199300.0, "tenders": [ … ] },
+  "bids": [], "award": null, "portal_fields": { … }, … }</code></pre>
+  <p>A document's <code>status</code> is <code>captured</code> (downloadable), <code>lost</code> (the portal deleted it
+  before it could be captured) or <code>released</code> (the archive kept its text, not the file).</p>
+
+  <h3>Documents and their text</h3>
+  <div class="ep"><span class="m get">GET</span>
+    <span class="path">https://api.reclaim.city/tenders/v1/tenders/{tender_id}/documents</span></div>
+  <div class="ep"><span class="m get">GET</span>
+    <span class="path">https://api.reclaim.city/tenders/v1/documents/{document_id}</span></div>
+  <div class="ep"><span class="m get">GET</span>
+    <span class="path">https://api.reclaim.city/tenders/v1/documents/{document_id}/text</span></div>
+  <p>The text as <code>text/plain</code>; <code>?format=json</code> adds how it was read (<code>pdf_layer</code>,
+  <code>ocr</code>, <code>xlsx</code>, …). The file itself is at <code>download_url</code>
+  (<code>/doc/{document_id}</code>), which honours <code>Range</code>.</p>
+
+  <h3>Search inside documents</h3>
+  <div class="ep"><span class="m get">GET</span>
+    <span class="path">https://api.reclaim.city/tenders/v1/search/documents?q=…</span></div>
+  <p>Full text over every extracted document, best match first, each with an <code>excerpt</code> around the match.
+  Same <code>limit</code>/<code>offset</code>/<code>next</code> as tenders.</p>
+<pre><code>curl "https://api.reclaim.city/tenders/v1/search/documents?q=bitumen&amp;limit=5"</code></pre>
+
+  <h3>Departments</h3>
+  <div class="ep"><span class="m get">GET</span>
+    <span class="path">https://api.reclaim.city/tenders/v1/organisations</span></div>
+  <p>Every department with its tender count, how many state a value, the stated total, first and last publication,
+  and a <code>tenders_url</code> to list them.</p>
+</div>
+
+<div class="card">
+  <h3 id="tenders-mcp">For AI assistants: the MCP server</h3>
+  <div class="ep"><span class="m post">POST</span>
+    <span class="path">https://api.reclaim.city/tenders/mcp</span></div>
+  <p>One link for any MCP client: add it as a custom connector (remote MCP server) in Claude, or any client that
+  speaks Streamable HTTP, and ask in plain words about current tenders, past tenders, a department, a firm's bids and
+  awards, or what the documents say. It needs no key and keeps no session. The tools are the API calls above, so the
+  answers carry the same fields:</p>
+  <table>
+    <tr><th>Tool</th><th>What it does</th></tr>
+    <tr><td><code>search_tenders</code></td><td>Current or past tenders by keyword, status (<code>live</code>,
+      <code>upcoming</code>, <code>closed</code>, <code>awarded</code>, <code>cancelled</code>), department, dates,
+      value, category, PIN code or bidder; an exact tender id or reference number</td></tr>
+    <tr><td><code>get_tender</code></td><td>One tender in full: bids, award, corrigenda, documents, the portal's own fields</td></tr>
+    <tr><td><code>search_documents</code></td><td>Full-text search inside 2.1 million documents, with excerpts</td></tr>
+    <tr><td><code>get_document_text</code></td><td>The text of one document, 20,000 characters at a time</td></tr>
+    <tr><td><code>list_organisations</code></td><td>Departments with tender counts and stated totals</td></tr>
+    <tr><td><code>bulk_data</code></td><td>The bulk files, for anything beyond 10,000 rows</td></tr>
+  </table>
+  <p>Its card is at <a href="https://api.reclaim.city/tenders/mcp/server-card">/tenders/mcp/server-card</a>.</p>
+</div>
+
+<div class="card">
+  <h3>Bulk data: the whole archive</h3>
+  <div class="ep"><span class="m get">GET</span>
+    <span class="path">https://api.reclaim.city/tenders/v1/bulk</span></div>
+  <p>The manifest: every file with its <code>url</code>, row count, size, <code>sha256</code> and columns. Rebuilt daily;
+  a table is re-written only when it changed. The files are stored in Cloudflare R2 and served with <code>Range</code>,
+  so <code>curl -C -</code> and <code>wget -c</code> resume.</p>
+  <table>
+    <tr><th>Table</th><th>Format</th><th>What it holds</th></tr>
+    <tr><td><code>tenders</code></td><td>Parquet, CSV.gz</td><td>Every tender; <code>raw_json</code> (Parquet only) is every portal field</td></tr>
+    <tr><td><code>documents</code></td><td>Parquet, CSV.gz</td><td>Every listed document: status, size, sha256, <code>url</code>, <code>r2_key</code></td></tr>
+    <tr><td><code>bids</code></td><td>Parquet, CSV.gz</td><td>Every bid: bidder, status, remark, quoted and awarded value, rank</td></tr>
+    <tr><td><code>document_text</code></td><td>Parquet, by document id</td><td>The text of every read document, with how it was read</td></tr>
+    <tr><td><code>corrigenda</code>, <code>item_rates</code>, <code>places</code>, <code>redflags</code>,
+      <code>series</code>, <code>series_members</code>, <code>document_versions</code>,
+      <code>cmrl_notices</code>, <code>cmrl_awards</code></td><td>Parquet</td><td>Amendments, item-wise rates, where the
+      work is, mechanical flags, recurring purchases, replaced documents, Chennai Metro Rail lists</td></tr>
+    <tr><td><code>document_urls</code></td><td>aria2c input</td><td>Every downloadable document, saved as
+      <code>&lt;tender_id&gt;/&lt;filename&gt;</code></td></tr>
+  </table>
+<pre><code># the manifest, then everything in it
+curl -s https://api.reclaim.city/tenders/v1/bulk \
+  | jq -r '.tables[].files[].url' | xargs -n1 -P4 wget -c -nv
+
+# every captured document (≈215,000 files), four at a time, resumable
+curl -sO https://tenders.reclaimchennai.city/bulk/v1/document_urls.aria2.txt.gz
+gunzip document_urls.aria2.txt.gz &amp;&amp; aria2c -i document_urls.aria2.txt -j4 -c
+
+# query without loading: DuckDB reads Parquet over HTTP
+duckdb -c "SELECT organisation, count(*) FROM
+  'https://tenders.reclaimchennai.city/bulk/v1/tenders.parquet' GROUP BY 1 ORDER BY 2 DESC LIMIT 10"</code></pre>
+  <p>Column names match the API's. Join on <code>tender_id</code>, and on <code>document_id</code> between
+  <code>documents</code> and <code>document_text</code>.</p>
+</div>
+
+<div class="note">These are public records reproduced as the portals published them; firm names and references are
+kept exactly as typed, so two spellings of one firm stay two rows. <code>status</code> is computed in IST from the
+dates, except <code>awarded</code> and <code>cancelled</code>, which come from the department's own documents.
+<code>value_estimate</code> and <code>redflags</code> are this archive's own readings, labelled as such: a flag is a
+pattern, not a finding. Please cite <a href="https://tenders.reclaimchennai.city">tenders.reclaimchennai.city</a>.</div>
+
+<!-- ─────────── RULES ─────────── -->
+<h2 id="rules">Limits &amp; fair use</h2>
+
+<div class="card">
+  <table>
+    <tr><th>Endpoint group</th><th>Limit</th></tr>
+    <tr><td>Geo lookup</td><td>120 requests / minute / IP</td></tr>
+    <tr><td>Police lookup</td><td>120 requests / minute / IP</td></tr>
+    <tr><td>Write endpoints (<span class="m post">POST</span>)</td><td>5–10 / minute / IP</td></tr>
+    <tr><td>Request body</td><td>2 MB on <code>api.reclaim.city</code> and <code>api.reclaimchennai.city</code></td></tr>
+    <tr><td>GTFS-Realtime feeds</td><td>Static files, cached 10 s — poll every 15–30 s</td></tr>
+    <tr><td>Static GTFS (/gtfs/)</td><td>Static files; prefer the GitHub copies for bulk downloads</td></tr>
+    <tr><td>Transit API and MCP (/transit/v1/, /mcp)</td><td>120 requests / minute / IP; answers cached 15 s</td></tr>
+    <tr><td>Tenders API</td><td>Pages of up to 100, offsets up to 10,000; answers cached 5 min. For more, use the bulk files (/api/v1/bulk): no limit, downloads resume</td></tr>
+    <tr><td>Traffic</td><td>120 requests / minute / IP; answers cached 30 s (5 min for places and history)</td></tr>
+  </table>
+
+  <p>Over the limit returns <code>429</code>. Reads are cached for 5 minutes
+  (<code>Cache-Control: public, max-age=300</code>) — please honour it rather than
+  polling in a loop.</p>
+
+  <div class="note">These are small services running on a single server funded out of pocket,
+  for public-interest work. If you need a bulk extract or sustained high volume, get in touch
+  instead of scraping — it is usually easier for both of us.</div>
+
+  <h3>Usage counting</h3>
+  <p>We count how much each API is used so we know which feeds matter and can keep them running.
+  For every request we keep only the endpoint, the status, the response size, the country
+  (from Cloudflare), the name your <code>User-Agent</code> gives (e.g. <code>okhttp</code> or your
+  app's name) and, for browser calls, the website's origin. Your IP address is never stored:
+  distinct clients are counted with a hash whose salt is replaced every day, so nobody can be
+  followed from one day to the next. Setting a descriptive <code>User-Agent</code> such as
+  <code>MyBusApp/1.2 (+https://example.org)</code> helps us tell you apart and reach you before
+  any breaking change.</p>
+
+  <h3>Attribution</h3>
+  <p>Data originates from Tamil Nadu government publications and is republished here for public
+  access. Cite the original department where you can, and link back to
+  <a href="https://reclaimchennai.city">reclaimchennai.city</a>.</p>
+
+  <h3>Not documented here</h3>
+  <p>Administrative and moderation endpoints exist but are authenticated and deliberately
+  undocumented. They are not part of the public API and are not open for use.</p>
+</div>
+
+<footer>
+  <p>Errors are JSON: <code>{"error": "..."}</code> with a matching HTTP status
+  (<code>400</code> bad input, <code>404</code> not found, <code>413</code> too large,
+  <code>415</code> unsupported type, <code>429</code> rate limited).
+  Internal failures return a generic message — details are logged server-side, never returned.</p>
+  <p>Part of <a href="https://reclaimchennai.city">Reclaim Chennai</a>, an independent
+  public-interest data project.</p>
+</footer>
+
+</div>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"b16479f828de4b8496444a3ec128777c","r":1,"spa":2}' crossorigin="anonymous"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6ce5bcb4abc9d73',t:'MTc5Nzc2NjY4Mw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6ce5bcb4abc9d73',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
