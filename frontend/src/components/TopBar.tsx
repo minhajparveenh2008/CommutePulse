@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import { Bell, CloudRain, MapPin, Menu, Mic, Radio, ShieldAlert, SlidersHorizontal, Timer, Trophy, Volume2 } from 'lucide-react';
+import { Bell, CloudRain, MapPin, Menu, Mic, Radio, ShieldAlert, SlidersHorizontal, Timer, Trophy, Volume2, VolumeX } from 'lucide-react';
 import type { CommuterProfile, ScenarioName, ScenarioState, ScreenTab } from '../types/commutepulse';
-import { getAppLanguage, localizePlace, setAppLanguage, speakText, speechLocale } from '../i18n';
+import { getAppLanguage, isSpeechMuted, localizePlace, setAppLanguage, setSpeechMuted, speakText, speechLocale } from '../i18n';
 
 interface TopBarProps {
   menuOpen: boolean;
@@ -38,6 +38,7 @@ export function TopBar({
 }: TopBarProps) {
   const [showConditions, setShowConditions] = useState(false);
   const [language, setLanguage] = useState(getAppLanguage(profile.preferred_language));
+  const [muted, setMuted] = useState(() => isSpeechMuted());
 
   const startVoiceInput = () => {
     const SpeechRecognition = (window as typeof window & {
@@ -113,11 +114,20 @@ export function TopBar({
           </button>
           <button
             type="button"
-            aria-label="Read this screen"
-            onClick={() => speakText(document.querySelector('main')?.innerText.slice(0, 1200) || 'CommutePulse', language)}
-            className={`${ICON_BUTTON} hidden w-11 sm:inline-flex`}
+            aria-label={muted ? 'Unmute sound' : 'Mute sound'}
+            aria-pressed={muted}
+            title={muted ? 'Unmute' : 'Mute'}
+            onClick={() => {
+              const nextMuted = !muted;
+              setMuted(nextMuted);
+              setSpeechMuted(nextMuted);
+              if (!nextMuted) {
+                speakText(document.querySelector('main')?.innerText.slice(0, 1200) || 'CommutePulse', language);
+              }
+            }}
+            className={`${ICON_BUTTON} hidden w-11 sm:inline-flex ${muted ? 'border-night-line/60 opacity-75' : ''}`}
           >
-            <Volume2 className="h-4 w-4 text-sun" />
+            {muted ? <VolumeX className="h-4 w-4 text-white/60" /> : <Volume2 className="h-4 w-4 text-sun" />}
           </button>
           <button
             type="button"

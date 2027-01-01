@@ -150,7 +150,27 @@ export function speechLocale(language: AppLanguage): string {
   return { en: 'en-IN', ta: 'ta-IN', te: 'te-IN', hi: 'hi-IN' }[language];
 }
 
+let speechMuted = false;
+
+export function isSpeechMuted(): boolean {
+  return speechMuted;
+}
+
+export function stopSpeaking(): void {
+  if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+    window.speechSynthesis.cancel();
+  }
+}
+
+export function setSpeechMuted(muted: boolean): void {
+  speechMuted = muted;
+  if (muted) {
+    stopSpeaking();
+  }
+}
+
 export function speakText(text: string, language: AppLanguage) {
+  if (speechMuted) return;
   if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
     globalThis.dispatchEvent(new CustomEvent('commutepulse-speech-status', {
       detail: 'Speech synthesis is unavailable in this browser.',
