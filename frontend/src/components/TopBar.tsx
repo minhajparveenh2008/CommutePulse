@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { Bell, CloudRain, MapPin, Menu, Mic, Radio, ShieldAlert, SlidersHorizontal, Timer, Trophy, Volume2 } from 'lucide-react';
-import { MODEL_ACCURACY } from '../config/modelInfo';
 import type { CommuterProfile, ScenarioName, ScenarioState, ScreenTab } from '../types/commutepulse';
 import { getAppLanguage, localizePlace, setAppLanguage, speakText, speechLocale } from '../i18n';
 
@@ -86,13 +85,6 @@ export function TopBar({
             </div>
           </div>
         </div>
-
-        <p className="hidden items-center gap-2 rounded-full border border-sun/35 bg-sun/10 whitespace-nowrap px-3 py-1.5 text-[12px] text-sun xl:flex">
-          <span className="h-1.5 w-1.5 rounded-full bg-sun" />
-          <span>
-            <strong>AI accuracy: {MODEL_ACCURACY.crowdLevelPct}%</strong> · Tested on an {MODEL_ACCURACY.testSet}
-          </span>
-        </p>
 
         <div className="flex shrink-0 items-center gap-2">
           <select
